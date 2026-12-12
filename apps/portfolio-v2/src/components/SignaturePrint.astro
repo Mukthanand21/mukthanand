@@ -1,0 +1,95 @@
+---
+/* An architectural vignette of Charminar, drawn in a three-quarter view. */
+const windows = [0, 1, 2, 3, 4, 5, 6];
+const towers = [
+  { x: 329, y: 24, scale: 0.74 },
+  { x: 195, y: 61, scale: 0.85 },
+  { x: 373, y: 70, scale: 0.86 },
+  { x: 248, y: 83, scale: 1 },
+];
+---
+
+<svg
+  class="signature-print"
+  viewBox="0 0 510 340"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <pattern id="sky" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".65" fill="#967753" />
+    </pattern>
+    <pattern
+      id="shade"
+      width="4"
+      height="4"
+      patternUnits="userSpaceOnUse"
+      patternTransform="rotate(28)"
+    >
+      <path d="M0 0v4" stroke="#4f7060" stroke-width="1.3" />
+    </pattern>
+    <g id="minar" stroke="#21483a" stroke-width="1.4" stroke-linejoin="round">
+      <path d="m-6 58-2 102 17 3-3-105" fill="#dddcc4" />
+      <path d="m0 62 1 98 8 3-3-105" fill="url(#shade)" />
+      <path d="m-7 58-4-5 1-4 19 1 2 4-4 5z" fill="#e3dfbc" />
+      <path d="m-6 48 1-18 10 1 2 18z" fill="#eae6cd" />
+      <path d="M-3 45v-9q2-6 3 0v9m2 0v-9q2-5 3 1v8" fill="#315243" />
+      <path d="m-8 30-2-5 19 1-2 5z" fill="#dfd9b8" />
+      <path d="M-8 25Q-10 19-3 13q3-3 3-7 1 5 4 8 7 5 5 12z" fill="#bcc3a7" />
+      <path
+        d="M0 7V0m-2 9h4M-9 51l18 1m-15 34 13 2m-13 2 13 2m-14 30 14 2m-14 2 14 2"
+        fill="none"
+      />
+    </g>
+  </defs>
+  <circle cx="263" cy="152" r="126" fill="url(#sky)" opacity=".55" />
+  <circle cx="335" cy="80" r="40" fill="#c47a50" />
+  <g stroke="#60755f" fill="none" stroke-linecap="round">
+    <path d="M63 252h105m-63-6h35m246 6h64m-20 5h30M71 274h62m250 4h48" />
+    <path d="M114 132q6-4 12 2 3-7 10-7m230-96q5-2 8 2 3-5 8-5m-245 78q4-3 8 0 3-5 7-5" />
+  </g>
+  <use
+    href="#minar"
+    transform={`translate(${towers[0].x} ${towers[0].y}) scale(${towers[0].scale})`}
+  />
+  <g stroke="#264b3c" stroke-width="1.6" stroke-linejoin="round">
+    <path d="m192 180 130-34 54 27-129 39z" fill="#d6d6b9" />
+    <path
+      d="m193 182 57 28v99l-14-7v-36q-2-12-14-23-13 2-15 14v30l-14-7z"
+      fill="#b8c3a7"
+    />
+    <path
+      d="m193 182 57 28v99l-14-7v-36q-2-12-14-23-13 2-15 14v30l-14-7z"
+      fill="url(#shade)"
+    />
+    <path
+      d="m249 209 127-37v101l-29 8v-32q-1-24-32-34-31 26-31 48v36l-35 10z"
+      fill="#e0dfc4"
+    />
+    <path
+      d="m278 299 1-36q0-28 36-55 37 13 37 39v32m-91 22 1-67 13-4m84 41v-63l11-3"
+      fill="none"
+    />
+    <path d="m189 178 59 28 132-38-1 8-131 39-59-30z" fill="#a0ad91" />
+    <path d="m192 158 57 24 127-34v19l-128 39-56-27z" fill="#eee7cd" />
+    {windows.map((i) => (
+      <g transform={`translate(${253 + i * 17} ${183 - i * 4.7}) skewY(-16)`}>
+        <path d="M0 14V6Q0 2 5 0q5 2 5 6v8z" fill="#506a57" />
+      </g>
+    ))}
+    {[0, 1, 2, 3].map((i) => (
+      <path
+        transform={`translate(${196 + i * 12} ${164 + i * 5.1}) skewY(22)`}
+        d="M0 12V4q3-6 6 0v8z"
+        fill="#49604e"
+      />
+    ))}
+    <path d="m190 155 59 23 130-35-1 6-129 37-59-25z" fill="#c7cfb1" />
+  </g>
+  {towers.slice(1).map(({ x, y, scale }) => (
+    <use href="#minar" transform={`translate(${x} ${y}) scale(${scale})`} />
+  ))}
+  <g fill="none" stroke="#72816d" stroke-linecap="round">
+    <path d="m164 287 79 30 158-42m-202 26 41 16m25 1 82-23m-11 9 24-6M100 288h51m240-20h34" />
+  </g>
+</svg>

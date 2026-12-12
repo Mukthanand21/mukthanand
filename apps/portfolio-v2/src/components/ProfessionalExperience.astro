@@ -1,0 +1,271 @@
+---
+const certificate = "/credentials/viswam-internship.png";
+---
+
+<section class="experience-section" aria-labelledby="experience-title">
+  <h2 id="experience-title">
+    Professional <em>experience.</em>
+  </h2>
+  <article class="viswam" aria-labelledby="viswam-title">
+    <div class="identity">
+      <svg
+        class="weave"
+        viewBox="0 0 260 100"
+        aria-hidden="true"
+        focusable="false"
+      >
+        {Array.from({ length: 15 }, (_, i) => (
+          <path
+            d={`M-5 ${72 + i * 1.7} C55 ${90 + i}, 64 ${55 - i * 3.4}, 113 ${42 - i * 1.7} S176 ${95 - i * 1.5}, 265 ${17 + i * 3}`}
+          />
+        ))}
+      </svg>
+      <p class="date">Jan – Jun 2026</p>
+      <h3 id="viswam-title">Viswam AI</h3>
+      <p class="role">
+        Full-time AI internship
+        <br />
+        IIIT Hyderabad
+      </p>
+      <details class="credential">
+        <summary>Internship certificate</summary>
+        <a href={certificate}>
+          <img
+            src={certificate}
+            width="868"
+            height="614"
+            loading="lazy"
+            alt="Mukthanand Reddy Marri’s Viswam AI completion certificate, January 5 to June 30, 2026"
+          />
+          <span>Open full-size certificate ↗</span>
+        </a>
+      </details>
+    </div>
+    <div class="contributions">
+      <h4>Open-source contributions</h4>
+      <div class="entry">
+        <h5>Swecha Corpus</h5>
+        <p>
+          I worked across the retrieval backend and the reader interface,
+          connecting PostgreSQL document search to the client. I also worked on
+          transcript synchronization and API cleanup in the shared codebase.
+        </p>
+        <a href="https://corpus.swecha.org/mukthanand21">My Corpus profile ↗</a>
+      </div>
+      <div class="entry">
+        <h5>Medical-camp software</h5>
+        <p>
+          I contributed frontend fixes and unit tests to eHRS and worked on
+          doctor unregistration. Changes went through the team’s merge-request
+          reviews in a React and TypeScript client backed by FastAPI.
+        </p>
+        <a href="https://code.swecha.org/mukthanand21">
+          My Swecha Code profile ↗
+        </a>
+      </div>
+    </div>
+  </article>
+  <article class="skillbanc" aria-labelledby="skillbanc-title">
+    <div class="past-role">
+      <p class="date">2024</p>
+      <h3 id="skillbanc-title">Skillbanc</h3>
+      <p class="role">Project internship</p>
+    </div>
+    <div class="templates">
+      <h4>Math in motion</h4>
+      <p>
+        I contributed reusable Python and Manim scenes for school mathematics.
+        Changing a scene’s inputs let me illustrate another example of fractions
+        or geometric constructions for curriculum review.
+      </p>
+      <a href="https://github.com/Skillbanc/manim-templates">
+        Upstream animation templates ↗
+      </a>
+    </div>
+    <svg
+      class="fractions"
+      viewBox="0 0 108 72"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g fill="none" stroke="#9b5637" stroke-width="1.4">
+        <ellipse cx="42" cy="36" rx="29" ry="29" stroke-dasharray="2 4" />
+        <path d="M42 36V7a29 29 0 0 1 25.1 43.5Z" fill="#d5a984" />
+        <path d="m42 36 25.1 14.5M42 36l-25 14.5M42 36V7" />
+        <path d="m68 17 24-8m-17 26 23-1m-25 16 19 7" stroke="#a69576" />
+      </g>
+    </svg>
+  </article>
+</section>
+<style>
+  .experience-section {
+    padding-bottom: clamp(2.5rem, 5vw, 5rem);
+  }
+  .experience-section h2,
+  .experience-section h3,
+  .experience-section h4,
+  .experience-section h5 {
+    margin: 0;
+  }
+  .experience-section h2 {
+    font-size: clamp(1.65rem, 3vw, 2.65rem);
+    font-weight: 540;
+    letter-spacing: -0.06em;
+    line-height: 1.12;
+    margin-bottom: 1.25rem;
+  }
+  .experience-section h2 em {
+    font-family: var(--serif);
+    font-weight: 400;
+    color: var(--pine);
+  }
+  .viswam {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    background: #edf0e3;
+    border-block: 1px solid #bec8b5;
+  }
+  .identity,
+  .contributions {
+    padding: clamp(1.25rem, 2.8vw, 2.5rem);
+  }
+  .identity {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #dce5cf;
+    padding-bottom: 6.5rem;
+  }
+  .weave {
+    position: absolute;
+    bottom: -0.7rem;
+    left: 0;
+    width: 100%;
+    height: 6.5rem;
+    fill: none;
+    stroke: #8da383;
+    stroke-width: 1;
+    z-index: -1;
+  }
+  .date {
+    font: 0.75rem/1.45 var(--mono);
+    color: var(--muted);
+  }
+  .identity h3 {
+    font-size: clamp(2.5rem, 4.1vw, 3.65rem);
+    line-height: 1.05;
+    font-weight: 550;
+    letter-spacing: -0.065em;
+    margin: 0.6rem 0;
+  }
+  .role {
+    line-height: 1.4;
+    color: var(--pine);
+  }
+  .credential {
+    margin-top: 0.8rem;
+  }
+  .credential summary,
+  .experience-section a {
+    font-size: 0.85rem;
+    font-weight: 540;
+    min-height: 44px;
+    text-underline-offset: 0.22em;
+  }
+  .credential summary {
+    width: fit-content;
+    cursor: pointer;
+    align-content: center;
+    text-decoration: underline;
+  }
+  .credential a,
+  .entry a,
+  .templates a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .credential a {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.35rem;
+  }
+  .credential img {
+    width: 100%;
+    max-width: 19rem;
+    height: auto;
+  }
+  .contributions h4 {
+    font: italic 400 clamp(1.4rem, 2.2vw, 1.8rem)/1.16 var(--serif);
+    letter-spacing: -0.035em;
+    margin-bottom: 1rem;
+  }
+  .entry + .entry {
+    border-top: 1px solid #c5cebc;
+    margin-top: 0.4rem;
+    padding-top: 0.85rem;
+  }
+  .entry h5,
+  .templates h4 {
+    font-size: 1.06rem;
+    letter-spacing: -0.025em;
+    font-weight: 610;
+  }
+  .entry p,
+  .templates p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-top: 0.3rem;
+    max-width: 64ch;
+  }
+  .skillbanc {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    padding: clamp(1.2rem, 2.8vw, 2.5rem);
+  }
+  .past-role h3 {
+    font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+    letter-spacing: -0.055em;
+    font-weight: 550;
+    margin: 0.3rem 0;
+  }
+  .fractions {
+    width: clamp(4.2rem, 7vw, 6rem);
+  }
+  .templates a {
+    color: var(--oxide);
+  }
+  @media (max-width: 700px) {
+    .viswam {
+      grid-template-columns: 1fr;
+    }
+    .identity {
+      padding-bottom: 1.1rem;
+    }
+    .weave {
+      width: 40%;
+      height: 5rem;
+      left: auto;
+      right: -0.8rem;
+      bottom: 0.3rem;
+    }
+    .credential[open] a {
+      position: relative;
+    }
+    .skillbanc {
+      grid-template-columns: 1fr auto;
+      padding-inline: 0.3rem;
+      gap: 0.65rem 1rem;
+    }
+    .templates {
+      grid-column: 1/-1;
+    }
+    .fractions {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+</style>

@@ -13,6 +13,7 @@ Use `~/Desktop/Portfolio` on branch `v2/field-notes`. The branch shares history 
 From `~/Desktop/Portfolio/apps/portfolio-v2/`, use Node 24.20.0 and npm 11.19.0. Run `npm ci` for a new checkout and `npm run dev` to start the app. Use `npm run format:check`, `npm run lint`, `npm run check` and `npm test` before building with `npm run build`. Serve the resulting `dist/` with `npm run preview`. Browser setup and commands are in the [application guide](../apps/portfolio-v2/README.md).
 
 ## Incremental development
+See the [living creative direction](creative-direction.md) for first-viewport typography, composition and review criteria.
 
 The baseline contains the identity and contact route, a validated profile collection and Field Notes typography and color tokens. Develop one approved section, case study or interaction at a time. Compare it with the reference at desktop and mobile widths, verify the content and keyboard behavior, and record deliberate changes to the design. Keep illustrative data clearly labeled.
 

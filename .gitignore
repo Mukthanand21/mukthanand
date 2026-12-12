@@ -23,3 +23,7 @@ package-lock.json
 /screenshots/
 /design/**/screenshots/
 /design/**/third-party-references/
+
+# Local third-party visual references
+/design/references/
+/design/refrences/

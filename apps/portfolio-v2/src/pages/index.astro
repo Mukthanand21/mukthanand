@@ -1,10 +1,16 @@
 ---
 import { getEntry } from "astro:content";
+import ProfessionalExperience from "../components/ProfessionalExperience.astro";
+import SelectedWork from "../components/SelectedWork.astro";
+import SignaturePrint from "../components/SignaturePrint.astro";
 import "../styles/global.css";
 
 const profile = await getEntry("profiles", "mukthanand");
 if (!profile) throw new Error("The portfolio profile is missing.");
 const { name, role, location, email } = profile.data;
+const [givenName, ...familyNames] = name.split(" ");
+const resume =
+  "https://drive.google.com/file/d/1x4HWdyhLU385gdNF4N_C3SwK1_5hhEGI/view";
 ---
 
 <!doctype html>
@@ -12,19 +18,90 @@ const { name, role, location, email } = profile.data;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f2e7" />
+    <meta
+      name="description"
+      content="Mukthanand Reddy Marri, a software engineer in Hyderabad working across backend systems, web applications and applied AI."
+    />
     <meta name="robots" content="noindex" />
-    <title>{name} · Field Notes</title>
+    <title>{name} · Software Engineer</title>
   </head>
   <body>
-    <main>
-      <p class="role">
-        {role} · {location}
-      </p>
-      <h1>{name}</h1>
-      <p>
-        <em>Field Notes</em>
-      </p>
-      <a href={`mailto:${email}`}>Get in touch</a>
-    </main>
+    <a class="skip" href="#intro">
+      Skip to introduction
+    </a>
+    <div class="shell">
+      <header>
+        <a class="brand" href="/" aria-label={name + " home"}>
+          <svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
+            <rect width="36" height="36" rx="10" fill="currentColor" />
+            <path
+              d="m6 24 6-14-1 12 8-12-2 13 10-13-4 15 7-4"
+              fill="none"
+              stroke="#f3efdc"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>
+            {givenName}
+            <span class="brand-family"> {familyNames.join(" ")}</span>
+          </span>
+        </a>
+        <nav aria-label="Primary">
+          <a href="https://github.com/Mukthanand21">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a class="resume" href={resume}>
+            Résumé <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </header>
+      <main id="intro" tabindex="-1">
+        <div class="hero">
+          <div class="introduction">
+            <p class="location">
+              <span class="pin" aria-hidden="true"></span>
+              {role}
+            </p>
+            <h1>
+              {givenName} <em>{familyNames.join(" ")}</em>
+            </h1>
+            <p class="lead">
+              I build web applications and the systems behind them.
+            </p>
+            <p class="story">
+              At Viswam AI, I worked on document retrieval and tools for medical
+              camps. I’m interested in where applied AI fits into the software
+              people use every day.
+            </p>
+            <div class="actions">
+              <a class="contact" href={`mailto:${email}`}>
+                Get in touch <span aria-hidden="true">↗</span>
+              </a>
+              <details class="experience">
+                <summary>My experience</summary>
+                <p>
+                  At <strong>Viswam AI, IIIT Hyderabad</strong>, I worked on
+                  PostgreSQL retrieval for Swecha Corpus and contributed to the
+                  doctor-unregistration flow in Swecha’s open-source
+                  medical-camp software.
+                </p>
+              </details>
+            </div>
+          </div>
+          <figure class="place">
+            <SignaturePrint />
+            <figcaption>
+              <span class="place-line"></span>
+              {location}
+            </figcaption>
+          </figure>
+        </div>
+        <SelectedWork />
+        <ProfessionalExperience />
+      </main>
+    </div>
   </body>
 </html>

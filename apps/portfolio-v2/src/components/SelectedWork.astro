@@ -1,0 +1,320 @@
+---
+import PassagePrint from "./PassagePrint.astro";
+---
+
+<section class="work" aria-labelledby="selected-work">
+  <div class="work-heading">
+    <h2 id="selected-work">
+      Selected <em>work.</em>
+    </h2>
+    <div class="jump-links" aria-label="Project shortcuts">
+      <a href="#ask-your-corpus">Ask Your Corpus ↓</a>
+      <a href="#swecha-ehrs">Swecha eHRS ↓</a>
+    </div>
+  </div>
+  <article class="corpus" id="ask-your-corpus" aria-labelledby="corpus-title">
+    <div class="corpus-copy">
+      <p class="context">Swecha Corpus · Document retrieval</p>
+      <h3 id="corpus-title">Ask Your Corpus</h3>
+      <p class="premise">
+        From a half-remembered phrase to the passage it came from.
+      </p>
+      <p>
+        I worked on hybrid retrieval over document segments in PostgreSQL and
+        connected the search flow to the client. Full-text search follows shared
+        words; trigram similarity helps when the spelling drifts.
+      </p>
+      <a
+        class="source-link"
+        href="https://code.swecha.org/corpus/corpus-client-app"
+      >
+        Corpus client repository ↗
+      </a>
+    </div>
+    <figure class="passages">
+      <PassagePrint />
+      <figcaption>Retrieving a passage · Concept illustration</figcaption>
+    </figure>
+  </article>
+  <article class="camp" id="swecha-ehrs" aria-labelledby="camp-title">
+    <div class="camp-copy">
+      <p class="context">Open source · Medical-camp software</p>
+      <h3 id="camp-title">Swecha eHRS</h3>
+      <p class="premise">
+        When a doctor leaves the camp, who can the next volunteer assign?
+      </p>
+      <p>
+        I contributed React and TypeScript interface changes and tests for the
+        doctor-unregistration workflow. The volunteer making the change and the
+        person assigning the next patient both rely on the same availability
+        state.
+      </p>
+      <div class="evidence">
+        <a
+          class="source-link"
+          href="https://code.swecha.org/healthcare/medical-camp/ehrs-frontend-vite"
+        >
+          Frontend source ↗
+        </a>
+        <a
+          class="source-link"
+          href="https://code.swecha.org/healthcare/medical-camp/ehrs-fastapi"
+        >
+          FastAPI backend ↗
+        </a>
+      </div>
+    </div>
+    <div class="roster">
+      <p class="context">Illustrative workflow · Synthetic roster</p>
+      <fieldset>
+        <legend>Doctor A’s shift</legend>
+        <label>
+          <input type="radio" name="shift" checked /> On duty
+        </label>
+        <label>
+          <input class="off-duty" type="radio" name="shift" /> Ended
+        </label>
+      </fieldset>
+      <div class="assignment">
+        <p class="roster-title">Available for assignment</p>
+        <ul>
+          <li class="doctor-a">
+            <span aria-hidden="true">A</span>Doctor A
+          </li>
+          <li>
+            <span aria-hidden="true">B</span>Doctor B
+          </li>
+        </ul>
+      </div>
+      <p class="on-view">The next volunteer can assign either doctor.</p>
+      <p class="off-view">Only Doctor B appears for the next volunteer.</p>
+    </div>
+  </article>
+</section>
+<style>
+  .work {
+    border-top: 1px solid var(--rule);
+    padding-bottom: clamp(2rem, 5vw, 5rem);
+  }
+  .work-heading,
+  .jump-links,
+  .evidence {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .work-heading {
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-block: 1.2rem;
+  }
+  .work h2,
+  .work h3,
+  .work figure {
+    margin: 0;
+  }
+  .work h2 {
+    font-size: clamp(1.65rem, 3vw, 2.65rem);
+    line-height: 1.1;
+    font-weight: 540;
+    letter-spacing: -0.06em;
+  }
+  .work h2 em {
+    font-family: var(--serif);
+    font-weight: 400;
+    color: var(--pine);
+  }
+  .jump-links,
+  .evidence {
+    gap: 0 1.2rem;
+  }
+  .jump-links a,
+  .source-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-underline-offset: 0.28em;
+    font-size: 0.84rem;
+  }
+  .jump-links a {
+    text-decoration: none;
+  }
+  .jump-links a:hover {
+    text-decoration: underline;
+  }
+  .work article {
+    scroll-margin-top: 1rem;
+  }
+  .work h3 {
+    font-size: clamp(2rem, 4.2vw, 3.8rem);
+    font-weight: 545;
+    line-height: 1;
+    letter-spacing: -0.065em;
+    margin: 0.75rem 0;
+  }
+  .work .context,
+  .passages figcaption {
+    font: 0.71rem/1.5 var(--mono);
+  }
+  .premise {
+    font-size: clamp(1.22rem, 2vw, 1.55rem);
+    line-height: 1.25;
+    letter-spacing: -0.034em;
+    max-width: 32ch;
+  }
+  .premise + p {
+    margin: 1rem 0 0.6rem;
+    line-height: 1.55;
+    max-width: 51ch;
+  }
+  .corpus {
+    background: #223f36;
+    color: #f6f2df;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: clamp(1.4rem, 3.3vw, 3rem);
+    border-radius: 6px;
+  }
+  .corpus .context,
+  .corpus figcaption {
+    color: #cedac6;
+  }
+  .corpus .premise + p {
+    color: #d5e0ce;
+  }
+  .corpus .source-link {
+    color: #f5ce9c;
+  }
+  .passages svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .passages figcaption {
+    text-align: center;
+  }
+  .camp {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 4.5vw, 4.6rem);
+    align-items: center;
+    padding: clamp(1.6rem, 3.5vw, 3.4rem) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .camp-copy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .camp .context,
+  .camp .source-link {
+    color: var(--oxide);
+  }
+  .camp .premise + p {
+    color: var(--muted);
+  }
+  .roster {
+    grid-column: 1;
+    grid-row: 1;
+    background: #ece2cf;
+    border-radius: 6px;
+    padding: clamp(1.2rem, 2.7vw, 2.5rem);
+    color: #40392b;
+    border-left: 4px solid #a65c3e;
+  }
+  .roster fieldset {
+    margin: 0.8rem 0 1rem;
+    padding: 0;
+    border: 0;
+  }
+  .roster legend,
+  .roster-title {
+    font-weight: 600;
+    font-size: 0.98rem;
+    letter-spacing: -0.02em;
+  }
+  .roster label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    min-height: 44px;
+    padding-right: 1rem;
+  }
+  .roster input {
+    accent-color: #81462d;
+    margin: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+  .assignment {
+    background: #faf5e9;
+    border: 1px solid #c3b59c;
+    border-radius: 4px;
+    padding: 0.9rem 1rem;
+  }
+  .assignment ul {
+    padding: 0;
+    margin: 0.5rem 0 0;
+    list-style: none;
+    min-height: 4.7rem;
+  }
+  .assignment li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    border-top: 1px solid #d9cebb;
+    padding: 0.36rem 0;
+    font-size: 0.9rem;
+  }
+  .assignment li span {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #dce5d7;
+    color: #314f40;
+    font: 600 0.7rem var(--mono);
+  }
+  .roster > p:last-child,
+  .on-view {
+    font-size: 0.82rem;
+    margin-top: 0.7rem;
+  }
+  .off-view,
+  .roster:has(.off-duty:checked) :is(.doctor-a, .on-view) {
+    display: none;
+  }
+  .roster:has(.off-duty:checked) .off-view {
+    display: block;
+  }
+  @media (max-width: 760px) {
+    .corpus,
+    .camp {
+      grid-template-columns: 1fr;
+    }
+    .passages {
+      width: min(100%, 24rem);
+      justify-self: center;
+    }
+    .camp-copy,
+    .roster {
+      grid-column: auto;
+      grid-row: auto;
+    }
+    .camp {
+      gap: 1rem;
+    }
+    .jump-links a {
+      min-height: 40px;
+    }
+    .work-heading {
+      padding-block: 0.9rem;
+    }
+    .corpus {
+      gap: 0.1rem;
+    }
+  }
+</style>
