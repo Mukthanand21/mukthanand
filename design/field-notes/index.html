@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mukthanand Reddy Marri — field notes on software handoffs</title>
+  <meta name="description" content="Software engineer in Hyderabad. Field notes on retrieval systems and medical-camp workflows, and the handoffs between systems and people.">
+  <meta name="theme-color" content="#f3eee2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20fill='%23f3eee2'/%3E%3Cpath%20d='M4%2019%2019%205'%20stroke='%231c2c24'%20stroke-width='2'/%3E%3Ccircle%20cx='19'%20cy='5'%20r='3'%20fill='%239d4527'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="index.html" aria-label="Mukthanand Reddy Marri, home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 19 19 5" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="4" cy="19" r="1.7" fill="currentColor"/>
+            <circle cx="19" cy="5" r="2.6" fill="#9d4527"/>
+          </svg>
+        </span>
+        <span class="brand-name">Mukthanand <span class="brand-rest">Reddy Marri</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#notes">Field notes</a>
+        <a class="nav-optional" href="#experience">Experience</a>
+        <a class="nav-resume" href="https://drive.google.com/file/d/1x4HWdyhLU385gdNF4N_C3SwK1_5hhEGI/view">Résumé ↗</a>
+        <a class="pill" href="#contact">Contact ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <p class="kicker"><span class="num">01</span> Software engineer / Hyderabad, India</p>
+        <h1 id="hero-title">Mukthanand <em>Reddy</em> Marri.</h1>
+        <p class="lede">I work on the handoffs: a question reaching its source, a change reaching the next person who needs it.</p>
+        <p class="plain">At Viswam AI, I worked on document retrieval and open-source medical-camp workflows. Before that, curriculum animation tools. I care about the boundary where a system meets the person using it.</p>
+        <div class="hero-actions">
+          <a class="button" href="#notes">Read the field notes ↓</a>
+          <a class="button ghost" href="https://drive.google.com/file/d/1x4HWdyhLU385gdNF4N_C3SwK1_5hhEGI/view">Résumé ↗</a>
+        </div>
+        <div class="hero-meta">
+          <span>AI internship · 2026</span>
+          <span>CS, ICFAI Tech</span>
+          <span>SDE · Backend · Applied AI</span>
+        </div>
+      </div>
+
+      <figure class="plate" data-path-plate data-stage="source">
+        <div class="plate-head">
+          <span>Plate 01 · The retrieval path</span>
+          <b>Fig. 01</b>
+        </div>
+        <div class="plate-body">
+          <div class="plate-stage">
+            <svg viewBox="0 0 760 450" role="img" aria-labelledby="rp1-title rp1-desc">
+  <title id="rp1-title">The retrieval path</title>
+  <desc id="rp1-desc">An isometric plate. A query moves from a stack of source passages, through a rack of index cards, to a highlighted passage in an open reader.</desc>
+  <defs>
+    <pattern id="rp1-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M18 0H0V18" fill="none" stroke="#d6ccb6" stroke-width=".7"/>
+    </pattern>
+    <marker id="rp1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#2f5da8"/>
+    </marker>
+  </defs>
+  <rect width="760" height="450" fill="url(#rp1-grid)" opacity=".5"/>
+  <ellipse cx="390" cy="407" rx="300" ry="27" fill="#1c2c24" opacity=".07"/>
+  <polygon points="100,296 385,150 690,298 410,438" fill="#ded3ba" stroke="#a2957a"/>
+  <polygon points="110,288 385,145 680,290 410,428" fill="#eae1cd" stroke="#a2957a"/>
+  <path d="M110 288 410 428 680 290" fill="none" stroke="#c3b79d"/>
+  <text x="104" y="252" text-anchor="end" class="stage-label">QUERY</text>
+  <path d="M112 270 C 168 270, 202 258, 254 258 S 348 270, 402 282 S 520 246, 574 234" fill="none" stroke="#2f5da8" stroke-width="1.6" stroke-dasharray="3 5" marker-end="url(#rp1-arrow)" opacity=".8"/>
+  <circle cx="112" cy="270" r="4" fill="#2f5da8"/>
+
+  <g id="station-source" class="station">
+    <ellipse id="halo-source" class="halo" cx="252" cy="258" rx="116" ry="44" fill="#2f5da8"/>
+    <g stroke="#a2957a">
+      <polygon points="130,286 240,231 365,291 255,346" fill="#d8cdb6"/>
+      <g transform="translate(0,-11)"><polygon points="130,286 240,231 365,291 255,346" fill="#e9dfc9"/></g>
+      <g transform="translate(0,-22)"><polygon points="130,286 240,231 365,291 255,346" fill="#efe6d2"/></g>
+      <g transform="translate(0,-33)"><polygon points="130,286 240,231 365,291 255,346" fill="#f4ecda"/></g>
+      <g transform="translate(0,-44)"><polygon points="130,286 240,231 365,291 255,346" fill="#f9f2e2"/></g>
+      <g transform="translate(0,-55)"><polygon points="130,286 240,231 365,291 255,346" fill="#fffaf0"/></g>
+    </g>
+    <g stroke="#b3a58a" stroke-width="1" opacity=".85">
+      <path d="M162 242 242 202"/>
+      <path d="M172 257 252 217"/>
+      <path d="M182 272 262 232"/>
+      <path d="M194 286 274 246"/>
+    </g>
+  </g>
+
+  <g id="station-index" class="station">
+    <ellipse id="halo-index" class="halo" cx="415" cy="294" rx="98" ry="38" fill="#9d4527"/>
+    <polygon points="335,296 415,258 495,296 415,334" fill="#ded3ba" stroke="#a2957a"/>
+    <polygon points="335,296 415,334 495,296 495,305 415,343 335,305" fill="#c9bda3" stroke="#a2957a"/>
+    <polygon points="343,296 415,262 487,296 415,330" fill="#eae1cd" stroke="#c3b79d"/>
+    <path d="M335 305 415 343 495 305" fill="none" stroke="#b3a68b"/>
+
+    <g stroke="#a2957a">
+      <polygon points="354,303 382,289 382,199 354,213" fill="#f8f2e2"/>
+      <polygon points="382,289 389,285.5 389,195.5 382,199" fill="#e5dbc5"/>
+      <polygon points="354,213 382,199 389,202.5 361,216.5" fill="#fffaf0"/>
+    </g>
+    <g stroke="#c3b79d" stroke-width=".9">
+      <path d="M360 231 377 222.5"/>
+      <path d="M360 242 377 233.5"/>
+      <path d="M360 253 374 245.5"/>
+    </g>
+
+    <g stroke="#8f8269">
+      <polygon points="389,320 417,306 417,194 389,208" fill="#b05532"/>
+      <polygon points="417,306 424,302.5 424,190.5 417,194" fill="#8f3d22"/>
+      <polygon points="389,208 417,194 424,197.5 396,211.5" fill="#cc7048"/>
+    </g>
+    <g stroke="#e3a184" stroke-width=".9" opacity=".65">
+      <path d="M396 228 410 221"/>
+      <path d="M396 239 410 232"/>
+      <path d="M396 250 410 243"/>
+    </g>
+
+    <g stroke="#a2957a">
+      <polygon points="424,331 452,317 452,239 424,253" fill="#f8f2e2"/>
+      <polygon points="452,317 459,313.5 459,235.5 452,239" fill="#e5dbc5"/>
+      <polygon points="424,253 452,239 459,242.5 431,256.5" fill="#fffaf0"/>
+    </g>
+    <g stroke="#c3b79d" stroke-width=".9">
+      <path d="M430 267 447 258.5"/>
+      <path d="M430 278 447 269.5"/>
+    </g>
+    <path d="M339 299 415 337" stroke="#b3a68b" opacity=".6"/>
+  </g>
+
+  <g id="station-reader" class="station">
+    <ellipse id="halo-reader" class="halo" cx="586" cy="248" rx="98" ry="40" fill="#2f5da8"/>
+    <polygon points="500,300 585,260 670,300 585,340" fill="#e3d9c3" stroke="#a2957a"/>
+    <polygon points="500,300 585,340 670,300 670,309 585,349 500,309" fill="#d2c6ac" stroke="#a2957a"/>
+    <g stroke="#a2957a">
+      <polygon points="514,284 585,250 585,168 514,202" fill="#fbf5e6"/>
+      <polygon points="585,250 656,284 656,202 585,168" fill="#fffaf0"/>
+    </g>
+    <path d="M585 168 585 250" stroke="#b3a58a"/>
+    <g stroke="#b3a58a" stroke-width="1" opacity=".85">
+      <path d="M527 216 566 234.5"/>
+      <path d="M527 229 566 247.5"/>
+      <path d="M527 242 556 256.5"/>
+      <path d="M599 215 649 240"/>
+      <path d="M599 228 649 253"/>
+      <path d="M599 241 635 259"/>
+    </g>
+    <path d="M599 251 646 274" stroke="#2f5da8" stroke-width="4" opacity=".7"/>
+    <path d="M599 261 629 275.5" stroke="#2f5da8" stroke-width="4" opacity=".25"/>
+  </g>
+
+  <text x="252" y="368" text-anchor="middle" class="stage-label">01 / SOURCE</text>
+  <text x="415" y="376" text-anchor="middle" class="stage-label">02 / INDEX</text>
+  <text x="586" y="370" text-anchor="middle" class="stage-label">03 / READER</text>
+</svg>
+            <div class="query-token" aria-hidden="true">medcine</div>
+          </div>
+          <div class="stage-tabs" role="group" aria-label="Choose a retrieval stage">
+            <button type="button" data-stage-btn="source" aria-pressed="true">01 Source</button>
+            <button type="button" data-stage-btn="index" aria-pressed="false">02 Index</button>
+            <button type="button" data-stage-btn="reader" aria-pressed="false">03 Reader</button>
+          </div>
+          <div class="plate-note" aria-live="polite">
+            <strong data-stage-label>Source documents</strong>
+            <p data-stage-note>A reader remembers a phrase imperfectly. The path starts with searchable passages, before any ranking happens.</p>
+          </div>
+        </div>
+        <figcaption>
+          <span>Illustrative model · not production data</span>
+          <a href="corpus.html">Open the Corpus note →</a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="thesis">
+      <div class="thesis-inner">
+        <span><b>A portfolio is a set of handoffs</b>, not a list of screens.</span>
+        <span class="route">
+          a question
+          <svg viewBox="0 0 74 12" fill="none" aria-hidden="true">
+            <path d="M1 6H64" stroke="currentColor" stroke-dasharray="3 4"/>
+            <path d="M64 1 73 6 64 11" stroke="currentColor"/>
+          </svg>
+          its source
+        </span>
+      </div>
+    </div>
+
+    <section class="section" id="notes" aria-labelledby="notes-title">
+      <div class="section-head">
+        <div class="section-title">
+          <p class="kicker"><span class="num">02</span> Field notes</p>
+          <h2 id="notes-title">Two systems, <em>one question.</em></h2>
+        </div>
+        <p>What happens between an action and the next person who sees it? These two studies follow that gap: one in document retrieval, one at a medical camp.</p>
+      </div>
+
+      <div class="notes-grid">
+        <a class="note-card corpus" href="corpus.html">
+          <figure aria-hidden="true">
+            <svg viewBox="0 0 520 210">
+              <defs>
+                <pattern id="mc-grid" width="15" height="15" patternUnits="userSpaceOnUse">
+                  <path d="M15 0H0V15" fill="none" stroke="#d6ccb6" stroke-width=".6"/>
+                </pattern>
+              </defs>
+              <rect width="520" height="210" fill="url(#mc-grid)" opacity=".45"/>
+              <ellipse cx="260" cy="188" rx="200" ry="15" fill="#1c2c24" opacity=".06"/>
+              <polygon points="55,150 260,52 475,153 270,250" fill="#eae1cd" stroke="#a2957a" transform="translate(0,-42)"/>
+              <g stroke="#a2957a">
+                <polygon points="95,140 145,116 200,142 150,167" fill="#d8cdb6" transform="translate(0,-22)"/>
+                <polygon points="95,140 145,116 200,142 150,167" fill="#e9dfc9" transform="translate(0,-15)"/>
+                <polygon points="95,140 145,116 200,142 150,167" fill="#f4ecda" transform="translate(0,-8)"/>
+                <polygon points="95,140 145,116 200,142 150,167" fill="#fffaf0"/>
+              </g>
+              <g stroke="#8f8269">
+                <g transform="translate(250,132)"><polygon points="0,0 7,-3 7,-40 0,-37" fill="#f8f2e2"/><polygon points="7,-3 13,-6 13,-43 7,-40" fill="#e5dbc5"/><polygon points="0,-37 7,-40 13,-43 6,-40" fill="#fffaf0"/></g>
+                <g transform="translate(266,124)"><polygon points="0,0 7,-3 7,-40 0,-37" fill="#b05532"/><polygon points="7,-3 13,-6 13,-43 7,-40" fill="#8f3d22"/><polygon points="0,-37 7,-40 13,-43 6,-40" fill="#cc7048"/></g>
+                <g transform="translate(282,116)"><polygon points="0,0 7,-3 7,-40 0,-37" fill="#f8f2e2"/><polygon points="7,-3 13,-6 13,-43 7,-40" fill="#e5dbc5"/><polygon points="0,-37 7,-40 13,-43 6,-40" fill="#fffaf0"/></g>
+              </g>
+              <g stroke="#a2957a">
+                <polygon points="350,125 384,109 384,75 350,91" fill="#fbf5e6"/>
+                <polygon points="384,109 420,125 420,91 384,75" fill="#fffaf0"/>
+                <path d="M384 75 384 109"/>
+              </g>
+              <path d="M384 97 414 111" stroke="#2f5da8" stroke-width="3" opacity=".7"/>
+              <path d="M48 138 C 90 138, 120 128, 160 124 S 300 116, 348 110" fill="none" stroke="#2f5da8" stroke-width="1.4" stroke-dasharray="3 5" opacity=".7"/>
+              <circle cx="48" cy="138" r="4" fill="#2f5da8"/>
+            </svg>
+          </figure>
+          <div class="card-body">
+            <div class="card-top"><span>Field note 01</span><span>Retrieval</span></div>
+            <h3>From question <em>to passage.</em></h3>
+            <p>Hybrid retrieval for Swecha Corpus, where a question has to lead to an inspectable source in a multilingual collection.</p>
+            <span class="card-link">Read the note ↗</span>
+          </div>
+        </a>
+
+        <a class="note-card ehrs" href="ehrs.html">
+          <figure aria-hidden="true">
+            <svg viewBox="0 0 520 210">
+              <defs>
+                <pattern id="mh-grid" width="15" height="15" patternUnits="userSpaceOnUse">
+                  <path d="M15 0H0V15" fill="none" stroke="#d6ccb6" stroke-width=".6"/>
+                </pattern>
+              </defs>
+              <rect width="520" height="210" fill="url(#mh-grid)" opacity=".45"/>
+              <ellipse cx="260" cy="188" rx="205" ry="15" fill="#1c2c24" opacity=".06"/>
+              <polygon points="45,145 260,48 480,148 268,245" fill="#eae1cd" stroke="#a2957a" transform="translate(0,-45)"/>
+              <g stroke="#a2957a">
+                <polygon points="80,140 116,123 154,141 118,158" fill="#dfe5d8"/>
+                <polygon points="80,140 118,158 118,174 80,156" fill="#c7d0bd"/>
+                <polygon points="118,158 154,141 154,157 118,174" fill="#b7c2ad"/>
+                <polygon points="98,128 118,118 138,128 118,138" fill="#2d5543"/>
+                <polygon points="98,128 118,138 118,152 98,142" fill="#234435"/>
+                <polygon points="118,138 138,128 138,142 118,152" fill="#1b3529"/>
+              </g>
+              <g stroke="#a2957a">
+                <polygon points="230,127 268,109 308,128 270,146" fill="#dfe5d8"/>
+                <polygon points="230,127 270,146 270,162 230,143" fill="#c7d0bd"/>
+                <polygon points="270,146 308,128 308,144 270,162" fill="#b7c2ad"/>
+                <polygon points="249,113 270,103 291,113 270,123" fill="#b05532"/>
+                <polygon points="249,113 270,123 270,137 249,127" fill="#8f3d22"/>
+                <polygon points="270,123 291,113 291,127 270,137" fill="#73301b"/>
+              </g>
+              <g stroke="#a2957a">
+                <polygon points="375,140 411,123 449,141 413,158" fill="#dfe5d8"/>
+                <polygon points="375,140 413,158 413,174 375,156" fill="#c7d0bd"/>
+                <polygon points="413,158 449,141 449,157 413,174" fill="#b7c2ad"/>
+                <polygon points="393,128 413,118 433,128 413,138" fill="#2d5543"/>
+                <polygon points="393,128 413,138 413,152 393,142" fill="#234435"/>
+                <polygon points="413,138 433,128 433,142 413,152" fill="#1b3529"/>
+              </g>
+              <path d="M154 149 C 180 149, 196 143, 230 138" fill="none" stroke="#9d4527" stroke-width="1.4" stroke-dasharray="3 4"/>
+              <path d="M308 138 C 340 138, 352 144, 375 149" fill="none" stroke="#9d4527" stroke-width="1.4" stroke-dasharray="3 4"/>
+              <rect x="246" y="72" width="50" height="18" fill="#1c2c24"/>
+              <text x="271" y="85" text-anchor="middle" fill="#f3eee2" font-family="ui-monospace, monospace" font-size="9" letter-spacing="1">DR. A</text>
+              <path d="M271 90 271 108" stroke="#1c2c24" stroke-dasharray="2 3"/>
+            </svg>
+          </figure>
+          <div class="card-body">
+            <div class="card-top"><span>Field note 02</span><span>Healthcare</span></div>
+            <h3>The handoff <em>at the camp.</em></h3>
+            <p>A doctor-unregistration flow in Swecha eHRS, viewed from both sides of the interface: the volunteer acting and the next person seeing it.</p>
+            <span class="card-link">Read the note ↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="experience-grid">
+        <div class="experience-intro">
+          <p class="kicker"><span class="num">03</span> Experience</p>
+          <h2 id="experience-title">Learning inside <em>shared codebases.</em></h2>
+          <p>Team codebases, review workflows and open-source projects taught me to make changes that another person can understand and trust.</p>
+          <p class="edu">Computer Science · ICFAI Tech Hyderabad · 2026</p>
+        </div>
+        <div class="exp-list">
+          <article class="exp-item">
+            <p class="when">Jan – Jun 2026</p>
+            <div>
+              <h3>Viswam AI</h3>
+              <p>Full-time AI internship at IIIT Hyderabad. I worked on document retrieval and contributed to open-source application workflows for medical camps.</p>
+              <a href="assets/viswam-internship.png">View internship certificate ↗</a>
+            </div>
+          </article>
+          <article class="exp-item">
+            <p class="when">2024</p>
+            <div>
+              <h3>Skillbanc</h3>
+              <p>Project internship building curriculum-oriented animation templates with Python and Manim, so one scene could produce related examples.</p>
+              <a href="https://github.com/Skillbanc/manim-templates">Explore the upstream templates ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="other" aria-labelledby="other-title">
+      <div class="section-head">
+        <div class="section-title">
+          <p class="kicker"><span class="num">04</span> Also built</p>
+          <h2 id="other-title">Smaller <em>experiments.</em></h2>
+        </div>
+        <p>Projects that sit outside the two field notes. Each one is a different way of putting a retrieval or data idea in front of a person.</p>
+      </div>
+      <div class="work-list">
+        <div class="work-row">
+          <a href="https://t.me/scheme_saathi_bot">Scheme Saathi ↗</a>
+          <p>Telugu-first text and voice guidance for exploring government schemes.</p>
+          <span class="type">Conversational interface</span>
+        </div>
+        <div class="work-row">
+          <a href="https://faqsense.streamlit.app">FAQSense ↗</a>
+          <p>An FAQ assistant combining embedding retrieval with answer generation.</p>
+          <span class="type">Retrieval + generation</span>
+        </div>
+        <div class="work-row">
+          <a href="https://github.com/Mukthanand21/MediFlow.ai">MediFlow.ai ↗</a>
+          <p>A pharmacy application connecting inventory records with sales forecasting.</p>
+          <span class="type">Data application</span>
+        </div>
+        <div class="work-row">
+          <a href="https://github.com/Skillbanc/manim-templates">Skillbanc templates ↗</a>
+          <p>Reusable Manim scenes for turning curriculum topics into animated examples.</p>
+          <span class="type">Educational tools</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="contact-inner">
+      <p class="kicker"><span class="num">05</span> Contact</p>
+      <h2>Let's talk about the <em>handoff.</em></h2>
+      <a class="contact-mail" href="mailto:mukthanandreddy21@gmail.com">mukthanandreddy21@gmail.com ↗</a>
+      <div class="contact-links">
+        <a href="https://drive.google.com/file/d/1x4HWdyhLU385gdNF4N_C3SwK1_5hhEGI/view">Résumé ↗</a>
+        <a href="https://github.com/Mukthanand21">GitHub ↗</a>
+        <a href="corpus.html">Corpus note</a>
+        <a href="ehrs.html">eHRS note</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+      <div class="colophon">
+        <span>Static field guide · HTML, CSS, a little JavaScript · No tracking</span>
+        <span>Hyderabad, India · 2026</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

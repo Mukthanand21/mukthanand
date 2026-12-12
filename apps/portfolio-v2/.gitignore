@@ -1,0 +1,12 @@
+!/package-lock.json
+/.astro/
+/test-results/
+/playwright-report/
+/.playwright/
+/.vercel/
+/playwright/.cache/
+/playwright/.auth/
+/blob-report/
+/coverage/
+/tmp/
+/screenshots/

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The handoff at the camp — Swecha eHRS field note</title>
+  <meta name="description" content="A field note on doctor unregistration in Swecha eHRS: a medical-camp workflow viewed from both sides of the interface.">
+  <meta name="theme-color" content="#f3eee2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20fill='%23f3eee2'/%3E%3Cpath%20d='M4%2019%2019%205'%20stroke='%231c2c24'%20stroke-width='2'/%3E%3Ccircle%20cx='19'%20cy='5'%20r='3'%20fill='%239d4527'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="index.html" aria-label="Mukthanand Reddy Marri, home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 19 19 5" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="4" cy="19" r="1.7" fill="currentColor"/>
+            <circle cx="19" cy="5" r="2.6" fill="#9d4527"/>
+          </svg>
+        </span>
+        <span class="brand-name">Mukthanand <span class="brand-rest">Reddy Marri</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="index.html#notes">Field notes</a>
+        <a class="nav-optional" href="index.html#experience">Experience</a>
+        <a class="nav-resume" href="https://drive.google.com/file/d/1x4HWdyhLU385gdNF4N_C3SwK1_5hhEGI/view">Résumé ↗</a>
+        <a class="pill" href="index.html#contact">Contact ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <a class="breadcrumb" href="index.html#notes">
+          <svg viewBox="0 0 14 10" aria-hidden="true"><path d="M13 5H2M6 1 2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          Field notes
+        </a>
+        <p class="kicker"><span class="num">02</span> Healthcare workflows</p>
+        <h1 id="case-title">The handoff <em>at the camp.</em></h1>
+        <p class="lede">I contributed frontend refinements and worked on doctor unregistration for Swecha's open-source medical-camp software.</p>
+        <div class="case-meta">
+          <span class="chip">React + TypeScript</span>
+          <span class="chip">Doctor unregistration</span>
+          <span class="chip">FastAPI context</span>
+        </div>
+      </div>
+
+      <aside class="record" aria-label="Field record">
+        <div class="record-head"><span>Field record 02</span><span>eHRS</span></div>
+        <dl>
+          <div>
+            <dt>System</dt>
+            <dd><b>Swecha eHRS</b> — medical-camp registration, consultation and volunteer coordination in one application.</dd>
+          </div>
+          <div>
+            <dt>My part</dt>
+            <dd>React and TypeScript interface changes, tests, and work across the doctor-unregistration flow.</dd>
+          </div>
+          <div>
+            <dt>Shared state</dt>
+            <dd>Assignment state belongs to a FastAPI service. A local selection can become stale as another volunteer works.</dd>
+          </div>
+          <div>
+            <dt>Evidence</dt>
+            <dd><a href="https://code.swecha.org/healthcare/medical-camp/ehrs-frontend-vite">Frontend repository ↗</a> · <a href="https://code.swecha.org/healthcare/medical-camp/ehrs-fastapi">Backend repository ↗</a></dd>
+          </div>
+        </dl>
+        <p class="record-note">Written from the existing project record. No patient data is shown or implied.</p>
+      </aside>
+    </section>
+
+    <section class="case-section" aria-labelledby="handoff-title">
+      <h2 id="handoff-title">One change, <em>two views.</em></h2>
+      <div>
+        <p>A medical camp brings registration, consultation and volunteer coordination into a shared application. Removing a doctor from the assignment flow changes what the next volunteer should be able to select. Follow the change below.</p>
+
+        <div class="handoff" data-handoff data-state="available">
+          <div class="state-card">
+            <p class="state-label">Assignment list / volunteer view</p>
+            <p class="state-main" id="state" aria-live="polite">Doctor A is available for assignment.</p>
+            <p class="state-sub" id="next-view">The next volunteer sees Doctor A in the assignment list.</p>
+            <div class="btn-row">
+              <button type="button" id="change">Unregister Doctor A</button>
+              <button type="button" class="ghost" id="reset" disabled>Reset session</button>
+            </div>
+            <p class="handoff-log" id="log">State: requested → confirmed → visible to the next volunteer.</p>
+          </div>
+          <div class="handoff-steps">
+            <div>
+              <b>01 / Requested</b>
+              <p>A volunteer removes Doctor A from the assignment list.</p>
+            </div>
+            <div>
+              <b>02 / Confirmed</b>
+              <p>The shared service records the change. The action is no longer local to one screen.</p>
+            </div>
+            <div>
+              <b>03 / Visible</b>
+              <p>The next volunteer sees an updated list. A stale local selection should not survive.</p>
+            </div>
+          </div>
+        </div>
+        <noscript>
+          <p class="caption">The interactive change needs JavaScript; the three states in this section describe the same flow.</p>
+        </noscript>
+        <p class="caption">Synthetic example. The interaction explains a state change without displaying a patient record or calling the eHRS service.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="work-title">
+      <h2 id="work-title">The interface is <em>the easy part.</em></h2>
+      <div>
+        <div class="two-col">
+          <div>
+            <p class="label">My work</p>
+            <p>I made React and TypeScript interface changes, wrote tests and worked across the doctor-unregistration flow. I was contributing to an established team codebase with review and merge-request workflows.</p>
+          </div>
+          <div>
+            <p class="label">The boundary I watched</p>
+            <p>An action starts in the interface, but the assignment state belongs to the shared service. Removing a doctor has to mean the same thing to the person acting and to the next volunteer opening the list.</p>
+          </div>
+        </div>
+        <div class="callout">
+          <p><b>Three states I look for.</b> A requested change, a confirmed change, and an error that leaves the operator a clear recovery path. Those are the checks I would use when reviewing this workflow.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="architecture-title">
+      <h2 id="architecture-title">Shared state, <em>local screens.</em></h2>
+      <div>
+        <p>The React frontend communicates with a FastAPI backend. Registration, assignment and consultation share one operational state; the screens are only views onto it.</p>
+        <p>That is why the handoff matters more than the button. A change is only finished when the next person sees a consistent state, not when the first click succeeds.</p>
+        <div class="flow" role="group" aria-label="How a change travels">
+          <div class="flow-node"><b>React client</b><span>local screens</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><b>FastAPI service</b><span>shared assignment state</span></div>
+          <div class="flow-arrow" aria-hidden="true">→</div>
+          <div class="flow-node"><b>Next volunteer</b><span>updated list</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">What can be <em>checked.</em></h2>
+      <div>
+        <p>The upstream repositories document the project architecture. The internship certificate verifies the dates and full-time placement. These links establish project context; they do not attribute every feature in a shared codebase to me.</p>
+        <div class="links">
+          <a href="https://code.swecha.org/healthcare/medical-camp/ehrs-frontend-vite">Frontend repository ↗</a>
+          <a href="https://code.swecha.org/healthcare/medical-camp/ehrs-fastapi">Backend repository ↗</a>
+          <a href="assets/viswam-internship.png">Internship certificate ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Next field note">
+      <p>Next field note</p>
+      <a href="corpus.html">From question to passage →</a>
+    </nav>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="contact-inner">
+      <p class="kicker"><span class="num">05</span> Contact</p>
+      <h2>Let's talk about the <em>handoff.</em></h2>
+      <a class="contact-mail" href="mailto:mukthanandreddy21@gmail.com">mukthanandreddy21@gmail.com ↗</a>
+      <div class="contact-links">
+        <a href="https://drive.google.com/file/d/1x4HWdyhLU385gdNF4N_C3SwK1_5hhEGI/view">Résumé ↗</a>
+        <a href="https://github.com/Mukthanand21">GitHub ↗</a>
+        <a href="corpus.html">Corpus note</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+      <div class="colophon">
+        <span>Illustrative demos · no production data · no network requests</span>
+        <span>Hyderabad, India · 2026</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

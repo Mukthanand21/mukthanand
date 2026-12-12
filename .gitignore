@@ -7,3 +7,19 @@ dist
 /vite.config.d.ts
 /vite.config.js
 package-lock.json
+
+# Local credentials and workspace-only material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+/.vercel/
+/portfolio-archive/
+/private/
+/tmp/
+/screenshots/
+/design/**/screenshots/
+/design/**/third-party-references/

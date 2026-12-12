@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From question to passage — Ask Your Corpus field note</title>
+  <meta name="description" content="A field note on hybrid retrieval for Swecha Corpus: PostgreSQL full-text search, trigram similarity and a reader-facing passage.">
+  <meta name="theme-color" content="#f3eee2">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Crect%20width='24'%20height='24'%20fill='%23f3eee2'/%3E%3Cpath%20d='M4%2019%2019%205'%20stroke='%231c2c24'%20stroke-width='2'/%3E%3Ccircle%20cx='19'%20cy='5'%20r='3'%20fill='%239d4527'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="index.html" aria-label="Mukthanand Reddy Marri, home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 19 19 5" stroke="currentColor" stroke-width="1.7"/>
+            <circle cx="4" cy="19" r="1.7" fill="currentColor"/>
+            <circle cx="19" cy="5" r="2.6" fill="#9d4527"/>
+          </svg>
+        </span>
+        <span class="brand-name">Mukthanand <span class="brand-rest">Reddy Marri</span></span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="index.html#notes">Field notes</a>
+        <a class="nav-optional" href="index.html#experience">Experience</a>
+        <a class="nav-resume" href="https://drive.google.com/file/d/1x4HWdyhLU385gdNF4N_C3SwK1_5hhEGI/view">Résumé ↗</a>
+        <a class="pill" href="index.html#contact">Contact ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <a class="breadcrumb" href="index.html#notes">
+          <svg viewBox="0 0 14 10" aria-hidden="true"><path d="M13 5H2M6 1 2 5l4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          Field notes
+        </a>
+        <p class="kicker"><span class="num">01</span> Retrieval systems</p>
+        <h1 id="case-title">From question <em>to passage.</em></h1>
+        <p class="lede">I worked on hybrid retrieval for Swecha Corpus: search that takes a reader's imperfect wording and leads back to an inspectable source.</p>
+        <div class="case-meta">
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">Full-text + trigram</span>
+          <span class="chip">Client workflow</span>
+        </div>
+      </div>
+
+      <figure class="plate" data-path-plate data-stage="source">
+        <div class="plate-head">
+          <span>Plate 01 · The retrieval path</span>
+          <b>Fig. 01</b>
+        </div>
+        <div class="plate-body">
+          <div class="plate-stage">
+            <svg viewBox="0 0 760 450" role="img" aria-labelledby="rp2-title rp2-desc">
+  <title id="rp2-title">The retrieval path</title>
+  <desc id="rp2-desc">An isometric plate. A query moves from a stack of source passages, through a rack of index cards, to a highlighted passage in an open reader.</desc>
+  <defs>
+    <pattern id="rp2-grid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <path d="M18 0H0V18" fill="none" stroke="#d6ccb6" stroke-width=".7"/>
+    </pattern>
+    <marker id="rp2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#2f5da8"/>
+    </marker>
+  </defs>
+  <rect width="760" height="450" fill="url(#rp2-grid)" opacity=".5"/>
+  <ellipse cx="390" cy="407" rx="300" ry="27" fill="#1c2c24" opacity=".07"/>
+  <polygon points="100,296 385,150 690,298 410,438" fill="#ded3ba" stroke="#a2957a"/>
+  <polygon points="110,288 385,145 680,290 410,428" fill="#eae1cd" stroke="#a2957a"/>
+  <path d="M110 288 410 428 680 290" fill="none" stroke="#c3b79d"/>
+  <text x="104" y="252" text-anchor="end" class="stage-label">QUERY</text>
+  <path d="M112 270 C 168 270, 202 258, 254 258 S 348 270, 402 282 S 520 246, 574 234" fill="none" stroke="#2f5da8" stroke-width="1.6" stroke-dasharray="3 5" marker-end="url(#rp2-arrow)" opacity=".8"/>
+  <circle cx="112" cy="270" r="4" fill="#2f5da8"/>
+
+  <g id="station-source" class="station">
+    <ellipse id="halo-source" class="halo" cx="252" cy="258" rx="116" ry="44" fill="#2f5da8"/>
+    <g stroke="#a2957a">
+      <polygon points="130,286 240,231 365,291 255,346" fill="#d8cdb6"/>
+      <g transform="translate(0,-11)"><polygon points="130,286 240,231 365,291 255,346" fill="#e9dfc9"/></g>
+      <g transform="translate(0,-22)"><polygon points="130,286 240,231 365,291 255,346" fill="#efe6d2"/></g>
+      <g transform="translate(0,-33)"><polygon points="130,286 240,231 365,291 255,346" fill="#f4ecda"/></g>
+      <g transform="translate(0,-44)"><polygon points="130,286 240,231 365,291 255,346" fill="#f9f2e2"/></g>
+      <g transform="translate(0,-55)"><polygon points="130,286 240,231 365,291 255,346" fill="#fffaf0"/></g>
+    </g>
+    <g stroke="#b3a58a" stroke-width="1" opacity=".85">
+      <path d="M162 242 242 202"/>
+      <path d="M172 257 252 217"/>
+      <path d="M182 272 262 232"/>
+      <path d="M194 286 274 246"/>
+    </g>
+  </g>
+
+  <g id="station-index" class="station">
+    <ellipse id="halo-index" class="halo" cx="415" cy="294" rx="98" ry="38" fill="#9d4527"/>
+    <polygon points="335,296 415,258 495,296 415,334" fill="#ded3ba" stroke="#a2957a"/>
+    <polygon points="335,296 415,334 495,296 495,305 415,343 335,305" fill="#c9bda3" stroke="#a2957a"/>
+    <polygon points="343,296 415,262 487,296 415,330" fill="#eae1cd" stroke="#c3b79d"/>
+    <path d="M335 305 415 343 495 305" fill="none" stroke="#b3a68b"/>
+
+    <g stroke="#a2957a">
+      <polygon points="354,303 382,289 382,199 354,213" fill="#f8f2e2"/>
+      <polygon points="382,289 389,285.5 389,195.5 382,199" fill="#e5dbc5"/>
+      <polygon points="354,213 382,199 389,202.5 361,216.5" fill="#fffaf0"/>
+    </g>
+    <g stroke="#c3b79d" stroke-width=".9">
+      <path d="M360 231 377 222.5"/>
+      <path d="M360 242 377 233.5"/>
+      <path d="M360 253 374 245.5"/>
+    </g>
+
+    <g stroke="#8f8269">
+      <polygon points="389,320 417,306 417,194 389,208" fill="#b05532"/>
+      <polygon points="417,306 424,302.5 424,190.5 417,194" fill="#8f3d22"/>
+      <polygon points="389,208 417,194 424,197.5 396,211.5" fill="#cc7048"/>
+    </g>
+    <g stroke="#e3a184" stroke-width=".9" opacity=".65">
+      <path d="M396 228 410 221"/>
+      <path d="M396 239 410 232"/>
+      <path d="M396 250 410 243"/>
+    </g>
+
+    <g stroke="#a2957a">
+      <polygon points="424,331 452,317 452,239 424,253" fill="#f8f2e2"/>
+      <polygon points="452,317 459,313.5 459,235.5 452,239" fill="#e5dbc5"/>
+      <polygon points="424,253 452,239 459,242.5 431,256.5" fill="#fffaf0"/>
+    </g>
+    <g stroke="#c3b79d" stroke-width=".9">
+      <path d="M430 267 447 258.5"/>
+      <path d="M430 278 447 269.5"/>
+    </g>
+    <path d="M339 299 415 337" stroke="#b3a68b" opacity=".6"/>
+  </g>
+
+  <g id="station-reader" class="station">
+    <ellipse id="halo-reader" class="halo" cx="586" cy="248" rx="98" ry="40" fill="#2f5da8"/>
+    <polygon points="500,300 585,260 670,300 585,340" fill="#e3d9c3" stroke="#a2957a"/>
+    <polygon points="500,300 585,340 670,300 670,309 585,349 500,309" fill="#d2c6ac" stroke="#a2957a"/>
+    <g stroke="#a2957a">
+      <polygon points="514,284 585,250 585,168 514,202" fill="#fbf5e6"/>
+      <polygon points="585,250 656,284 656,202 585,168" fill="#fffaf0"/>
+    </g>
+    <path d="M585 168 585 250" stroke="#b3a58a"/>
+    <g stroke="#b3a58a" stroke-width="1" opacity=".85">
+      <path d="M527 216 566 234.5"/>
+      <path d="M527 229 566 247.5"/>
+      <path d="M527 242 556 256.5"/>
+      <path d="M599 215 649 240"/>
+      <path d="M599 228 649 253"/>
+      <path d="M599 241 635 259"/>
+    </g>
+    <path d="M599 251 646 274" stroke="#2f5da8" stroke-width="4" opacity=".7"/>
+    <path d="M599 261 629 275.5" stroke="#2f5da8" stroke-width="4" opacity=".25"/>
+  </g>
+
+  <text x="252" y="368" text-anchor="middle" class="stage-label">01 / SOURCE</text>
+  <text x="415" y="376" text-anchor="middle" class="stage-label">02 / INDEX</text>
+  <text x="586" y="370" text-anchor="middle" class="stage-label">03 / READER</text>
+</svg>
+            <div class="query-token" aria-hidden="true">medcine</div>
+          </div>
+          <div class="stage-tabs" role="group" aria-label="Choose a retrieval stage">
+            <button type="button" data-stage-btn="source" aria-pressed="true">01 Source</button>
+            <button type="button" data-stage-btn="index" aria-pressed="false">02 Index</button>
+            <button type="button" data-stage-btn="reader" aria-pressed="false">03 Reader</button>
+          </div>
+          <div class="plate-note" aria-live="polite">
+            <strong data-stage-label>Source documents</strong>
+            <p data-stage-note>A reader remembers a phrase imperfectly. The path starts with searchable passages, before any ranking happens.</p>
+          </div>
+        </div>
+        <figcaption>
+          <span>Illustrative model · not production data</span>
+          <span>Move the query through three stages</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="case-section" aria-labelledby="path-title">
+      <h2 id="path-title">Inside the <em>retrieval path.</em></h2>
+      <div>
+        <p>Documents become passages. A retrieval service builds a candidate set in PostgreSQL, and the client presents what a reader asked for. The interesting part is not one query returning one row; it is how an imperfect question still finds a passage worth reading.</p>
+        <div class="path-steps">
+          <div class="path-step">
+            <p class="num">01 / Source</p>
+            <h3>Passages, not answers</h3>
+            <p>The unit is a searchable passage from a multilingual collection. The reader can inspect it in context instead of trusting a generated summary.</p>
+          </div>
+          <div class="path-step">
+            <p class="num">02 / Index</p>
+            <h3>Two routes into the candidate set</h3>
+            <p>PostgreSQL full-text matching rewards shared words. Trigram similarity gives partial strings a route in. Each covers a different kind of query variation.</p>
+          </div>
+          <div class="path-step">
+            <p class="num">03 / Reader</p>
+            <h3>The result has to lead back</h3>
+            <p>The client connects the query flow to the source material. A result that cannot be traced back to a document is not useful to the person reading it.</p>
+          </div>
+        </div>
+        <div class="callout">
+          <p><b>What this plate is not.</b> It is an illustration of a retrieval idea, not a live view of Corpus. It does not execute PostgreSQL, expose production data, or claim authorship of the whole platform.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="contribution-title">
+      <h2 id="contribution-title">Contribution, <em>not the whole system.</em></h2>
+      <div class="two-col">
+        <div>
+          <p class="label">My work</p>
+          <p>I worked on PostgreSQL-native hybrid retrieval over document segments and connected the query flow to the client. The collection and surrounding platform were shared work with the team.</p>
+        </div>
+        <div>
+          <p class="label">The boundary I watched</p>
+          <p>Exact matching is strong for a distinctive term. Similarity keeps a misspelling from removing a relevant passage. The trade-off is how much influence a weaker approximate match should have on the final order.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="lab-title">
+      <h2 id="lab-title">Try the <em>mismatch.</em></h2>
+      <div>
+        <div class="instrument" data-lab>
+          <div>
+            <div class="instrument-head">
+              <span>Instrument 01</span>
+              <b id="lab-status">1 query word</b>
+            </div>
+            <label for="query">Search five sample passages</label>
+            <input id="query" type="text" value="medcine" maxlength="70" autocomplete="off" spellcheck="false">
+            <div class="quick" aria-label="Example queries">
+              <button type="button" data-try="medcine">medcine</button>
+              <button type="button" data-try="medicine">medicine</button>
+              <button type="button" data-try="index">index</button>
+            </div>
+            <label for="weight" style="margin-top:14px">Exact-word weight <output id="mix">50%</output></label>
+            <input id="weight" type="range" min="0" max="100" value="50" step="5">
+            <div class="range-labels"><span>Fragments only</span><span>Words only</span></div>
+          </div>
+          <div>
+            <div class="instrument-head">
+              <span>Ranked passages</span>
+              <span>Local / synthetic</span>
+            </div>
+            <ol class="results" id="ranking" aria-live="polite"></ol>
+            <noscript>
+              <p class="caption">The ranking instrument needs JavaScript. The path above explains the same idea without it.</p>
+            </noscript>
+          </div>
+        </div>
+        <p class="caption">Start with “medcine”: approximate matching keeps the medicine passage on top even though no word matches exactly. Try “medicine” at 100% for a clean exact match. Scores combine word coverage with character-trigram similarity over five synthetic passages. This runs in your browser; it does not query PostgreSQL or measure Corpus performance.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="evidence-title">
+      <h2 id="evidence-title">What can be <em>checked.</em></h2>
+      <div>
+        <p>The upstream repositories document the project architecture. The internship certificate verifies the dates and full-time placement. These links establish project context; they do not attribute every feature in a shared codebase to me.</p>
+        <div class="links">
+          <a href="https://code.swecha.org/corpus/corpus-client-app">Corpus client repository ↗</a>
+          <a href="assets/viswam-internship.png">Internship certificate ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="next" aria-label="Next field note">
+      <p>Next field note</p>
+      <a href="ehrs.html">The handoff at the camp →</a>
+    </nav>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="contact-inner">
+      <p class="kicker"><span class="num">05</span> Contact</p>
+      <h2>Let's talk about the <em>handoff.</em></h2>
+      <a class="contact-mail" href="mailto:mukthanandreddy21@gmail.com">mukthanandreddy21@gmail.com ↗</a>
+      <div class="contact-links">
+        <a href="https://drive.google.com/file/d/1x4HWdyhLU385gdNF4N_C3SwK1_5hhEGI/view">Résumé ↗</a>
+        <a href="https://github.com/Mukthanand21">GitHub ↗</a>
+        <a href="ehrs.html">eHRS note</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+      <div class="colophon">
+        <span>Illustrative demos · no production data · no network requests</span>
+        <span>Hyderabad, India · 2026</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

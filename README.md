@@ -1,3 +1,5 @@
+For Portfolio V2 on `v2/field-notes`, start with the [Field Notes workspace guide](docs/README.md). The root application documented below is Portfolio V1.
+
 # mukthanand
 
 Personal portfolio for Mukthanand Reddy, framed as a production system / status page.

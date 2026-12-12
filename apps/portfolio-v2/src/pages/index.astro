@@ -1,0 +1,30 @@
+---
+import { getEntry } from "astro:content";
+import "../styles/global.css";
+
+const profile = await getEntry("profiles", "mukthanand");
+if (!profile) throw new Error("The portfolio profile is missing.");
+const { name, role, location, email } = profile.data;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{name} · Field Notes</title>
+  </head>
+  <body>
+    <main>
+      <p class="role">
+        {role} · {location}
+      </p>
+      <h1>{name}</h1>
+      <p>
+        <em>Field Notes</em>
+      </p>
+      <a href={`mailto:${email}`}>Get in touch</a>
+    </main>
+  </body>
+</html>

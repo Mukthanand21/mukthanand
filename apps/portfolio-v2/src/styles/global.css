@@ -1,0 +1,78 @@
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif Display";
+  src: url("/fonts/NotoSerifDisplay-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f3eee2;
+  --ink: #1c2c24;
+  --muted: #5b675e;
+  --rule: #c9c0aa;
+  --pine: #2d5543;
+  --oxide: #9d4527;
+  --signal: #2f5da8;
+  --sans: Geist, system-ui, sans-serif;
+  --serif: "Noto Serif Display", Georgia, serif;
+  --space-small: 0.75rem;
+  --space-medium: 1.5rem;
+  --section-space: clamp(3rem, 8vw, 6rem);
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --max-width: 77.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 var(--sans);
+}
+
+main {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: var(--section-space) var(--gutter);
+}
+
+h1 {
+  margin: var(--space-small) 0;
+  font-size: clamp(2.625rem, 5.6vw, 5.125rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+p {
+  margin: 0 0 var(--space-medium);
+}
+.role {
+  color: var(--muted);
+}
+em {
+  font-family: var(--serif);
+  color: var(--pine);
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 2px solid var(--oxide);
+  outline-offset: 3px;
+}

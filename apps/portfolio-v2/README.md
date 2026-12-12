@@ -1,0 +1,28 @@
+# Portfolio V2 foundation
+
+Run the following commands from `~/Desktop/Portfolio/apps/portfolio-v2/`. Node 24.20.0 and npm 11.19.0 are the reference toolchain. Use `nvm use` if managing Node with nvm. Install the exact dependency graph with `npm ci` from this directory. Keep the application lockfile with future dependency changes.
+
+| Command                                   | Purpose                                                                                                    |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                             | Start the local Astro development server                                                                   |
+| `npm run check`                           | Generate Astro types and check templates and TypeScript                                                    |
+| `npm run lint`                            | Check scripts with Oxlint                                                                                  |
+| `npm run format:check` / `npm run format` | Check or apply Prettier formatting, including Astro templates                                              |
+| `npm test`                                | Validate the profile content contract with Vitest                                                          |
+| `npm run build`                           | Prerender HTML and assets into the local dist directory                                                    |
+| `npm run preview`                         | Serve the most recent build locally                                                                        |
+| `npm run test:e2e`                        | Build and serve on port 4322, then check static content, focus and overflow in desktop and mobile Chromium |
+
+Before the first browser test, install the matching browser with `PLAYWRIGHT_BROWSERS_PATH=0 npx --no-install playwright install chromium`. Run browser tests with the same environment setting to use the app-local browser installation.
+
+## Architecture
+
+- **Rendering.** A single Astro route exercises the foundation with identity and contact information. The temporary route requests no indexing. Review that directive when publishing the real homepage. Static HTML supports the reference's reading and navigation experience with JavaScript disabled.
+- **Content.** The build-time profile collection reads local JSON, validates required text and the contact address, and supplies typed data to the page. Introduce the case-study collection when the first real case defines its fields. Keep factual contributions and illustrative explanations distinct.
+- **Interaction.** The reference contains a three-stage retrieval plate, a local ranking experiment and a doctor-availability toggle. Native TypeScript and SVG can implement each incrementally. Each interactive figure needs accessible controls, a text explanation and reduced-motion behavior.
+- **Styling.** Native CSS owns paper, ink, pine, oxide and signal colors, fluid gutters, maximum reading width and a small spacing scale. Geist carries identity and body text. Noto Serif Display italic provides emphasis. The two font binaries and original license notices ship together. Let content determine when columns stack.
+- **Build isolation.** This is an independent npm package. The explicit empty Vite PostCSS pipeline prevents discovery of V1's root PostCSS/Tailwind configuration. Source files and fonts ship from this directory without depending on the reference tree at build time.
+- **Quality.** Astro strict mode checks page and collection types. TypeScript 6.0.3 follows Astro 7.5.0's own checker toolchain. Vitest covers the data contract. Playwright exercises the production build without client JavaScript. The reference's existing demonstrations are outside this foundation.
+- **Hosting.** For a future Vercel project, use root directory `apps/portfolio-v2`, build command `npm run build` and output directory `dist`. Static output needs no server adapter. Keep the shared V1 deployment settings intact pending release approval.
+
+The browser suite needs a local HTTP listener and a matching Chromium installation. A successful static build alone does not exercise either server.

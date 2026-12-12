@@ -1,6 +1,15 @@
-# AGENTS.md
+# Portfolio repository guidance
 
-> **v4 — Single source of truth.** Read this file first before any work.
+Apply guidance by path on this branch.
+
+- **V2 application** (`apps/portfolio-v2/`). Follow the [application instructions](apps/portfolio-v2/AGENTS.md) and run npm commands inside that directory.
+- **V2 design** (`design/`). Field Notes is the selected living reference. Preserve its evidence labels and font licenses. Keep borrowed screenshots and private research outside the repository. Evolve the reference intentionally alongside approved changes.
+- **V2 documentation** (`docs/`). Record decisions, commands and verification results in the [workspace guide](docs/README.md). Distinguish passing checks from environment limitations.
+- **V1 maintenance** (root application, its configuration and legacy specs). The instructions below, including the locked design, stack, spec hierarchy and collaboration rules, apply exclusively to V1. The name `specs-v2/` denotes an earlier revision of the V1 design.
+
+## V1 maintenance guidance
+
+> **v4 — Single source of truth for V1.**
 > This file supersedes all previous versions of AGENTS.md and all specs in `specs/`.
 > Refer to `specs-v2/` for per-section implementation details, but this file takes precedence on any conflict.
 
