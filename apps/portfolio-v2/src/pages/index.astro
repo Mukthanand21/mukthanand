@@ -1,5 +1,8 @@
 ---
 import { getEntry } from "astro:content";
+import PersonalBackground from "../components/PersonalBackground.astro";
+import ProjectGallery from "../components/ProjectGallery.astro";
+import EngineeringCapabilities from "../components/EngineeringCapabilities.astro";
 import ProfessionalExperience from "../components/ProfessionalExperience.astro";
 import SelectedWork from "../components/SelectedWork.astro";
 import SignaturePrint from "../components/SignaturePrint.astro";
@@ -101,6 +104,9 @@ const resume =
         </div>
         <SelectedWork />
         <ProfessionalExperience />
+        <EngineeringCapabilities />
+        <ProjectGallery />
+        <PersonalBackground />
       </main>
     </div>
   </body>

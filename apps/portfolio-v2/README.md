@@ -15,6 +15,25 @@ Run the following commands from `~/Desktop/Portfolio/apps/portfolio-v2/`. Node 2
 
 Before the first browser test, install the matching browser with `PLAYWRIGHT_BROWSERS_PATH=0 npx --no-install playwright install chromium`. Run browser tests with the same environment setting to use the app-local browser installation.
 
+## Desktop and phone preview
+
+Run these commands from this application directory in a regular Linux terminal. For desktop-only development use `npm run dev -- --host 127.0.0.1 --port 4321` and open <http://127.0.0.1:4321/>. To switch to a single server accessible over your trusted local Wi-Fi, first stop this workspace’s tracked instances:
+
+```bash
+npm run dev -- stop
+npm run preview -- stop
+ss -ltnp 'sport = :4321'
+```
+
+An empty listener table means the port is available. If a listener remains, identify its working directory and owner before stopping it. For a foreground V2 server, Ctrl+C in its terminal stops it gracefully.
+
+```bash
+ip -4 -o addr show dev wlp2s0 scope global | awk '{split($4,a,"/"); print "Mobile URL: http://" a[1] ":4321/"}'
+npm run dev:lan
+```
+
+Open the printed URL on a phone connected to the same LAN. On a different laptop, use the connected Wi-Fi interface shown by `ip -br -4 addr`. The LAN command listens on all IPv4 interfaces and uses strict port selection. Use Ctrl+C when finished. This workflow needs no router port forwarding, public tunnel or firewall change.
+
 ## Architecture
 
 - **Rendering.** A single Astro route exercises the foundation with identity and contact information. The temporary route requests no indexing. Review that directive when publishing the real homepage. Static HTML supports the reference's reading and navigation experience with JavaScript disabled.

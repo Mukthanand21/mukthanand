@@ -1,0 +1,305 @@
+---
+const courses = [
+  {
+    title: "AWS Academy Cloud Foundations",
+    issuer: "AWS Academy",
+    date: "2025-04-14",
+    display: "14 Apr 2025",
+    file: "/credentials/aws-academy-cloud-foundations.pdf",
+  },
+  {
+    title: "Introduction to Front-End Development",
+    issuer: "Meta · Coursera",
+    date: "2024-09-03",
+    display: "03 Sep 2024",
+    file: "/credentials/meta-introduction-to-front-end-development.pdf",
+  },
+];
+---
+
+<section class="about" aria-labelledby="about-me">
+  <div class="voice">
+    <h2 id="about-me">
+      About <em>me.</em>
+    </h2>
+    <p class="intro">
+      Hi, I’m Mukthanand. I’m a software engineer based in Hyderabad.
+    </p>
+    <p>
+      At Skillbanc, I used Python to turn school maths into animations. Drawing
+      a fraction meant deciding what someone should see first and what should
+      change in the next frame.
+    </p>
+    <p>
+      At Viswam AI, that question came up again in a different form. When a
+      reader finds a match, can they get back to the passage? When a doctor
+      leaves a camp, what does the next volunteer see? Those handoffs are what
+      interest me about building software.
+    </p>
+    <div class="profiles">
+      <a href="https://github.com/Mukthanand21">GitHub ↗</a>
+      <a href="https://linkedin.com/in/mukthanand21">LinkedIn ↗</a>
+      <a href="https://code.swecha.org/mukthanand21">Swecha Code ↗</a>
+    </div>
+  </div>
+  <figure class="sketch">
+    <figcaption>One quarter, two ways</figcaption>
+    <svg viewBox="0 0 300 150" aria-hidden="true" focusable="false">
+      <defs>
+        <pattern
+          id="quarter-lines"
+          width="5"
+          height="5"
+          patternTransform="rotate(28)"
+          patternUnits="userSpaceOnUse"
+        >
+          <path d="M0 0v5" stroke="#d9e7bb" stroke-width="1.6" />
+        </pattern>
+      </defs>
+      <g fill="none" stroke="#d9e7bb" stroke-width="1.5" class="circle">
+        <circle cx="100" cy="75" r="49" />
+        <path d="M51 75h98M100 26v98" />
+        <path d="M100 75V26a49 49 0 0 1 49 49Z" fill="url(#quarter-lines)" />
+        <path d="M133 42q23-19 46-11" stroke-dasharray="3 4" />
+      </g>
+      <g fill="none" stroke="#d9e7bb" stroke-width="1.5" class="strip">
+        <rect x="19" y="54" width="148" height="42" />
+        <path d="M56 54v42m37-42v42m37-42v42" />
+        <path d="M19 54h37v42H19Z" fill="url(#quarter-lines)" />
+        <path d="M38 48q52-36 141-17" stroke-dasharray="3 4" />
+      </g>
+      <g
+        fill="#f5e9c8"
+        font-family="Georgia,serif"
+        font-style="italic"
+        font-size="39"
+        text-anchor="middle"
+        transform="rotate(7 211 73)"
+      >
+        <text x="211" y="62">
+          1
+        </text>
+        <path d="M193 71h36" stroke="#efbc87" stroke-width="2" />
+        <text x="211" y="105">
+          4
+        </text>
+      </g>
+    </svg>
+    <label>
+      <input type="checkbox" /> Show as a strip
+    </label>
+  </figure>
+</section>
+<section class="education" aria-labelledby="education">
+  <h2 id="education">
+    Education <em>&amp; credentials.</em>
+  </h2>
+  <div class="records">
+    <div class="degree">
+      <p class="eyebrow">Class of 2026</p>
+      <h3>B.Tech in Computer Science and Engineering</h3>
+      <p>ICFAI Tech Hyderabad</p>
+      <p class="grade">
+        Final CGPA <strong>8.05</strong>
+      </p>
+    </div>
+    <div class="course-list">
+      <h3>Course completions</h3>
+      <ul>
+        {courses.map((course) => (
+          <li>
+            <a href={course.file}>
+              <span>
+                <small>{course.issuer}</small>
+                <strong>{course.title}</strong>
+                <time datetime={course.date}>{course.display}</time>
+              </span>
+              <span class="pdf">PDF ↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+<style>
+  .about h2,
+  .education h2 {
+    margin: 0;
+    font-size: clamp(1.65rem, 3vw, 2.65rem);
+    font-weight: 540;
+    letter-spacing: -0.06em;
+    line-height: 1.12;
+  }
+  .about h2 em,
+  .education h2 em {
+    color: var(--pine);
+    font-family: var(--serif);
+    font-weight: 400;
+  }
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5.5rem);
+    padding-bottom: clamp(2rem, 4vw, 4rem);
+  }
+  .voice p {
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 62ch;
+    margin-top: 0.75rem;
+  }
+  .voice .intro {
+    color: var(--ink);
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    line-height: 1.3;
+    letter-spacing: -0.035em;
+    max-width: 38ch;
+    margin-top: 1rem;
+  }
+  .profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 0.4rem;
+  }
+  .profiles a,
+  .sketch label {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    font-size: 0.86rem;
+    text-underline-offset: 0.22em;
+  }
+  .sketch {
+    margin: 0;
+    background: #324e43;
+    color: #f6efde;
+    padding: 1.2rem clamp(1rem, 2vw, 1.75rem) 0.85rem;
+    border-radius: 2px 1.25rem 2px 2px;
+  }
+  .sketch figcaption {
+    font: italic 1.4rem/1.2 var(--serif);
+  }
+  .sketch svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 11rem;
+  }
+  .strip,
+  .sketch:has(input:checked) .circle {
+    display: none;
+  }
+  .sketch:has(input:checked) .strip {
+    display: inline;
+  }
+  .sketch label {
+    gap: 0.6rem;
+    cursor: pointer;
+    border-top: 1px solid #768a77;
+    width: 100%;
+  }
+  .sketch input {
+    accent-color: #f3cd99;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+  }
+  .sketch input:focus-visible {
+    outline: 2px solid #f4d99e;
+  }
+  .education {
+    border-top: 1px solid var(--rule);
+    padding-block: 1.4rem clamp(3rem, 6vw, 6rem);
+  }
+  .records {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1rem, 4.5vw, 4.5rem);
+    margin-top: 1.6rem;
+  }
+  .degree {
+    border-left: 3px solid #ad7353;
+    padding-left: clamp(0.85rem, 2vw, 1.7rem);
+  }
+  .eyebrow,
+  .course-list small,
+  .course-list time,
+  .pdf,
+  .grade {
+    font: 0.74rem/1.5 var(--mono);
+    color: var(--muted);
+  }
+  .degree h3 {
+    font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+    line-height: 1.13;
+    letter-spacing: -0.045em;
+    font-weight: 530;
+    max-width: 24ch;
+    margin: 0.55rem 0;
+  }
+  .grade {
+    margin-top: 1rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+  }
+  .grade strong {
+    font: italic 1.7rem var(--serif);
+    color: var(--pine);
+  }
+  .course-list h3 {
+    margin: 0 0 0.65rem;
+    font-size: 1.08rem;
+    font-weight: 570;
+  }
+  .course-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .course-list li {
+    border-top: 1px solid var(--rule);
+  }
+  .course-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+    padding: 0.65rem 0;
+    text-decoration: none;
+  }
+  .course-list a:hover strong,
+  .course-list a:focus-visible strong {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .course-list strong,
+  .course-list small,
+  .course-list time {
+    display: block;
+  }
+  .course-list strong {
+    font-size: 0.97rem;
+    font-weight: 550;
+  }
+  .pdf {
+    color: var(--oxide);
+    white-space: nowrap;
+  }
+  @media (max-width: 700px) {
+    .about,
+    .records {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .sketch svg {
+      height: 8rem;
+    }
+    .records {
+      gap: 1.5rem;
+    }
+  }
+</style>

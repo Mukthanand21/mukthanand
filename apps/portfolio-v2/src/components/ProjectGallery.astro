@@ -1,0 +1,326 @@
+---
+const waveform = [4, 9, 5, 16, 23, 13, 30, 19, 8, 16, 27, 12, 19, 6, 3];
+---
+
+<section class="gallery" aria-labelledby="other-projects">
+  <h2 id="other-projects">
+    Other projects <em>&amp; experiments.</em>
+  </h2>
+  <div class="features">
+    <article class="pharmacy">
+      <figure>
+        <svg viewBox="0 0 440 154" aria-hidden="true">
+          <defs>
+            <pattern
+              id="inventory-dots"
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="1" cy="1" r=".8" fill="#827b91" />
+            </pattern>
+          </defs>
+          <ellipse
+            cx="225"
+            cy="116"
+            rx="146"
+            ry="26"
+            fill="url(#inventory-dots)"
+          />
+          <g transform="translate(164 35) rotate(-9 85 48)">
+            <rect
+              width="166"
+              height="89"
+              rx="5"
+              fill="#dad4e3"
+              stroke="#51485d"
+              stroke-width="2"
+            />
+            <path
+              d="M10 14h46m-46 7h28M13 34v42h136"
+              fill="none"
+              stroke="#73697b"
+            />
+            <path
+              d="m18 67 20-16 20 9 22-17 20 4"
+              fill="none"
+              stroke="#51485d"
+              stroke-width="3"
+            />
+            <path
+              d="m100 47 20-12 26-8"
+              fill="none"
+              stroke="#905334"
+              stroke-dasharray="5 4"
+              stroke-width="3"
+            />
+          </g>
+          <g
+            transform="translate(91 29) rotate(5 32 40)"
+            stroke="#51485d"
+            stroke-width="2"
+          >
+            <path
+              d="M10 22v7Q1 33 1 43v48q0 7 8 7h44q8 0 8-7V43q0-10-10-14v-7z"
+              fill="#b1aabe"
+            />
+            <rect x="8" y="10" width="46" height="15" rx="3" fill="#655970" />
+            <path d="M1 50h60v32H1z" fill="#f4ecdb" />
+            <path d="M11 61h25m-25 7h38" fill="none" />
+          </g>
+        </svg>
+        <figcaption>Inventory forecast · Concept illustration</figcaption>
+      </figure>
+      <p class="meta">Full-stack · Flask / PostgreSQL</p>
+      <h3>MediFlow.ai</h3>
+      <p>
+        A pharmacy management project that brings medicine inventory and sales
+        records together. A linear regression model explores how past sales can
+        inform stock planning.
+      </p>
+      <a href="https://github.com/Mukthanand21/MediFlow.ai">
+        Project repository ↗
+      </a>
+    </article>
+    <article class="scheme">
+      <p class="meta">Conversational AI · Python / Telegram</p>
+      <h3>Scheme Saathi</h3>
+      <p>
+        A Telugu-first assistant for small business owners exploring Telangana
+        government schemes. Text and voice questions lead into eligibility and
+        document guidance.
+      </p>
+      <figure>
+        <svg viewBox="0 0 340 115" aria-hidden="true">
+          <path
+            d="M24 24h109q8 0 8 8v33q0 8-8 8H55L33 86V73h-9q-8 0-8-8V32q0-8 8-8Z"
+            fill="#e5b996"
+            stroke="#815039"
+            stroke-width="1.5"
+          />
+          {waveform.map((h, i) => (
+            <path
+              d={`M${35 + i * 6} ${48 - h / 2}v${h}`}
+              stroke="#71402d"
+              stroke-width="2.8"
+              stroke-linecap="round"
+            />
+          ))}
+          <path
+            d="M147 52q22 0 22 15t26 15"
+            fill="none"
+            stroke="#915b3c"
+            stroke-dasharray="3 4"
+          />
+          <path
+            d="M208 47h101q8 0 8 8v29q0 8-8 8h-7v11l-18-11h-76q-8 0-8-8V55q0-8 8-8Z"
+            fill="#fbf3dd"
+            stroke="#815039"
+          />
+          <path
+            d="M214 61h72m-72 8h80m-80 8h49"
+            fill="none"
+            stroke="#9b7858"
+            stroke-width="2"
+          />
+        </svg>
+        <figcaption>Voice to text · Concept illustration</figcaption>
+      </figure>
+      <a href="https://t.me/scheme_saathi_bot">Telegram bot ↗</a>
+    </article>
+  </div>
+  <article class="entry">
+    <div>
+      <p class="meta">Retrieval · FAISS / Streamlit</p>
+      <h3>FAQSense</h3>
+    </div>
+    <p>
+      A semantic FAQ assistant that retrieves related entries and passes their
+      text to a language model to compose an answer.
+    </p>
+    <a href="https://faqsense.streamlit.app/">Streamlit app ↗</a>
+  </article>
+  <article class="entry manim">
+    <div>
+      <p class="meta">Education · Python / Manim</p>
+      <h3>Skillbanc Manim Templates</h3>
+    </div>
+    <div>
+      <p>
+        I contributed reusable scenes that turn school mathematics into
+        animation. A template can illustrate a new example by changing its
+        inputs.
+      </p>
+      <details>
+        <summary>See a fraction example</summary>
+        <div class="fraction">
+          <svg viewBox="0 0 120 32" aria-hidden="true">
+            <rect
+              x="1"
+              y="4"
+              width="118"
+              height="24"
+              rx="2"
+              fill="#e2e7d9"
+              stroke="#54735b"
+            />
+            <path d="M2 5h28v22H2z" fill="#91aa7f" />
+            <path d="M30 4v24m30-24v24m30-24v24" stroke="#54735b" />
+          </svg>
+          <span>One of four equal parts · Concept illustration</span>
+        </div>
+      </details>
+    </div>
+    <a href="https://github.com/Skillbanc/manim-templates">
+      Upstream templates ↗
+    </a>
+  </article>
+</section>
+<style>
+  .gallery {
+    padding-bottom: clamp(3rem, 6vw, 6rem);
+  }
+  .gallery h2,
+  .gallery h3,
+  .gallery figure {
+    margin: 0;
+  }
+  .gallery h2 {
+    font-size: clamp(1.65rem, 3vw, 2.65rem);
+    line-height: 1.12;
+    font-weight: 540;
+    letter-spacing: -0.06em;
+    margin-bottom: 1.25rem;
+  }
+  .gallery h2 em {
+    font-family: var(--serif);
+    font-weight: 400;
+    color: var(--pine);
+  }
+  .features {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(1rem, 2.5vw, 2.2rem);
+    margin-bottom: 1.3rem;
+  }
+  .gallery h3 {
+    font-size: clamp(1.5rem, 2.9vw, 2.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.055em;
+    font-weight: 550;
+    margin: 0.4rem 0 0.65rem;
+  }
+  .gallery .meta,
+  .gallery figcaption,
+  .fraction span {
+    font: 0.71rem/1.45 var(--mono);
+  }
+  .gallery .meta,
+  .gallery figcaption {
+    color: var(--muted);
+  }
+  .gallery article p:not(.meta) {
+    line-height: 1.52;
+    max-width: 55ch;
+    color: var(--muted);
+  }
+  .gallery figure svg {
+    width: 100%;
+    display: block;
+    height: clamp(7rem, 11vw, 10.2rem);
+  }
+  .gallery figcaption {
+    text-align: center;
+    padding: 0.25rem 0.6rem 0.7rem;
+  }
+  .pharmacy figure {
+    border-radius: 5px;
+    background: #e6e1e7;
+    margin-bottom: 1rem;
+  }
+  .scheme {
+    background: #f0e5d2;
+    border-left: 3px solid #ba805c;
+    padding: clamp(1rem, 2.2vw, 2rem);
+  }
+  .scheme figure {
+    margin: 0.6rem 0;
+  }
+  .gallery a,
+  .gallery summary {
+    font-size: 0.85rem;
+    font-weight: 550;
+    min-height: 44px;
+    text-underline-offset: 0.25em;
+    width: fit-content;
+  }
+  .gallery a {
+    display: inline-flex;
+    align-items: center;
+  }
+  .gallery a:hover,
+  .gallery summary:hover {
+    color: var(--oxide);
+  }
+  .entry {
+    display: grid;
+    grid-template-columns: 0.98fr 1.28fr auto;
+    align-items: start;
+    gap: clamp(0.8rem, 2vw, 2rem);
+    border-top: 1px solid var(--rule);
+    padding: 1.1rem 0;
+  }
+  .entry h3 {
+    font-size: clamp(1.3rem, 2vw, 1.65rem);
+    margin-bottom: 0;
+  }
+  .entry a {
+    min-width: 9rem;
+  }
+  .manim {
+    border-bottom: 1px solid var(--rule);
+  }
+  .gallery summary {
+    cursor: pointer;
+    padding: 0.65rem 0;
+  }
+  .fraction {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--muted);
+  }
+  .fraction svg {
+    width: 6rem;
+    flex: none;
+  }
+  @media (max-width: 760px) {
+    .entry {
+      grid-template-columns: 1fr 1.3fr;
+    }
+    .entry > a {
+      grid-column: 2;
+    }
+    .features {
+      gap: 1rem;
+    }
+  }
+  @media (max-width: 580px) {
+    .features,
+    .entry {
+      grid-template-columns: 1fr;
+    }
+    .entry {
+      gap: 0.55rem;
+    }
+    .entry > a {
+      grid-column: auto;
+    }
+    .features {
+      gap: 1.15rem;
+    }
+    .scheme figure svg {
+      height: 6rem;
+    }
+  }
+</style>
