@@ -1,5 +1,6 @@
 ---
 import { getEntry } from "astro:content";
+import ContactFooter from "../components/ContactFooter.astro";
 import PersonalBackground from "../components/PersonalBackground.astro";
 import ProjectGallery from "../components/ProjectGallery.astro";
 import EngineeringCapabilities from "../components/EngineeringCapabilities.astro";
@@ -34,7 +35,7 @@ const resume =
       Skip to introduction
     </a>
     <div class="shell">
-      <header>
+      <header id="top" tabindex="-1">
         <a class="brand" href="/" aria-label={name + " home"}>
           <svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true">
             <rect width="36" height="36" rx="10" fill="currentColor" />
@@ -53,9 +54,9 @@ const resume =
           </span>
         </a>
         <nav aria-label="Primary">
-          <a href="https://github.com/Mukthanand21">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
+          <a href="#selected-work">Work</a>
+          <a href="#about-me">About</a>
+          <a href="#contact">Contact</a>
           <a class="resume" href={resume}>
             Résumé <span aria-hidden="true">↗</span>
           </a>
@@ -80,18 +81,12 @@ const resume =
               people use every day.
             </p>
             <div class="actions">
-              <a class="contact" href={`mailto:${email}`}>
-                Get in touch <span aria-hidden="true">↗</span>
+              <a class="contact" href="#contact">
+                Get in touch <span aria-hidden="true">↓</span>
               </a>
-              <details class="experience">
-                <summary>My experience</summary>
-                <p>
-                  At <strong>Viswam AI, IIIT Hyderabad</strong>, I worked on
-                  PostgreSQL retrieval for Swecha Corpus and contributed to the
-                  doctor-unregistration flow in Swecha’s open-source
-                  medical-camp software.
-                </p>
-              </details>
+              <a class="experience-link" href="#experience-title">
+                My experience ↓
+              </a>
             </div>
           </div>
           <figure class="place">
@@ -109,5 +104,6 @@ const resume =
         <PersonalBackground />
       </main>
     </div>
+    <ContactFooter {name} {location} {email} {resume} />
   </body>
 </html>

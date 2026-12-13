@@ -1,0 +1,222 @@
+---
+interface Props {
+  name: string;
+  location: string;
+  email: string;
+  resume: string;
+}
+const { name, location, email, resume } = Astro.props;
+---
+
+<footer class="closing">
+  <div class="shell">
+    <div class="invitation">
+      <div>
+        <p class="label">Contact</p>
+        <h2 id="contact" tabindex="-1">
+          Let’s talk <em>software.</em>
+        </h2>
+        <p class="note">
+          Have a backend, full-stack or applied AI role in mind? I’d like to
+          hear about the team and the problem you’re working on.
+        </p>
+        <div class="email-line">
+          <a class="email" href={`mailto:${email}`}>
+            {email}
+          </a>
+          <button type="button" data-copy-address hidden>
+            Copy email
+          </button>
+        </div>
+        <p class="feedback" role="status"></p>
+      </div>
+      <div class="signature">
+        <svg viewBox="0 0 210 100" aria-hidden="true" focusable="false">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M8 80q21-2 38-24c18-25 26-45 20-48-8-3-27 54-29 68 15-22 42-62 49-62 5 0-7 38-13 56 21-26 50-62 54-58 5 6-17 46-18 57-1 8 14 3 30-8s35-16 46-13"
+              stroke="#eadfb9"
+              stroke-width="3.5"
+            />
+            <path d="M72 87q49-18 123-16" stroke="#d9a17b" stroke-width="1.5" />
+          </g>
+        </svg>
+        <span>{name}</span>
+        <small>{location}</small>
+      </div>
+    </div>
+    <div class="end">
+      <div class="profiles">
+        <a href="https://github.com/Mukthanand21">GitHub ↗</a>
+        <a href="https://linkedin.com/in/mukthanand21">LinkedIn ↗</a>
+        <a href="https://code.swecha.org/mukthanand21">Swecha Code ↗</a>
+        <a href={resume}>Résumé ↗</a>
+      </div>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+<script>
+  const button = document.querySelector<HTMLButtonElement>(
+    "[data-copy-address]",
+  );
+  const link = document.querySelector<HTMLAnchorElement>(".closing .email");
+  const status = document.querySelector<HTMLElement>(".closing .feedback");
+  if (button && link && status) {
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      const address = link.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(address);
+        status.textContent = "Email copied.";
+      } catch {
+        const selection = window.getSelection();
+        if (selection) {
+          const range = document.createRange();
+          range.selectNodeContents(link);
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        try {
+          if (selection && document.execCommand("copy")) {
+            selection.removeAllRanges();
+            status.textContent = "Email copied.";
+            return;
+          }
+        } catch {
+          /* Browsers can require manual copying on local HTTP. */
+        }
+        status.textContent = selection
+          ? "Address selected. Use your device’s Copy command."
+          : "Select the address and copy it manually.";
+      }
+    });
+  }
+</script>
+<style>
+  .closing {
+    background: #193e32;
+    color: #f5efdd;
+  }
+  .invitation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 2rem;
+    padding-block: clamp(2rem, 5vw, 5rem) clamp(1.5rem, 3vw, 3rem);
+  }
+  .label,
+  .signature small {
+    font: 0.75rem/1.5 var(--mono);
+    color: #ced9c7;
+  }
+  .closing h2 {
+    margin: 0.55rem 0 1rem;
+    font-size: clamp(2.7rem, 5.5vw, 5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.065em;
+  }
+  .closing h2 em {
+    font-family: var(--serif);
+    font-weight: 400;
+    color: #e7c6a2;
+  }
+  .note {
+    max-width: 48ch;
+    color: #dce5d7;
+  }
+  .email-line,
+  .profiles,
+  .end {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+  }
+  .email-line {
+    margin-top: 1rem;
+  }
+  .closing a,
+  .closing button {
+    color: inherit;
+    text-underline-offset: 0.22em;
+  }
+  .email {
+    font-size: clamp(1rem, 2vw, 1.45rem);
+    overflow-wrap: anywhere;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  button {
+    font: inherit;
+    font-size: 0.85rem;
+    background: transparent;
+    border: 1px solid #95aa99;
+    border-radius: 2rem;
+    cursor: pointer;
+    padding: 0.55rem 0.95rem;
+    min-height: 44px;
+  }
+  button:hover {
+    background: #315344;
+  }
+  .feedback {
+    min-height: 1.25rem;
+    font-size: 0.85rem;
+    color: #f0cda9;
+    margin-top: 0.3rem;
+  }
+  .signature {
+    display: grid;
+    justify-items: center;
+    gap: 0.12rem;
+  }
+  .signature svg {
+    width: clamp(7rem, 15vw, 12rem);
+  }
+  .signature span {
+    font: italic 1.15rem var(--serif);
+  }
+  .end {
+    justify-content: space-between;
+    border-top: 1px solid #607c6b;
+    padding-block: 0.8rem;
+  }
+  .end a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    font-size: 0.86rem;
+  }
+  .closing :focus-visible {
+    outline: 2px solid #efd3a4;
+    outline-offset: 3px;
+  }
+  @media (max-width: 600px) {
+    .invitation {
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+    .signature {
+      grid-template-columns: auto 1fr;
+      justify-items: start;
+      align-items: end;
+      column-gap: 0.8rem;
+    }
+    .signature svg {
+      grid-row: span 2;
+      width: 4.4rem;
+    }
+    .signature small {
+      align-self: start;
+    }
+    .profiles {
+      gap: 0 0.95rem;
+    }
+    .end {
+      gap: 0 1rem;
+    }
+  }
+</style>

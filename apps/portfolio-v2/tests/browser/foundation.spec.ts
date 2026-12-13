@@ -7,10 +7,7 @@ test("publishes identity and contact as static HTML", async ({ page }) => {
     "Mukthanand Reddy Marri",
   );
   const contact = page.getByRole("link", { name: "Get in touch" });
-  await expect(contact).toHaveAttribute(
-    "href",
-    "mailto:mukthanandreddy21@gmail.com",
-  );
+  await expect(contact).toHaveAttribute("href", "#contact");
   await page.keyboard.press("Tab");
   await expect(
     page.getByRole("link", { name: "Skip to introduction" }),
@@ -27,18 +24,19 @@ test("publishes identity and contact as static HTML", async ({ page }) => {
   ).toBe(true);
 });
 
-test("opens and closes internship details with the keyboard", async ({
-  page,
-}) => {
+test("connects hero actions and closing navigation", async ({ page }) => {
   await page.goto("/");
-  const cover = page.locator(".experience summary");
-  const notes = page.getByText("Viswam AI, IIIT Hyderabad", { exact: true });
-  await expect(notes).toBeHidden();
-  await cover.focus();
-  await page.keyboard.press("Enter");
-  await expect(notes).toBeVisible();
-  await page.keyboard.press("Space");
-  await expect(notes).toBeHidden();
+  await page.getByRole("link", { name: "My experience" }).click();
+  await expect(page).toHaveURL(/#experience-title$/);
+  await page.getByRole("link", { name: "Get in touch" }).click();
+  await expect(page).toHaveURL(/#contact$/);
+  await expect(
+    page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "mukthanandreddy21@gmail.com" }),
+  ).toHaveAttribute("href", "mailto:mukthanandreddy21@gmail.com");
+  await page.getByRole("link", { name: "Back to top" }).click();
+  await expect(page).toHaveURL(/#top$/);
 });
 
 test("follows a project shortcut and updates the volunteer's roster", async ({

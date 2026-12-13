@@ -4,7 +4,7 @@ The public identity is Mukthanand Reddy Marri. Field Notes supplies the warm pap
 
 ## First viewport
 
-Introduce software engineering through the work of building web applications and the systems behind them. Place the email action beside a keyboard-accessible experience disclosure. The disclosure grounds that introduction in two Viswam AI contributions. Selected Work links to the projects and their upstream repositories.
+Introduce software engineering through the work of building web applications and the systems behind them. Place direct links to the contact and professional experience sections beside each other. Keep the email address readable and selectable at the end of the page. Selected Work links to the projects and their upstream repositories.
 
 The custom lowercase m from the earlier cover now serves as a small personal mark. An original line illustration of Charminar locates the introduction in Hyderabad. Its shaded arches and receding minarets give the drawing depth with two inks and the paper color. The city caption comes from the profile. The image is decorative and sits outside the heading and reading order.
 

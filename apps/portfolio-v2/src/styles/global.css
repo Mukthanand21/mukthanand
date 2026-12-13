@@ -111,7 +111,7 @@ nav {
 }
 nav a,
 .contact,
-.experience summary {
+.experience-link {
   gap: 0.5rem;
   min-height: 44px;
   font-size: 0.89rem;
@@ -123,7 +123,7 @@ nav .resume {
   padding: 0 0.95rem;
 }
 nav a:hover,
-.experience summary:hover {
+.experience-link:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -191,37 +191,22 @@ h1 em {
 .contact:hover {
   background: var(--pine);
 }
-.experience {
-  display: contents;
-}
-.experience summary {
+.experience-link {
   display: inline-flex;
   align-items: center;
-  cursor: pointer;
   color: var(--pine);
-  list-style: none;
+  text-decoration: none;
 }
-.experience summary::-webkit-details-marker {
-  display: none;
+header {
+  flex-wrap: wrap;
 }
-.experience summary::after {
-  content: "";
-  width: 0.42rem;
-  height: 0.42rem;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-.experience[open] summary::after {
-  transform: rotate(225deg);
-}
-.experience p {
-  border-left: 2px solid var(--oxide);
-  padding-left: 0.85rem;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--muted);
-  max-width: 52ch;
+@media (max-width: 420px) {
+  header nav {
+    gap: 0.52rem;
+  }
+  header nav .resume {
+    padding-inline: 0.55rem;
+  }
 }
 .place {
   margin: 0;
