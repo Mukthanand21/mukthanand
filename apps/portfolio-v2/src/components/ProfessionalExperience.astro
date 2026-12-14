@@ -2,7 +2,7 @@
   <h2 id="experience-title">
     Professional <em>experience.</em>
   </h2>
-  <article class="viswam">
+  <article class="experience-entry">
     <div class="job">
       <p class="date">January – June 2026</p>
       <h3>Viswam AI</h3>
@@ -35,18 +35,32 @@
       <span>View certificate ↗</span>
     </a>
   </article>
-  <article class="previous">
-    <p class="date">2024</p>
-    <div>
+  <article class="experience-entry skillbanc">
+    <div class="job">
+      <p class="date">2024</p>
       <h3>Skillbanc</h3>
       <p>Project internship</p>
     </div>
-    <p>
-      I wrote reusable Python and Manim scenes for school mathematics and
-      prepared variations for curriculum review.
-    </p>
-    <a href="https://github.com/Skillbanc/manim-templates">
-      Upstream templates ↗
+    <div class="notes">
+      <p>
+        I wrote reusable Python and Manim scenes for school mathematics and
+        prepared variations for curriculum review.
+      </p>
+      <div class="sources">
+        <a href="https://github.com/Skillbanc/manim-templates">
+          Upstream templates ↗
+        </a>
+      </div>
+    </div>
+    <a class="proof" href="/credentials/skillbanc-internship-certificate.pdf">
+      <img
+        src="/credentials/skillbanc-internship-certificate.png"
+        width="1200"
+        height="849"
+        loading="lazy"
+        alt="Skillbanc internship completion certificate"
+      />
+      <span>View certificate ↗</span>
     </a>
   </article>
 </section>
@@ -65,7 +79,7 @@
     font-family: var(--serif);
     font-weight: 400;
   }
-  .viswam {
+  .experience-entry {
     display: grid;
     grid-template-columns: 1fr 1.4fr 0.8fr;
     align-items: center;
@@ -88,7 +102,6 @@
     font-size: clamp(2.2rem, 3.7vw, 3.7rem);
   }
   .job > p:last-child,
-  .previous p,
   .notes p {
     color: var(--muted);
     font-size: 0.93rem;
@@ -117,26 +130,14 @@
     flex-wrap: wrap;
     gap: 0 0.85rem;
   }
-  .sources a,
-  .previous a {
+  .sources a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
     font-size: 0.82rem;
   }
-  .previous {
-    display: grid;
-    grid-template-columns: auto 1fr 1.8fr auto;
-    gap: 1.25rem;
-    align-items: center;
-    border-bottom: 1px solid var(--rule);
-    padding: 1.25rem 0.3rem;
-  }
-  .previous h3 {
-    font-size: 1.65rem;
-  }
   @media (max-width: 850px) {
-    .viswam {
+    .experience-entry {
       grid-template-columns: 1fr 1.6fr;
     }
     .proof {
@@ -150,27 +151,9 @@
       width: 5rem;
       margin: 0;
     }
-    .previous {
-      grid-template-columns: 1fr 1.6fr;
-    }
-    .previous > .date {
-      grid-column: 1;
-    }
-    .previous > div {
-      grid-column: 1;
-      grid-row: 2;
-    }
-    .previous > p:nth-child(3) {
-      grid-column: 2;
-      grid-row: 1/3;
-    }
-    .previous a {
-      grid-column: 2;
-    }
   }
   @media (max-width: 560px) {
-    .viswam,
-    .previous {
+    .experience-entry {
       display: flex;
       flex-direction: column;
       align-items: stretch;
@@ -181,9 +164,6 @@
     }
     .job > p:last-child br::after {
       content: " ";
-    }
-    .previous {
-      gap: 0.35rem;
     }
     .proof img {
       width: 4.4rem;

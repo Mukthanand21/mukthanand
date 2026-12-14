@@ -1,18 +1,47 @@
 ---
 const groups = [
-  { title: "Languages", tools: ["Python", "TypeScript", "SQL"] },
+  { title: "Languages", tools: ["Python", "Java", "C", "JavaScript"] },
+  { title: "Backend & APIs", tools: ["FastAPI", "Flask"] },
+  { title: "Databases", tools: ["PostgreSQL", "MySQL"] },
+  { title: "Frontend", tools: ["React", "TypeScript", "Tailwind CSS"] },
   {
-    title: "Backend & databases",
-    tools: ["Flask", "PostgreSQL", "API integration"],
+    title: "DevOps & Cloud",
+    tools: ["GitLab CI/CD", "Docker", "AWS", "Linux"],
   },
-  { title: "Frontend", tools: ["React", "Astro", "CSS"] },
-  { title: "Applied AI", tools: ["Sentence Transformers", "FAISS", "RAG"] },
+  { title: "Testing", tools: ["Bruno", "Postman", "Unit tests"] },
   {
-    title: "Engineering quality",
-    tools: ["Git", "Unit tests", "Merge reviews"],
+    title: "AI & ML",
+    tools: ["GenAI", "RAG pipelines", "LLM integration", "Prompt Engineering"],
+  },
+  {
+    title: "Core CS",
+    tools: [
+      "OOP",
+      "Data Structures & Algorithms",
+      "DBMS",
+      "Operating Systems",
+      "Computer Networks",
+    ],
   },
 ];
-const marks = new Set(["Python", "Flask", "PostgreSQL", "React", "Git"]);
+const icons = new Map<string, string>([
+  ["Python", "python"],
+  ["C", "c"],
+  ["JavaScript", "javascript"],
+  ["FastAPI", "fastapi"],
+  ["Flask", "flask"],
+  ["PostgreSQL", "postgresql"],
+  ["MySQL", "mysql"],
+  ["GitLab CI/CD", "gitlab"],
+  ["Docker", "docker"],
+  ["AWS", "aws"],
+  ["Linux", "linux"],
+  ["React", "react"],
+  ["TypeScript", "typescript"],
+  ["Tailwind CSS", "tailwindcss"],
+  ["Bruno", "bruno"],
+  ["Postman", "postman"],
+]);
 ---
 
 <section class="capabilities" aria-labelledby="capabilities-title">
@@ -27,31 +56,27 @@ const marks = new Set(["Python", "Flask", "PostgreSQL", "React", "Git"]);
       <div>
         <h3>{title}</h3>
         <ul>
-          {tools.map((tool) => (
-            <li>
-              {marks.has(tool) && (
-                <img
-                  src={"/skills/" + tool.toLowerCase() + ".svg"}
-                  alt=""
-                  width="20"
-                  height="20"
-                />
-              )}
-              {tool === "TypeScript" && <b aria-hidden="true">TS</b>}
-              {tool}
-            </li>
-          ))}
+          {tools.map((tool) => {
+            const icon = icons.get(tool);
+            return (
+              <li>
+                {icon && (
+                  <img
+                    class="skill-icon"
+                    src={`/skills/${icon}.svg`}
+                    alt=""
+                    width="16"
+                    height="16"
+                    loading="lazy"
+                  />
+                )}
+                {tool}
+              </li>
+            );
+          })}
         </ul>
       </div>
     ))}
-    <div class="learning">
-      <h3>Cloud &amp; infrastructure</h3>
-      <a href="/credentials/aws-academy-cloud-foundations.pdf">
-        <img src="/skills/aws.svg" alt="" width="23" height="20" />
-        AWS Academy Cloud Foundations ↗
-      </a>
-      <small>Course completion</small>
-    </div>
   </div>
   <p class="interests">
     <strong>Exploring next</strong> Software architecture, cloud &amp; DevOps,
@@ -107,29 +132,21 @@ const marks = new Set(["Python", "Flask", "PostgreSQL", "React", "Git"]);
     flex-wrap: wrap;
     gap: 0.35rem;
   }
-  li,
-  .learning a {
+  li {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-size: 0.82rem;
-  }
-  li {
     padding: 0.25rem 0.5rem;
     background: #fffdf6;
     border: 1px solid #dedac9;
     border-radius: 0.45rem;
+    font-size: 0.82rem;
   }
-  li b {
-    background: #316192;
-    color: white;
-    padding: 0 0.2rem;
-    font-size: 0.65rem;
-  }
-  .learning small {
-    display: block;
-    font: 0.68rem var(--mono);
-    color: var(--muted);
+  .skill-icon {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    object-fit: contain;
   }
   .interests {
     border-left: 2px solid #be855e;
@@ -155,18 +172,12 @@ const marks = new Set(["Python", "Flask", "PostgreSQL", "React", "Git"]);
       align-items: center;
       gap: 0.4rem;
     }
-    .learning small {
-      grid-column: 2;
-    }
     h3 {
       line-height: 1.2;
       margin: 0;
     }
     li {
       font-size: 0.78rem;
-    }
-    .learning a {
-      min-height: 40px;
     }
   }
 </style>

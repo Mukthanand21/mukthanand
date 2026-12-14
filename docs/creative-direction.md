@@ -4,9 +4,13 @@ The public identity is Mukthanand Reddy Marri. Field Notes supplies the warm pap
 
 ## First viewport
 
-Introduce software engineering through the work of building web applications and the systems behind them. Place direct links to the contact and professional experience sections beside each other. Keep the email address readable and selectable at the end of the page. Selected Work links to the projects and their upstream repositories.
+Keep the supplied astronaut JPG unchanged as the visual source and preserve its native 1200×540 composition at a 20:9 ratio. Its four tilted windows and AI robot are separated into transparent layers and float gently over a cleaned background; the laptop glow and a few stars also move subtly. Keep the robot’s label and dotted route in place; do not add moving route lights. Keep the full composition visible on mobile, and disable all motion for reduced-motion preferences. The old default desk illustration remains at `/previous-homepage/`.
 
-The hand-drawn initial anchors the compact header. The full name is the visual signature, with Geist for the given name and Noto Serif Display italic for the family name. Keep the city on the role line. On phones, let the name wrap and keep the introduction and actions above the first project.
+The role line below the name cycles through “Backend Engineer,” “Full Stack Developer” and “Open Source Contributor.” Place location on a separate, quiet line below the role with a small decorative pin rather than joining it to the rotating titles. Provide the full list as static screen-reader text, and stop the rotation when reduced motion is requested.
+
+The illustrated desk study at `/illustrated-desk/` keeps the same query and layout. A heavier pine outline around the laptop, a folded graph-paper corner and a corrected notebook sketch change the drawing's line weight. A single oxide stroke underlines “millet varieties” in the reader when the query finishes.
+
+The comparison route `/system-map/` uses the same homepage with an alternate hero. Five isometric stations sit on a pine drawing grid. An arrival pulse moves from the interface to the API, then branches to retrieval, storage and deployment. The compact composition repositions the stations for phone widths. The desk remains at `/` while the two directions are under review.
 
 ## Lessons from the six reference captures
 
@@ -20,10 +24,12 @@ The images show five portfolios. The shorter and longer Chandan captures overlap
 
 Keep the third-party images local. Use original drawings and licensed local type. Review the next milestone on whether a reader can trace a decision to a contribution and its source.
 
-## Homepage refinement · December 2026
+## Earlier homepage direction · December 2026
 
-The full name carries the first viewport. A small clay mark locates the role and city, while the introduction explains the work before the first project. Keep the paper background, forest ink and italic surname. Give large graphical surfaces to work that can teach the reader something specific.
+“Mukthanand” carries the first viewport in a strong, upright Geist display face. A small clay mark locates the role and city, while the introduction explains the work before the first project. Keep the paper background and forest ink; avoid a large forest-green hero panel. Give large graphical surfaces to work that can teach the reader something specific.
 
 Pair the Corpus query with a readable passage and a visible technology line. The camp roster demonstrates the consequence of ending a shift. Label invented example data beside the example. Reserve the experience section for shared-codebase responsibilities, and keep tools visible beside the projects that demonstrate them. Compact capability rows and the personal note give the page a quieter interval between project showcases and the closing invitation.
 
 Prioritize attributable product captures, individual merge requests and a candidate-approved personal recollection for the next content pass. A personal photograph is optional. Preserve keyboard navigation, system motion preferences and static access to the essential content.
+
+The hero illustration should communicate the engineer’s work, not the city. Use an original, editorial system map that traces data through services to a human-facing interface, in the existing pine-and-paper palette. Keep the system legible at desktop and mobile widths without relying on a generic code-editor scene. The M mark is monochrome, the extra full-name caption is removed, and the introduction names the full-stack, backend, applied-AI and open-source work directly.

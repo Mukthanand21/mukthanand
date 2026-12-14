@@ -1,0 +1,247 @@
+<div class="banner-frame">
+  <img
+    class="banner-background"
+    src="/illustrations/adrift-tech-v2-clean.webp"
+    alt="An astronaut floats with a glowing laptop in a code-filled galaxy, surrounded by terminal, build, plan and merge-conflict windows as a friendly AI robot marks a new route."
+    width="1200"
+    height="540"
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <img
+    class="floating-window floating-window--terminal"
+    src="/illustrations/window-terminal.png"
+    alt=""
+    aria-hidden="true"
+    width="265"
+    height="155"
+    decoding="async"
+  />
+  <img
+    class="floating-window floating-window--build"
+    src="/illustrations/window-build.png"
+    alt=""
+    aria-hidden="true"
+    width="152"
+    height="109"
+    decoding="async"
+  />
+  <img
+    class="floating-window floating-window--plan"
+    src="/illustrations/window-plan.png"
+    alt=""
+    aria-hidden="true"
+    width="258"
+    height="159"
+    decoding="async"
+  />
+  <img
+    class="floating-window floating-window--main"
+    src="/illustrations/window-main.png"
+    alt=""
+    aria-hidden="true"
+    width="213"
+    height="118"
+    decoding="async"
+  />
+  <img
+    class="floating-robot"
+    src="/illustrations/robot-float.png"
+    alt=""
+    aria-hidden="true"
+    width="91"
+    height="116"
+    decoding="async"
+  />
+  <svg
+    class="banner-motion"
+    viewBox="0 0 1200 540"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <radialGradient id="laptop-glow">
+        <stop stop-color="#ffe49a" stop-opacity=".62" />
+        <stop offset="1" stop-color="#f6c95f" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <ellipse
+      class="laptop-bloom"
+      cx="701"
+      cy="263"
+      rx="66"
+      ry="52"
+      fill="url(#laptop-glow)"
+    />
+    <circle class="twinkle twinkle-a" cx="462" cy="33" r="4.6" />
+    <circle class="twinkle twinkle-b" cx="784" cy="57" r="3.8" />
+    <circle class="twinkle twinkle-c" cx="1104" cy="255" r="4.6" />
+    <circle class="twinkle twinkle-b" cx="847" cy="288" r="3.5" />
+    <circle class="twinkle twinkle-c" cx="387" cy="286" r="3.8" />
+    <circle class="twinkle twinkle-a" cx="742" cy="456" r="4.6" />
+    <circle class="twinkle twinkle-b" cx="1110" cy="468" r="3.8" />
+  </svg>
+</div>
+
+<style>
+  .banner-frame {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    aspect-ratio: 20 / 9;
+    overflow: hidden;
+    border-radius: 0.65rem;
+    background: var(--pine);
+  }
+
+  .banner-background {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .floating-window {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+    animation: window-float 5.6s ease-in-out infinite;
+  }
+
+  .floating-window--terminal {
+    top: 12.407%;
+    left: 5.417%;
+    width: 22.083%;
+    animation-delay: -1.1s;
+  }
+
+  .floating-window--build {
+    top: 8.889%;
+    left: 67.083%;
+    width: 12.667%;
+    animation-delay: -2.8s;
+  }
+
+  .floating-window--plan {
+    top: 28.333%;
+    left: 75.25%;
+    width: 21.5%;
+    animation-delay: -0.3s;
+  }
+
+  .floating-window--main {
+    top: 60.556%;
+    left: 13.917%;
+    width: 17.75%;
+    animation-delay: -3.9s;
+  }
+
+  .floating-robot {
+    position: absolute;
+    z-index: 1;
+    top: 55.37%;
+    left: 77.167%;
+    display: block;
+    width: 7.583%;
+    height: auto;
+    pointer-events: none;
+    animation: robot-float 5.1s ease-in-out infinite;
+    animation-delay: -1.7s;
+  }
+
+  .banner-motion {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .laptop-bloom {
+    opacity: 0.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: laptop-breathe 3.8s ease-in-out infinite;
+  }
+
+  .twinkle {
+    fill: #fff3c6;
+    filter: drop-shadow(0 0 6px rgb(255 231 167 / 0.9));
+    opacity: 0.45;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: star-twinkle 3s ease-in-out infinite;
+  }
+
+  .twinkle-a {
+    animation-delay: -1s;
+  }
+
+  .twinkle-b {
+    animation-delay: -2.1s;
+  }
+
+  .twinkle-c {
+    animation-delay: -0.3s;
+  }
+
+  @keyframes laptop-breathe {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.9);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes window-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+
+  @keyframes robot-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+
+  @keyframes star-twinkle {
+    0%,
+    100% {
+      opacity: 0.2;
+      transform: translateY(3px) scale(0.7);
+    }
+    50% {
+      opacity: 0.9;
+      transform: translateY(-3px) scale(1.45);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-window,
+    .floating-robot,
+    .laptop-bloom,
+    .twinkle {
+      animation: none;
+    }
+  }
+</style>

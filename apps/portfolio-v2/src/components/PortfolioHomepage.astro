@@ -1,0 +1,573 @@
+---
+interface Props {
+  storybook?: boolean;
+}
+const { storybook = false } = Astro.props;
+
+import { getEntry } from "astro:content";
+import ContactFooter from "./ContactFooter.astro";
+import PersonalBackground from "./PersonalBackground.astro";
+import ProjectGallery from "./ProjectGallery.astro";
+import EngineeringCapabilities from "./EngineeringCapabilities.astro";
+import ProfessionalExperience from "./ProfessionalExperience.astro";
+
+import "../styles/global.css";
+
+const profile = await getEntry("profiles", "mukthanand");
+if (!profile) throw new Error("The portfolio profile is missing.");
+const { name, location, email } = profile.data;
+const [givenName, ...familyName] = name.split(" ");
+const roleTitles = [
+  "Backend Engineer",
+  "Full Stack Developer",
+  "Open Source Contributor",
+] as const;
+const resume =
+  "https://drive.google.com/file/d/1x4HWdyhLU385gdNF4N_C3SwK1_5hhEGI/view";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf6e9" />
+    <meta
+      name="description"
+      content="Mukthanand Reddy Marri, a software engineer in Hyderabad working across backend systems, web applications and applied AI."
+    />
+    <meta name="robots" content="noindex" />
+    <title>{name} · Software Engineer</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <div class="shell">
+      <header id="top">
+        <a class="brand" href="#main" aria-label={name + ", introduction"}>
+          Mukthanand
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open navigation"
+          aria-controls="primary-navigation"
+          aria-expanded="false"
+          hidden
+        >
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+        <nav id="primary-navigation" aria-label="Primary">
+          <a class="mobile-only" href="#main">
+            Home
+          </a>
+          <a href="#selected-work">Work</a>
+          <a href="#capabilities-title">Skills</a>
+          <a href="#experience-title">Experience</a>
+          <a class="mobile-only" href="#about-me">
+            About
+          </a>
+          <a class="mobile-only" href="#education">
+            Education
+          </a>
+          <a class="mobile-only" href="#contact">
+            Contact
+          </a>
+        </nav>
+        <a class="desk" href="#contact">
+          Get in touch ↗
+        </a>
+      </header>
+      <main id="main" tabindex="-1">
+        <div class:list={["profile-cover", { storybook }]}>
+          <div class="profile-illustration">
+            <slot />
+          </div>
+          {storybook && (
+            <div class="profile-monogram">
+              <img
+                src="/illustrations/imprint.svg"
+                alt=""
+                width="80"
+                height="80"
+              />
+            </div>
+          )}
+          <div class="profile-text">
+            <div class="intro">
+              <h1>
+                {givenName} <em>{familyName.join(" ")}</em>
+              </h1>
+              <p class="role">
+                <span class="role-rotator" aria-hidden="true">
+                  {roleTitles.map((title, index) => (
+                    <span
+                      class:list={["role-word", { "is-active": index === 0 }]}
+                    >
+                      {title}
+                    </span>
+                  ))}
+                </span>
+                <span class="visually-hidden">
+                  Backend Engineer, Full Stack Developer, and Open Source
+                  Contributor.
+                </span>
+              </p>
+              <p class="profile-location">
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                  <path d="M12.25 6.25c0 3.6-4.25 7.25-4.25 7.25S3.75 9.85 3.75 6.25a4.25 4.25 0 1 1 8.5 0Z" />
+                  <circle cx="8" cy="6.25" r="1.35" />
+                </svg>
+                <span>{location}</span>
+              </p>
+            </div>
+            <div class="profile-copy">
+              <p>
+                I build web applications and the systems behind them. At Swecha,
+                I worked on getting readers from a search query to the right
+                passage.
+              </p>
+              <div class="actions">
+                <a class="button" href="#selected-work">
+                  View projects <span aria-hidden="true">↓</span>
+                </a>
+                <a href={resume}>Résumé ↗</a>
+              </div>
+            </div>
+          </div>
+          {storybook && (
+            <>
+              <svg
+                class="tile-strip"
+                viewBox="0 0 360 18"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <defs>
+                  <pattern
+                    id="field-notes-tiles"
+                    width="60"
+                    height="18"
+                    patternUnits="userSpaceOnUse"
+                  >
+                    <rect width="15" height="18" fill="var(--pine)" />
+                    <circle cx="7.5" cy="9" r="4" fill="var(--paper)" />
+                    <rect x="15" width="15" height="18" fill="var(--rule)" />
+                    <path d="m18 14 6-10 6 10z" fill="var(--oxide)" />
+                    <rect x="30" width="15" height="18" fill="var(--oxide)" />
+                    <circle cx="37.5" cy="9" r="4" fill="var(--paper)" />
+                    <rect x="45" width="15" height="18" fill="var(--muted)" />
+                    <path d="m48 4 12 10H48z" fill="var(--paper)" />
+                  </pattern>
+                </defs>
+                <rect width="360" height="18" fill="url(#field-notes-tiles)" />
+              </svg>
+              <article class="feature-teaser">
+                <p class="feature-label">Featured project</p>
+                <h2>Ask Your Corpus</h2>
+                <p>
+                  Hybrid search that helps readers find relevant passages, even
+                  when their wording differs.
+                </p>
+                <a href="#ask-your-corpus">Explore the project ↗</a>
+              </article>
+            </>
+          )}
+        </div>
+        <ProjectGallery />
+        <EngineeringCapabilities />
+        <ProfessionalExperience />
+        <PersonalBackground />
+      </main>
+    </div>
+    <ContactFooter {name} {location} {email} {resume} />
+    <script>
+      const header = document.querySelector<HTMLElement>("header#top");
+      const menuButton =
+        header?.querySelector<HTMLButtonElement>(".menu-toggle");
+      const navigation = header?.querySelector<HTMLElement>(
+        "#primary-navigation",
+      );
+
+      if (!header || !menuButton || !navigation) {
+        throw new Error("The primary navigation controls are missing.");
+      }
+
+      function setupMobileNavigation(
+        header: HTMLElement,
+        menuButton: HTMLButtonElement,
+        navigation: HTMLElement,
+      ) {
+        const mobile = window.matchMedia("(max-width: 800px)");
+
+        function setExpanded(expanded: boolean) {
+          menuButton.setAttribute("aria-expanded", String(expanded));
+          menuButton.setAttribute(
+            "aria-label",
+            expanded ? "Close navigation" : "Open navigation",
+          );
+          navigation.hidden = mobile.matches && !expanded;
+        }
+
+        function syncViewport() {
+          header.toggleAttribute("data-mobile-menu-ready", mobile.matches);
+          menuButton.hidden = !mobile.matches;
+          if (!mobile.matches) setExpanded(false);
+          else
+            navigation.hidden =
+              menuButton.getAttribute("aria-expanded") !== "true";
+        }
+
+        menuButton.addEventListener("click", () => {
+          setExpanded(menuButton.getAttribute("aria-expanded") !== "true");
+        });
+
+        navigation.addEventListener("click", (event) => {
+          if (event.target instanceof Element && event.target.closest("a")) {
+            setExpanded(false);
+          }
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (
+            event.key === "Escape" &&
+            menuButton.getAttribute("aria-expanded") === "true"
+          ) {
+            setExpanded(false);
+            menuButton.focus();
+          }
+        });
+
+        mobile.addEventListener("change", syncViewport);
+        syncViewport();
+      }
+
+      setupMobileNavigation(header, menuButton, navigation);
+
+      const roleRotator = document.querySelector<HTMLElement>(".role-rotator");
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
+
+      if (!roleRotator) {
+        throw new Error("The hero role rotation content is missing.");
+      }
+
+      const roleWords = roleRotator.querySelectorAll<HTMLElement>(".role-word");
+      if (!roleWords.length) {
+        throw new Error("The hero role rotation content is missing.");
+      }
+
+      let activeRoleIndex = 0;
+      let roleTimer: number | undefined;
+
+      function activateRole(index: number) {
+        roleWords[activeRoleIndex].classList.remove("is-active");
+        activeRoleIndex = index;
+        roleWords[activeRoleIndex].classList.add("is-active");
+      }
+
+      function startRoleRotation() {
+        if (reducedMotion.matches || roleTimer !== undefined) return;
+        roleTimer = window.setInterval(() => {
+          activateRole((activeRoleIndex + 1) % roleWords.length);
+        }, 2800);
+      }
+
+      function stopRoleRotation() {
+        if (roleTimer === undefined) return;
+        window.clearInterval(roleTimer);
+        roleTimer = undefined;
+        activateRole(0);
+      }
+
+      reducedMotion.addEventListener("change", () => {
+        if (reducedMotion.matches) stopRoleRotation();
+        else startRoleRotation();
+      });
+
+      startRoleRotation();
+    </script>
+  </body>
+</html>
+
+<style>
+  header {
+    position: relative;
+  }
+  header .desk {
+    border: 1px solid #c5c7b1;
+    border-radius: 2rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 550;
+  }
+  header nav a {
+    position: relative;
+  }
+  header nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--oxide);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  header nav a:is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+  }
+  .profile-cover {
+    padding: 0.15rem 0 clamp(1.6rem, 3vw, 2.8rem);
+  }
+  .profile-cover.storybook {
+    padding-top: 0;
+  }
+  .storybook .profile-illustration {
+    max-width: 1000px;
+    margin-inline: auto;
+  }
+  .storybook .profile-monogram {
+    position: relative;
+    z-index: 1;
+    width: 5.25rem;
+    height: 5.25rem;
+    margin: -2.65rem auto 0;
+    padding: 0.3rem;
+    border-radius: 1.45rem;
+    background: var(--paper);
+    box-shadow: 0 3px 12px #20372724;
+    transform: rotate(-4deg);
+  }
+  .storybook .profile-monogram img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 1.1rem;
+  }
+  .profile-text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: clamp(1rem, 4vw, 5rem);
+    padding-top: clamp(1.4rem, 3vw, 2.5rem);
+  }
+  .storybook .profile-text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 0.7rem;
+    max-width: 52rem;
+    margin-inline: auto;
+    padding-top: 0.9rem;
+    text-align: center;
+  }
+  .role {
+    margin: 1.15rem 0 0;
+    color: var(--oxide);
+    font: 550 0.83rem var(--mono);
+  }
+  .profile-location {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font: 450 0.84rem/1.4 var(--sans);
+  }
+  .profile-location svg {
+    width: 0.9rem;
+    height: 0.9rem;
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.4;
+  }
+  .role-rotator {
+    display: inline-grid;
+    vertical-align: baseline;
+  }
+  .role-word {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translateY(0.35em);
+    transition:
+      opacity 360ms ease,
+      transform 360ms ease;
+  }
+  .role-word.is-active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .storybook .role {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font: 500 0.88rem/1.4 var(--sans);
+    letter-spacing: 0.02em;
+  }
+  .storybook h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.6rem, 7vw, 4.7rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+  }
+  .storybook h1 em {
+    display: inline;
+    color: var(--ink);
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  .storybook .profile-copy {
+    display: grid;
+    justify-items: center;
+  }
+  .storybook .profile-copy p {
+    max-width: 48ch;
+    color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.08rem);
+    line-height: 1.5;
+  }
+  .storybook .actions {
+    justify-content: center;
+    margin-top: 0.45rem;
+    gap: 0.75rem;
+  }
+  .storybook .tile-strip {
+    display: block;
+    width: min(100%, 720px);
+    height: 18px;
+    margin: clamp(1.3rem, 3vw, 2rem) auto 0;
+    border-radius: 4px;
+  }
+  .feature-teaser {
+    max-width: 42rem;
+    margin: 1rem auto 0;
+    text-align: left;
+  }
+  .feature-label {
+    margin: 0 0 0.1rem;
+    color: var(--oxide);
+    font: 600 0.7rem/1.4 var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .feature-teaser h2 {
+    margin: 0;
+    color: var(--pine);
+    font: italic 400 clamp(1.55rem, 3vw, 2rem)/1.2 var(--serif);
+  }
+  .feature-teaser > p:not(.feature-label) {
+    max-width: 58ch;
+    margin: 0.2rem 0 0.35rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .feature-teaser a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--pine);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(3.1rem, 6.2vw, 5.6rem);
+    line-height: 1;
+    letter-spacing: -0.065em;
+  }
+  h1 em {
+    color: var(--pine);
+    font-size: 0.82em;
+    letter-spacing: -0.055em;
+  }
+  .profile-copy p {
+    color: var(--ink);
+    max-width: 43ch;
+    margin-top: 0;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    line-height: 1.5;
+  }
+  .actions {
+    margin-top: 1.15rem;
+    gap: 1.3rem;
+  }
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.94rem;
+    font-weight: 550;
+  }
+  .button {
+    gap: 0.8rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 2rem;
+    background: var(--pine);
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .button:hover {
+    background: var(--ink);
+  }
+  @media (max-width: 780px) {
+    .profile-text {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      padding-top: 1.2rem;
+    }
+    .role {
+      margin-top: 0.75rem;
+    }
+    .profile-location {
+      margin-top: 0.25rem;
+    }
+    h1 {
+      font-size: clamp(3rem, 10vw, 4.5rem);
+    }
+    .profile-copy p {
+      margin-top: 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .storybook .profile-text {
+      padding-top: 0.65rem;
+    }
+    .storybook h1 {
+      font-size: clamp(2.5rem, 9.5vw, 3.7rem);
+    }
+    .storybook h1 em {
+      display: block;
+    }
+    .storybook .tile-strip {
+      height: 14px;
+      margin-top: 1rem;
+    }
+    .feature-teaser {
+      margin-top: 0.8rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .role-word {
+      transform: none;
+      transition: none;
+    }
+  }
+</style>

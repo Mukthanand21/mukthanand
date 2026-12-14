@@ -1,0 +1,709 @@
+---
+interface Props {
+  illustrated?: boolean;
+}
+const { illustrated = false } = Astro.props;
+const keyRows = [12, 12, 11];
+---
+
+<div
+  class:list={["desk-plate", { illustrated }]}
+  data-workspace
+  data-step="idle"
+>
+  {
+    <svg
+      viewBox="0 0 960 334"
+      role="img"
+      aria-labelledby="desk-title desk-desc"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <title id="desk-title">{illustrated ? "The engineering desk in ink and pencil" : "The engineering desk"}</title>
+      <desc id="desk-desc">
+        An ink-and-paper desk drawing. A laptop shows code, a reader interface
+        and a terminal. A database diagram and an agent loop are sketched on
+        loose paper beside it.
+      </desc>
+      <defs>
+        <pattern
+          id="desk-grain"
+          width="7"
+          height="7"
+          patternUnits="userSpaceOnUse"
+        >
+          <circle cx="2" cy="3" r=".7" fill="#787d64" opacity=".34" />
+        </pattern>
+        <pattern
+          id="desk-grid"
+          width="16"
+          height="16"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M16 0H0V16"
+            fill="none"
+            stroke="#afb9a2"
+            stroke-width=".65"
+          />
+        </pattern>
+        <pattern
+          id="pen-hatch"
+          width="5"
+          height="5"
+          patternUnits="userSpaceOnUse"
+        >
+          <path d="m-2 2 4-4m-2 7 6-6" stroke="#344b3d" stroke-width=".9" />
+        </pattern>
+        {illustrated && (
+          <linearGradient
+            id="paper-wash"
+            x2="1"
+            y2=".8"
+            gradientUnits="objectBoundingBox"
+          >
+            <stop stop-color="#f8edce" />
+            <stop offset=".5" stop-color="#efe6d0" />
+            <stop offset="1" stop-color="#e3d9bd" />
+          </linearGradient>
+        )}
+        <clipPath id="scope">
+          <rect x="556" y="134" width="64" height="21" />
+        </clipPath>
+      </defs>
+      <rect
+        width="960"
+        height="334"
+        fill={illustrated ? "url(#paper-wash)" : "#e7e7d6"}
+      />
+      <rect
+        width="960"
+        height="334"
+        fill="url(#desk-grain)"
+        opacity={illustrated ? 0.43 : 1}
+      />
+      <g fill="none" stroke="#929a80" stroke-width="1" opacity=".6">
+        <path d="M19 28v-9h9m904 0h9v9M19 306v9h9m904 0h9v-9" />
+        <path
+          d="M63 237c-20 7-23 29-6 34 16 4 30-10 18-15-11-5-11 24 16 29 22 5 54-1 73-8"
+          stroke-dasharray="3 4"
+        />
+      </g>
+      <g
+        class="wiring"
+        fill="none"
+        stroke="#ae663a"
+        stroke-width="2.3"
+        stroke-linecap="round"
+      >
+        <path
+          class="wire request"
+          pathLength="1"
+          d="M349 163 C302 157 311 125 260 127"
+        />
+        <path
+          class="wire review"
+          pathLength="1"
+          d="M639 118 C677 85 689 82 718 107"
+        />
+        <path
+          class="wire response"
+          pathLength="1"
+          d="M709 191 C679 209 667 173 644 170"
+        />
+      </g>
+      {illustrated && (
+        <g
+          fill="none"
+          stroke="#928569"
+          stroke-linecap="round"
+          opacity=".67"
+          transform="translate(30 285) rotate(-24)"
+        >
+          <path d="M0 29Q32-15 59-82m-50 98q2-29 18-47-3 22-18 47m15-28q21-8 30-23-19 6-30 23" />
+          {Array.from({ length: 9 }, (_, i) => (
+            <g
+              transform={`translate(${35 + i * 2.65} ${-28 - i * 5.9}) scale(${1 - i * 0.055})`}
+            >
+              <path d="M0 0Q-13-4-10-17-1-12 0 0Zm0 0Q4-13 15-13 12-4 0 0Z" />
+            </g>
+          ))}
+        </g>
+      )}
+      <!-- A graph-paper backend sketch and a small sticky diagram. -->
+      <g
+        transform="translate(95 67) rotate(-9 86 81)"
+        stroke={illustrated ? "#8b846c" : "#364a3d"}
+        stroke-linejoin="round"
+      >
+        <path
+          d="M5 7h169v164H5z"
+          fill={illustrated ? "url(#pen-hatch)" : "#99a18a"}
+          stroke="none"
+        />
+        <path d="M0 0h170v166H0z" fill="#f7f3df" />
+        <path d="M0 0h170v166H0z" fill="url(#desk-grid)" stroke="none" />
+        {illustrated && (
+          <g>
+            <path d="M147 0h23v23z" fill="#ece3ca" stroke="none" />
+            <path d="M148 0q10 1 22 22-7-7-23-4 4-10 1-18z" fill="#fff6dc" />
+            <path d="m151 7 8 8m-7-4 4 4" fill="none" stroke-width=".7" />
+            <path d="m14 39 55-1m-52 1 14 1" fill="none" stroke="#a3987f" />
+          </g>
+        )}
+        <path
+          d="m59 -7 46 2-3 14-46-1z"
+          fill="#d7bd84"
+          stroke="none"
+          opacity=".88"
+        />
+        <text x="16" y="36" class="note">
+          Backend
+        </text>
+        <g fill="#f8f4e6" stroke-width="1.75">
+          <rect class="api-box" x="18" y="55" width="49" height="27" rx="4" />
+          <path d="M43 83v34h34m-6-5 7 5-7 4" fill="none" />
+          <path d="M84 104c0-9 53-9 53 0v28c0 10-53 10-53 0z" fill="#cadaaf" />
+          <ellipse class="db-lid" cx="110.5" cy="104" rx="26.5" ry="7" />
+          <path d="M84 116c0 9 53 9 53 0m-53 9c0 9 53 9 53 0" fill="none" />
+        </g>
+        <text x="30" y="74" class="small">
+          API
+        </text>
+      </g>
+      <g transform="translate(185 206) rotate(8)" stroke="#665a42">
+        <path d="M4 6h99v64H4z" fill="#a9a68c" stroke="none" />
+        <path d="M0 0h100v53L86 67H0z" fill="#edc68f" />
+        <path d="m86 67 1-14h13" fill="#cd985d" />
+        <text x="11" y="22" class="small">
+          queue
+        </text>
+        <g class="queue-slots" fill="#faf0d1">
+          <rect x="12" y="33" width="13" height="12" />
+          <rect x="29" y="33" width="13" height="12" />
+          <rect x="46" y="33" width="13" height="12" />
+        </g>
+        <path d="M64 39h17l-5-4m5 4-5 4" fill="none" />
+      </g>
+      <!-- Screen and deck share a slight turn, as on a drafting plate. -->
+      <g
+        transform="rotate(-3 481 180)"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      >
+        <path
+          d="m337 214 317-2 53 62-13 13-339 8-68-19z"
+          fill="url(#pen-hatch)"
+          opacity=".45"
+        />
+        <path
+          d="M323 45q-1-9 10-10h304q10 0 11 11l11 168-323 2z"
+          fill="#6e8071"
+          stroke={illustrated ? "#162e26" : "#293e33"}
+          stroke-width={illustrated ? 4.6 : 2.5}
+        />
+        <path
+          d="M328 45q0-7 8-7h297q9 0 10 9l10 164H340z"
+          fill="#36483e"
+          stroke="#25392e"
+          stroke-width="2"
+        />
+        <rect
+          x="345"
+          y="53"
+          width="287"
+          height="143"
+          rx="4"
+          fill={illustrated ? "#0f2520" : "#172e29"}
+        />
+        <rect
+          class="phosphor"
+          x="345"
+          y="53"
+          width="287"
+          height="143"
+          rx="4"
+          fill="#80b597"
+          opacity=".10"
+        />
+        <circle cx="484" cy="46" r="2" fill="#9fae99" />
+        <!-- Code editor and live UI pane. -->
+        <g font-family="monospace" font-size="11" fill="#dfe8ce">
+          <text x="357" y="72" fill="#ecc195">
+            reader.ts
+          </text>
+          <path d="M356 79h129" stroke="#668074" />
+          <text x="357" y="97">
+            async function find(q) &#123;
+          </text>
+          <text x="364" y="113" fill="#a9d5bd">
+            return index.search(q)
+          </text>
+          <text x="357" y="128">
+            &#125;
+          </text>
+        </g>
+        <rect x="527" y="65" width="94" height="58" rx="3" fill="#e3e8d3" />
+        <path d="M527 76h94" stroke="#7f937e" />
+        <g fill="#70917c">
+          <circle cx="533" cy="71" r="1.5" />
+          <circle cx="539" cy="71" r="1.5" />
+          <circle cx="545" cy="71" r="1.5" />
+        </g>
+        {illustrated ? (
+          <g>
+            <path
+              d="M534 84q30-.8 69 0m-69 5h45"
+              fill="none"
+              stroke="#a2ac91"
+              stroke-width="1.4"
+            />
+            <text
+              x="534"
+              y="105"
+              fill="#233c31"
+              font-family="Georgia,serif"
+              font-style="italic"
+              font-size="11"
+            >
+              millet varieties
+            </text>
+            <path
+              class="pencil-stroke"
+              pathLength="1"
+              d="M534 109c18 1 37-2.3 65-1.2"
+              fill="none"
+              stroke="#a54f32"
+              stroke-width="2.1"
+              stroke-linecap="round"
+            />
+          </g>
+        ) : (
+          <g>
+            {" "}
+            <rect x="534" y="83" width="22" height="31" rx="2" fill="#97b4a1" />
+            <rect
+              class="reader-mark"
+              x="560"
+              y="91"
+              width="49"
+              height="8"
+              fill="#e7ad65"
+            />
+            <path
+              d="M563 87h44m-44 8h33m-33 9h39"
+              stroke="#657b69"
+              stroke-width="2"
+            />
+          </g>
+        )}
+        <rect
+          x="356"
+          y="140"
+          width="186"
+          height="46"
+          rx="3"
+          fill="#203d33"
+          stroke="#6b8172"
+        />
+        <text x="364" y="154" class="term">
+          terminal
+        </text>
+        <text x="364" y="173" class="term" data-terminal>
+          $ find millet
+        </text>
+        <rect
+          class="cursor"
+          x="458"
+          y="164"
+          width="6"
+          height="10"
+          fill="#ecca92"
+        />
+        <g
+          clip-path="url(#scope)"
+          fill="none"
+          stroke="#a9d2a7"
+          stroke-width="1.6"
+        >
+          <path
+            class="signal"
+            d="M524 146h7l3-5 4 12 4-17 4 10h10h7l3-5 4 12 4-17 4 10h10h7l3-5 4 12 4-17 4 10h10h7l3-5 4 12 4-17 4 10h10"
+          />
+        </g>
+        <path
+          d="m336 211 322-1 38 56-13 9-349 4-44-14z"
+          fill="#a3ad95"
+          stroke="#304438"
+          stroke-width="2.4"
+        />
+        <path
+          d="m336 211 322-1 38 54-406 1z"
+          fill="#c7cbb6"
+          stroke="#304438"
+          stroke-width="2"
+        />
+        <g
+          transform="matrix(1 0 -.47 .65 358 219)"
+          stroke="#435446"
+          fill="#e3e3cf"
+          stroke-width="1.6"
+        >
+          {keyRows.map((count, row) =>
+            Array.from({ length: count }, (_, column) => (
+              <rect
+                x={column * 21 + row * 3}
+                y={row * 12}
+                width="17"
+                height="9"
+                rx="1.5"
+              />
+            )),
+          )}
+        </g>
+        <path d="m447 247 70-1 5 12-84 1z" stroke="#788775" fill="none" />
+        {illustrated && (
+          <g fill="none" stroke="#435746" stroke-linecap="round">
+            <path
+              d="M322 50q-1-15 13-17l157 .3m74-.8 67 .8m12 20 11 132M296 263q105 3 202 1m51-1 138 .9"
+              stroke-width="1"
+              opacity=".83"
+            />
+            <path
+              d="m340 205 122-1m63 0 119-2m-292 15 29-.4m254 31 28-1"
+              stroke-width=".8"
+            />
+            {Array.from({ length: 12 }, (_, i) => (
+              <path d={`m${302 + i * 4} 267 3 4`} stroke-width=".8" />
+            ))}
+          </g>
+        )}
+        <path d="M313 269h95m183-1h78" stroke="#687a69" />
+      </g>
+      <!-- An open pocket book and pencil. -->
+      <g
+        transform="translate(699 99) rotate(9 86 65)"
+        stroke="#40503e"
+        stroke-linejoin="round"
+      >
+        <path d="m0 11 76-7 81 2 6 126-81 5-80 7z" fill="#71866e" />
+        <path
+          d="M3 5q40-9 76-3 34-9 75-5l6 127q-41-4-78 7-34-7-77 5z"
+          fill="#fbf4dc"
+          stroke-width="1.8"
+        />
+        <path d="m79 3 3 127" fill="none" stroke="#a49e84" />
+        <text x="11" y="30" class="note" font-size="17">
+          Agent
+        </text>
+        <rect
+          class="agent-mark"
+          x="9"
+          y="80"
+          width="61"
+          height="16"
+          rx="2"
+          fill="#e8bc73"
+          stroke="none"
+        />
+        <text x="12" y="50" class="small">
+          1. plan
+        </text>
+        <text x="12" y="71" class="small">
+          2. act
+        </text>
+        <text x="12" y="92" class="small">
+          3. check
+        </text>
+        {illustrated && (
+          <g
+            transform="rotate(-5 34 112)"
+            fill="none"
+            stroke="#a35439"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <text
+              x="11"
+              y="107"
+              fill="#948770"
+              stroke="none"
+              font-size="10"
+              font-style="italic"
+              font-family="Georgia,serif"
+            >
+              guess?
+            </text>
+            <path d="m10 105 29-4" stroke-width="1.2" />
+            <!-- Hand-lettered “verify” in the notebook margin. -->
+            <path
+              d="m14 115 2 6q3-1 5-7m0 5q7-1 5-4-3-2-5 4t7-1m1 2 2-6-1 4q4-6 6-3m1 0-2 6 4-2m-1-7 .4-.6m1 13q2-16 7-14 2 2-2 4m-6 3 9-1m0-2q-2 8 2 5l4-6q-2 11-6 13-3 1-2-2"
+              stroke-width="1.3"
+            />
+          </g>
+        )}
+        <g fill="#e2e6cc">
+          <circle cx="116" cy="30" r="9" />
+          <rect x="99" y="64" width="36" height="16" rx="3" />
+        </g>
+        <path
+          d="M116 40v19m-4-5 4 6 4-6m17 18q19-24-6-40m2 5-3-6 7 1"
+          fill="none"
+        />
+        <path d="M98 95h44m-43 8h34m-33 8h40" stroke="#b4b49a" />
+        <path d="m87 0 7-1 1 23-4-3-4 4z" fill="#bd7049" stroke="none" />
+      </g>
+      <g
+        transform="translate(737 266) rotate(-14)"
+        stroke="#554737"
+        stroke-width="1.3"
+        stroke-linejoin="round"
+      >
+        <path d="M0 0h126l15 4-15 4H0q-5-4 0-8z" fill="#cb8050" />
+        <path d="m126 0 15 4-15 4z" fill="#ddc399" />
+        <path d="m136 3 5 1-5 1z" fill="#343b32" />
+        <path d="M6 1v6m6-4h111" fill="none" />
+      </g>
+    </svg>
+  }
+  <div class="console" hidden>
+    <span class="readout" role="status" aria-live="polite">
+      Ready to find “millet” in the sample notes.
+    </span>
+  </div>
+</div>
+
+<script>
+  const steps = [
+    {
+      stage: "request",
+      command: "$ find millet",
+      message: "API received the query “millet”.",
+    },
+    {
+      stage: "lookup",
+      command: "index.lookup(q)",
+      message: "Searching the sample field notes…",
+    },
+    {
+      stage: "review",
+      command: "verify(passage)",
+      message: "Checking the passage against the query…",
+    },
+    {
+      stage: "result",
+      command: "1 passage found",
+      message:
+        "Match · “The seed bank keeps millet varieties in labelled jars.”",
+    },
+  ];
+
+  for (const desk of document.querySelectorAll<HTMLElement>(
+    "[data-workspace]",
+  )) {
+    const bar = desk.querySelector<HTMLElement>(".console");
+    const terminal = desk.querySelector<SVGTextElement>("[data-terminal]");
+    const readout = desk.querySelector<HTMLElement>(".readout");
+    if (!bar || !terminal || !readout) continue;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number | undefined;
+    let started = false;
+    function show(index: number) {
+      const step = steps[index];
+      desk.dataset.step = step.stage;
+      terminal!.textContent = step.command;
+      readout!.textContent = step.message;
+      if (index < steps.length - 1) {
+        timer = window.setTimeout(() => show(index + 1), 1100);
+      }
+    }
+    function run() {
+      started = true;
+      show(reduced.matches ? steps.length - 1 : 0);
+    }
+    bar.hidden = false;
+    reduced.addEventListener("change", () => {
+      if (reduced.matches && started) {
+        clearTimeout(timer);
+        show(steps.length - 1);
+      }
+    });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (!started) run();
+      },
+      { threshold: 0.45 },
+    );
+    observer.observe(desk);
+  }
+</script>
+
+<style>
+  .desk-plate {
+    overflow: hidden;
+    border: 1px solid #c0c4ad;
+    border-radius: 6px;
+    background: #e7e7d6;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .note {
+    font:
+      italic 22px Georgia,
+      serif;
+    fill: #344838;
+    stroke: none;
+  }
+  .small {
+    font: 12px monospace;
+    fill: #38483b;
+    stroke: none;
+  }
+  .term {
+    font: 11px monospace;
+    fill: #c3dbb8;
+  }
+  .pencil-stroke {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  [data-step="result"] .pencil-stroke {
+    stroke-dashoffset: 0;
+  }
+  .illustrated .console {
+    background: #f5eddb;
+    border-color: #c4b99b;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="result"] .pencil-stroke {
+      transition: stroke-dashoffset 0.85s ease-out;
+    }
+  }
+  .wire,
+  .reader-mark,
+  .agent-mark {
+    opacity: 0;
+  }
+  .wire {
+    stroke-dasharray: 0.08 0.92;
+    stroke-dashoffset: 0;
+  }
+  [data-step="request"] .api-box,
+  [data-step="request"] .queue-slots rect:first-child,
+  [data-step="lookup"] .db-lid,
+  [data-step="lookup"] .queue-slots rect:nth-child(2),
+  [data-step="review"] .queue-slots rect:last-child {
+    fill: #edbf7f;
+  }
+  [data-step="review"] .agent-mark,
+  [data-step="result"] .reader-mark {
+    opacity: 1;
+  }
+  [data-step="lookup"] .cursor,
+  [data-step="review"] .cursor,
+  [data-step="result"] .cursor {
+    visibility: hidden;
+  }
+  .console:not([hidden]) {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    padding: 0.5rem clamp(0.8rem, 2vw, 1.6rem);
+    border-top: 1px solid #bbc1aa;
+    background: #eeeedf;
+  }
+  .console button {
+    min-height: 44px;
+    border: 0;
+    padding: 0 0.25rem;
+    background: transparent;
+    color: var(--pine);
+    font: 600 0.85rem var(--sans);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .console button[aria-disabled="true"] {
+    cursor: default;
+    text-decoration: none;
+  }
+  .readout {
+    flex: 1 1 25ch;
+    color: var(--ink);
+    font: 0.78rem/1.5 var(--mono);
+  }
+  @media (max-width: 600px) {
+    .console:not([hidden]) {
+      align-items: center;
+    }
+    .readout {
+      font-size: 0.72rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-step="request"] .request,
+    [data-step="review"] .review,
+    [data-step="result"] .response {
+      animation: wire-flow 1s ease-out;
+    }
+    [data-step="lookup"] .signal,
+    [data-step="review"] .signal {
+      animation: desk-wave 0.8s linear;
+    }
+    [data-step="result"] .reader-mark {
+      transition: opacity 0.35s;
+    }
+  }
+  @keyframes wire-flow {
+    0% {
+      opacity: 0;
+      stroke-dashoffset: 0;
+    }
+    10%,
+    88% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      stroke-dashoffset: -1;
+    }
+  }
+  @media (max-width: 600px) {
+    svg {
+      width: 120%;
+      max-width: none;
+      margin-inline-start: -10%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cursor {
+      animation: desk-cursor 1.35s steps(1, end) 3;
+    }
+    .signal {
+      animation: desk-wave 2.2s linear 2;
+    }
+    .phosphor {
+      animation: desk-glow 4.4s ease-in-out 1;
+    }
+  }
+  @keyframes desk-cursor {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes desk-wave {
+    to {
+      transform: translateX(-32px);
+    }
+  }
+  @keyframes desk-glow {
+    50% {
+      opacity: 0.24;
+    }
+  }
+</style>

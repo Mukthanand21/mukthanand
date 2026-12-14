@@ -1,0 +1,293 @@
+---
+const layouts = [
+  {
+    name: "wide",
+    width: 960,
+    height: 334,
+    scale: 1,
+    nodes: [
+      [142, 159],
+      [468, 167],
+      [320, 260],
+      [805, 239],
+      [711, 105],
+    ],
+    traces: [
+      "M142 159l104 43 126-63 96 28",
+      "M468 167l-29 15v24l-119 54",
+      "M468 167l140 61 70-35 127 46",
+      "M468 167l111-55 29 9 103-16",
+    ],
+  },
+  {
+    name: "compact",
+    width: 436,
+    height: 310,
+    scale: 0.69,
+    nodes: [
+      [82, 115],
+      [217, 165],
+      [100, 245],
+      [332, 248],
+      [343, 91],
+    ],
+    traces: [
+      "M82 115l62 29 27-12 46 33",
+      "M217 165l-25 13v26l-92 41",
+      "M217 165l46 24v23l69 36",
+      "M217 165l48-23v-15l78-36",
+    ],
+  },
+];
+const stations = [
+  ["interface", "Interface"],
+  ["api", "API services"],
+  ["retrieval", "AI retrieval"],
+  ["storage", "Storage"],
+  ["cloud", "Deployment"],
+];
+---
+
+<div
+  class="map-plate"
+  role="img"
+  aria-label="System map. Requests travel from a web interface to the API, which connects to document retrieval, storage and cloud deployment."
+>
+  {layouts.map(({ name, width, height, nodes, traces, scale }) => (
+    <svg
+      class={name}
+      viewBox={`0 0 ${width} ${height}`}
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <pattern
+          id={`grid-${name}`}
+          width="56"
+          height="28"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="m0 0 56 28m-56 0L56 0"
+            stroke="#9eb8a5"
+            stroke-width=".65"
+            opacity=".25"
+          />
+        </pattern>
+        <radialGradient id={`field-${name}`}>
+          <stop stop-color="#365749" />
+          <stop offset="1" stop-color="#203c33" />
+        </radialGradient>
+      </defs>
+      <rect width={width} height={height} fill={`url(#field-${name})`} />
+      <rect width={width} height={height} fill={`url(#grid-${name})`} />
+      <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+        {traces.map((d, i) => (
+          <g>
+            <path d={d} stroke="#172e26" stroke-width="7" />
+            <path d={d} stroke="#9fbc9e" stroke-width="2" />
+            <path
+              class="pulse"
+              style={`--delay:${i === 0 ? 0 : 1.45 + (i - 1) * 0.18}s`}
+              d={d}
+              pathLength="100"
+              stroke="#ffd18e"
+              stroke-width="4"
+            />
+          </g>
+        ))}
+      </g>
+      {nodes.map(([x, y], i) => (
+        <g transform={`translate(${x} ${y}) scale(${scale})`}>
+          <ellipse cy="4" rx="65" ry="12" fill="#112b24" opacity=".62" />
+          <g
+            stroke="#253c30"
+            stroke-width="1.7"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          >
+            {i === 0 && (
+              <g>
+                <path d="m-36-6 38-12 35 12L0 7z" fill="#afbea5" />
+                <path d="m-6-26 12-4 1 23-12 4z" fill="#899d87" />
+                <path d="m-53-75 100-24 6 67-102 26z" fill="#97ac95" />
+                <path d="m-57-78 101-24 5 66-102 26z" fill="#e6e9ce" />
+                <g transform="matrix(1 -.24 .07 1 -50 -73)">
+                  <rect width="88" height="53" rx="2" fill="#294b3f" />
+                  <path d="M1 10h85" stroke="#8da790" />
+                  <g fill="#edbc7c" stroke="none">
+                    <circle cx="6" cy="5" r="1.3" />
+                    <circle cx="11" cy="5" r="1.3" />
+                  </g>
+                  <rect
+                    x="6"
+                    y="16"
+                    width="19"
+                    height="30"
+                    rx="1"
+                    fill="#9bb69d"
+                  />
+                  <path
+                    d="M31 19h42m-42 8h30m-30 7h36"
+                    stroke="#dbe3c9"
+                    stroke-width="2.5"
+                  />
+                  <path d="M31 42h18" stroke="#e9b37b" stroke-width="3" />
+                </g>
+              </g>
+            )}
+            {i === 1 && (
+              <g>
+                {[-2, -20, -38].map((lift, k) => (
+                  <g transform={`translate(0 ${lift})`}>
+                    <path
+                      d="m-65-16 58-26 72 20-59 27z"
+                      fill={k === 2 ? "#e6e8c8" : "#a6bca4"}
+                    />
+                    <path d="m-65-16 71 21v11l-71-21z" fill="#97ad93" />
+                    <path d="M6 5 65-22v11L6 16z" fill="#5d806b" />
+                    <path d="m-54-8 29 8" stroke="#496953" stroke-width="2" />
+                    <path d="m46-8 9-4" stroke="#f2c284" stroke-width="2.8" />
+                  </g>
+                ))}
+                <path d="m-28-56 25-11 29 8-26 12z" fill="#466653" />
+                <path
+                  d="m-17-56 15-6 13 4-16 6z"
+                  fill="#dcab71"
+                  stroke="none"
+                />
+              </g>
+            )}
+            {i === 2 && (
+              <g>
+                <path d="m-56-12 49-24 64 18L6 7z" fill="#a7bc9e" />
+                <path d="m-56-12 62 19v9l-62-19z" fill="#77977e" />
+                <path d="M6 7 57-18v10L6 16z" fill="#547461" />
+                {[-24, -12, 0].map((shift) => (
+                  <g transform={`translate(${shift} ${shift * 0.16})`}>
+                    <path d="m-10-18-6-54 40 10 7 55z" fill="#f3e5c4" />
+                    <path
+                      d="m-8-58 22 6m-21 2 17 5m-15 5 19 5"
+                      fill="none"
+                      stroke="#768b73"
+                    />
+                  </g>
+                ))}
+                <circle
+                  cx="14"
+                  cy="-32"
+                  r="14"
+                  fill="#ebc18a"
+                  fill-opacity=".72"
+                  stroke="#435641"
+                  stroke-width="3"
+                />
+                <path d="m24-21 14 14" stroke="#414f3c" stroke-width="5" />
+              </g>
+            )}
+            {i === 3 && (
+              <g>
+                {[-4, -22, -40].map((lift, k) => (
+                  <g transform={`translate(0 ${lift})`}>
+                    <path
+                      d="M-45-19c0-17 90-17 90 0v18c0 18-90 18-90 0z"
+                      fill={k === 2 ? "#a4bba0" : "#88a68d"}
+                    />
+                    <ellipse cy="-19" rx="45" ry="12" fill="#dce2c3" />
+                    <path
+                      d="M-32-6q8 4 15 4"
+                      stroke="#edca91"
+                      stroke-width="2.6"
+                    />
+                  </g>
+                ))}
+                <ellipse cy="-59" rx="15" ry="4" fill="none" stroke="#879b7f" />
+              </g>
+            )}
+            {i === 4 && (
+              <g>
+                <path d="m-59-12 48-21 69 16L9 7z" fill="#b9c9ac" />
+                <path d="m-59-12 68 19v9l-68-20z" fill="#8fa98e" />
+                <path d="m9 7 49-24v10L9 16z" fill="#617f69" />
+                <path
+                  d="M-37-29c-20-2-21-29-2-34 2-24 35-35 49-11 22-7 37 7 34 23 17 3 18 24-1 28z"
+                  fill="#a3b9a3"
+                />
+                <path
+                  d="M-42-33c-20-2-21-29-2-34 2-24 35-35 49-11 22-7 37 7 34 23 17 3 18 24-1 28z"
+                  fill="#e3e9d5"
+                />
+                <path
+                  d="m-3-40-1-22m-8 8 8-9 9 9"
+                  stroke="#63816b"
+                  stroke-width="3"
+                  fill="none"
+                />
+              </g>
+            )}
+          </g>
+          <text
+            y="36"
+            text-anchor="middle"
+            fill="#faf5dd"
+            stroke="#223f35"
+            stroke-width="4"
+            paint-order="stroke"
+            font-size={name === "compact" ? 19 : 16}
+            font-family="ui-monospace,monospace"
+          >
+            {stations[i][1]}
+          </text>
+        </g>
+      ))}
+    </svg>
+  ))}
+</div>
+<style>
+  .map-plate {
+    overflow: hidden;
+    border: 1px solid #233e33;
+    border-radius: 6px;
+    background: #203c33;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .compact {
+    display: none;
+  }
+  .pulse {
+    stroke-dasharray: 5 105;
+    stroke-dashoffset: 6;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse {
+      animation: transmit 1.65s linear var(--delay) 1;
+    }
+  }
+  @keyframes transmit {
+    0% {
+      stroke-dashoffset: 6;
+      opacity: 0;
+    }
+    5%,
+    95% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .wide {
+      display: none;
+    }
+    .compact {
+      display: block;
+    }
+  }
+</style>
