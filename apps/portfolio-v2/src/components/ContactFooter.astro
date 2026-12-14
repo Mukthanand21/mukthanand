@@ -77,15 +77,6 @@ const { name, location, email, resume } = Astro.props;
           selection.removeAllRanges();
           selection.addRange(range);
         }
-        try {
-          if (selection && document.execCommand("copy")) {
-            selection.removeAllRanges();
-            status.textContent = "Email copied.";
-            return;
-          }
-        } catch {
-          /* Browsers can require manual copying on local HTTP. */
-        }
         status.textContent = selection
           ? "Address selected. Use your device’s Copy command."
           : "Select the address and copy it manually.";

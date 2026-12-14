@@ -79,8 +79,7 @@ nav,
 .brand,
 nav a,
 .actions,
-.contact,
-.place figcaption {
+.contact {
   display: flex;
   align-items: center;
 }
@@ -127,165 +126,143 @@ nav a:hover,
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
-  column-gap: clamp(1rem, 3vw, 3rem);
-  padding-block: clamp(2rem, 4vw, 3.65rem) clamp(1.8rem, 3vw, 3rem);
+header {
+  flex-wrap: wrap;
 }
-.location,
-.place figcaption {
-  font: 0.73rem/1.45 var(--mono);
-  color: var(--muted);
+.hero {
+  padding: clamp(1.8rem, 4vw, 3.5rem) 0 clamp(1.8rem, 4vw, 3.5rem);
 }
 .location {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
-}
-.pin {
-  width: 0.53rem;
-  height: 0.53rem;
-  background: var(--oxide);
-  border-radius: 50%;
-}
-h1 {
-  font-size: clamp(3.3rem, 6.3vw, 5.6rem);
-  font-weight: 555;
-  line-height: 0.98;
-  letter-spacing: -0.075em;
-  margin: 1rem 0 1.3rem;
-}
-h1 em {
-  display: block;
-  font: italic 400 1em/0.98 var(--serif);
-  letter-spacing: -0.071em;
+  gap: 0.6rem;
+  font: 0.78rem/1.5 var(--mono);
   color: var(--pine);
-}
-.lead {
-  font-size: clamp(1.35rem, 2.1vw, 1.8rem);
-  font-weight: 480;
-  line-height: 1.2;
-  letter-spacing: -0.045em;
-  max-width: 31ch;
-}
-.story {
-  color: var(--muted);
-  max-width: 48ch;
-  margin: 0.8rem 0 1.2rem;
-  line-height: 1.55;
-}
-.actions {
-  gap: 0.4rem 1.15rem;
-  align-items: flex-start;
   flex-wrap: wrap;
 }
-.contact {
-  display: inline-flex;
-  padding: 0 1.15rem;
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 2rem;
+.pin {
+  width: 11px;
+  height: 11px;
+  background: var(--oxide);
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(-45deg);
 }
-.contact:hover {
-  background: var(--pine);
+.geo {
+  margin-left: auto;
+  color: var(--muted);
 }
+h1 {
+  margin: 0.18em 0 0.29em;
+  font-size: clamp(3.1rem, 7.6vw, 6.25rem);
+  font-weight: 550;
+  letter-spacing: -0.082em;
+  line-height: 1.04;
+}
+h1 em {
+  font: italic 400 1em/1.04 var(--serif);
+  color: var(--pine);
+  letter-spacing: -0.078em;
+  white-space: nowrap;
+}
+.hello {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: start;
+}
+.lead {
+  font-size: clamp(1.45rem, 2.5vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.05em;
+  max-width: 27ch;
+  font-weight: 480;
+}
+.bio {
+  color: var(--muted);
+  max-width: 45ch;
+}
+.actions {
+  gap: 1rem;
+  margin-top: 0.85rem;
+  flex-wrap: wrap;
+}
+.contact,
 .experience-link {
   display: inline-flex;
   align-items: center;
+}
+.contact {
+  padding: 0 1rem;
+  border-radius: 2rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.experience-link {
   color: var(--pine);
-  text-decoration: none;
-}
-header {
-  flex-wrap: wrap;
-}
-@media (max-width: 420px) {
-  header nav {
-    gap: 0.52rem;
-  }
-  header nav .resume {
-    padding-inline: 0.55rem;
-  }
-}
-.place {
-  margin: 0;
-  align-self: center;
-}
-.signature-print {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.place figcaption {
-  justify-content: flex-end;
-  gap: 0.6rem;
-  margin-right: 9%;
-  font-size: 0.7rem;
-}
-.place-line {
-  width: 2rem;
-  border-top: 1px solid var(--oxide);
 }
 @media (max-width: 700px) {
+  .hello {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+  h1 {
+    font-size: clamp(3.15rem, 12vw, 5rem);
+  }
+  .brand-family {
+    display: none;
+  }
   header {
-    min-height: 3.9rem;
-    gap: 0.5rem;
-  }
-  .brand {
-    font-size: 0.84rem;
-    gap: 0.4rem;
-  }
-  .brand svg {
-    width: 27px;
+    gap: 0 0.5rem;
   }
   nav {
-    gap: 0.6rem;
+    gap: 0.55rem;
   }
   nav a {
     font-size: 0.8rem;
   }
   nav .resume {
-    padding: 0 0.65rem;
+    padding-inline: 0.55rem;
   }
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    padding-block: 1.55rem 1.1rem;
-    row-gap: 0.5rem;
-  }
-  h1 {
-    font-size: clamp(3rem, 14vw, 5rem);
-    margin: 0.7rem 0 1rem;
-  }
-  .story {
-    font-size: 0.95rem;
-    margin: 0.65rem 0 0.85rem;
-  }
-  .place {
-    width: min(100%, 24rem);
-    justify-self: center;
-  }
-  .signature-print {
-    width: 100%;
-    height: clamp(8.25rem, 35vw, 11rem);
-    object-fit: contain;
-  }
-  .place figcaption {
-    justify-content: center;
-    margin: 0;
+  .bio {
+    font-size: 0.96rem;
   }
 }
-@media (max-width: 460px) {
-  .brand-family {
-    display: none;
-  }
-}
-@media (max-width: 360px) {
+@media (max-width: 450px) {
   .brand {
-    max-width: 8rem;
-    line-height: 1.12;
+    min-width: 44px;
+    justify-content: center;
+  }
+  header {
+    column-gap: 0.2rem;
   }
   nav {
-    gap: 0.4rem;
+    gap: 0.35rem;
+  }
+  .brand > span {
+    display: none;
+  }
+  .geo {
+    margin-left: 0;
+  }
+  .location {
+    font-size: 0.7rem;
+  }
+  h1 em {
+    display: block;
+  }
+  .hero {
+    padding-block: 1.4rem;
+  }
+  .lead {
+    max-width: 30ch;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .actions a span {
+    transition: transform 0.18s;
+  }
+  .actions a:hover span,
+  .actions a:focus-visible span {
+    transform: translate(2px, 2px);
   }
 }

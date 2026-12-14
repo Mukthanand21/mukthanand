@@ -18,23 +18,22 @@ const courses = [
 ---
 
 <section class="about" aria-labelledby="about-me">
-  <div class="voice">
+  <div>
     <h2 id="about-me">
-      About <em>me.</em>
+      A little about <em>me.</em>
     </h2>
-    <p class="intro">
-      Hi, I’m Mukthanand. I’m a software engineer based in Hyderabad.
+    <p class="home">Hyderabad, India</p>
+  </div>
+  <div class="voice">
+    <p class="intro">Hi, I’m Mukthanand.</p>
+    <p>
+      I studied computer science in Hyderabad. My first internship involved
+      writing Python to explain school mathematics through animation. By my
+      final year I was building search tools with an open-source team.
     </p>
     <p>
-      At Skillbanc, I used Python to turn school maths into animations. Drawing
-      a fraction meant deciding what someone should see first and what should
-      change in the next frame.
-    </p>
-    <p>
-      At Viswam AI, that question came up again in a different form. When a
-      reader finds a match, can they get back to the passage? When a doctor
-      leaves a camp, what does the next volunteer see? Those handoffs are what
-      interest me about building software.
+      Today I’m interested in the space between the two: how to make something
+      technically complex understandable to the person using it.
     </p>
     <div class="profiles">
       <a href="https://github.com/Mukthanand21">GitHub ↗</a>
@@ -42,53 +41,6 @@ const courses = [
       <a href="https://code.swecha.org/mukthanand21">Swecha Code ↗</a>
     </div>
   </div>
-  <figure class="sketch">
-    <figcaption>One quarter, two ways</figcaption>
-    <svg viewBox="0 0 300 150" aria-hidden="true" focusable="false">
-      <defs>
-        <pattern
-          id="quarter-lines"
-          width="5"
-          height="5"
-          patternTransform="rotate(28)"
-          patternUnits="userSpaceOnUse"
-        >
-          <path d="M0 0v5" stroke="#d9e7bb" stroke-width="1.6" />
-        </pattern>
-      </defs>
-      <g fill="none" stroke="#d9e7bb" stroke-width="1.5" class="circle">
-        <circle cx="100" cy="75" r="49" />
-        <path d="M51 75h98M100 26v98" />
-        <path d="M100 75V26a49 49 0 0 1 49 49Z" fill="url(#quarter-lines)" />
-        <path d="M133 42q23-19 46-11" stroke-dasharray="3 4" />
-      </g>
-      <g fill="none" stroke="#d9e7bb" stroke-width="1.5" class="strip">
-        <rect x="19" y="54" width="148" height="42" />
-        <path d="M56 54v42m37-42v42m37-42v42" />
-        <path d="M19 54h37v42H19Z" fill="url(#quarter-lines)" />
-        <path d="M38 48q52-36 141-17" stroke-dasharray="3 4" />
-      </g>
-      <g
-        fill="#f5e9c8"
-        font-family="Georgia,serif"
-        font-style="italic"
-        font-size="39"
-        text-anchor="middle"
-        transform="rotate(7 211 73)"
-      >
-        <text x="211" y="62">
-          1
-        </text>
-        <path d="M193 71h36" stroke="#efbc87" stroke-width="2" />
-        <text x="211" y="105">
-          4
-        </text>
-      </g>
-    </svg>
-    <label>
-      <input type="checkbox" /> Show as a strip
-    </label>
-  </figure>
 </section>
 <section class="education" aria-labelledby="education">
   <h2 id="education">
@@ -139,10 +91,15 @@ const courses = [
   }
   .about {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.8fr);
-    align-items: center;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
+    align-items: start;
     gap: clamp(2rem, 5vw, 5.5rem);
     padding-bottom: clamp(2rem, 4vw, 4rem);
+  }
+  .home {
+    font: 0.76rem var(--mono);
+    color: var(--oxide);
+    margin-top: 1rem;
   }
   .voice p {
     color: var(--muted);
@@ -156,7 +113,7 @@ const courses = [
     line-height: 1.3;
     letter-spacing: -0.035em;
     max-width: 38ch;
-    margin-top: 1rem;
+    margin-top: 0;
   }
   .profiles {
     display: flex;
@@ -164,51 +121,12 @@ const courses = [
     gap: 1.2rem;
     margin-top: 0.4rem;
   }
-  .profiles a,
-  .sketch label {
+  .profiles a {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
     font-size: 0.86rem;
     text-underline-offset: 0.22em;
-  }
-  .sketch {
-    margin: 0;
-    background: #324e43;
-    color: #f6efde;
-    padding: 1.2rem clamp(1rem, 2vw, 1.75rem) 0.85rem;
-    border-radius: 2px 1.25rem 2px 2px;
-  }
-  .sketch figcaption {
-    font: italic 1.4rem/1.2 var(--serif);
-  }
-  .sketch svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 11rem;
-  }
-  .strip,
-  .sketch:has(input:checked) .circle {
-    display: none;
-  }
-  .sketch:has(input:checked) .strip {
-    display: inline;
-  }
-  .sketch label {
-    gap: 0.6rem;
-    cursor: pointer;
-    border-top: 1px solid #768a77;
-    width: 100%;
-  }
-  .sketch input {
-    accent-color: #f3cd99;
-    width: 1rem;
-    height: 1rem;
-    margin: 0;
-  }
-  .sketch input:focus-visible {
-    outline: 2px solid #f4d99e;
   }
   .education {
     border-top: 1px solid var(--rule);
@@ -295,9 +213,7 @@ const courses = [
       grid-template-columns: 1fr;
       gap: 1.25rem;
     }
-    .sketch svg {
-      height: 8rem;
-    }
+
     .records {
       gap: 1.5rem;
     }

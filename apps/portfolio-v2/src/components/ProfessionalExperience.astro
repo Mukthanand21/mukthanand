@@ -8,18 +8,6 @@ const certificate = "/credentials/viswam-internship.png";
   </h2>
   <article class="viswam" aria-labelledby="viswam-title">
     <div class="identity">
-      <svg
-        class="weave"
-        viewBox="0 0 260 100"
-        aria-hidden="true"
-        focusable="false"
-      >
-        {Array.from({ length: 15 }, (_, i) => (
-          <path
-            d={`M-5 ${72 + i * 1.7} C55 ${90 + i}, 64 ${55 - i * 3.4}, 113 ${42 - i * 1.7} S176 ${95 - i * 1.5}, 265 ${17 + i * 3}`}
-          />
-        ))}
-      </svg>
       <p class="date">Jan – Jun 2026</p>
       <h3 id="viswam-title">Viswam AI</h3>
       <p class="role">
@@ -42,26 +30,15 @@ const certificate = "/credentials/viswam-internship.png";
       </details>
     </div>
     <div class="contributions">
-      <h4>Open-source contributions</h4>
+      <h4>Inside the shared codebases</h4>
       <div class="entry">
-        <h5>Swecha Corpus</h5>
         <p>
-          I worked across the retrieval backend and the reader interface,
-          connecting PostgreSQL document search to the client. I also worked on
-          transcript synchronization and API cleanup in the shared codebase.
+          On the Corpus client, I worked on transcript synchronization and
+          cleaned up API calls. In eHRS, I submitted frontend fixes and unit
+          tests for merge-request review.
         </p>
-        <a href="https://corpus.swecha.org/mukthanand21">My Corpus profile ↗</a>
-      </div>
-      <div class="entry">
-        <h5>Medical-camp software</h5>
-        <p>
-          I contributed frontend fixes and unit tests to eHRS and worked on
-          doctor unregistration. Changes went through the team’s merge-request
-          reviews in a React and TypeScript client backed by FastAPI.
-        </p>
-        <a href="https://code.swecha.org/mukthanand21">
-          My Swecha Code profile ↗
-        </a>
+        <a href="https://corpus.swecha.org/mukthanand21">Corpus profile ↗</a> ·{" "}
+        <a href="https://code.swecha.org/mukthanand21">Swecha Code profile ↗</a>
       </div>
     </div>
   </article>
@@ -72,29 +49,15 @@ const certificate = "/credentials/viswam-internship.png";
       <p class="role">Project internship</p>
     </div>
     <div class="templates">
-      <h4>Math in motion</h4>
+      <h4>Curriculum development</h4>
       <p>
-        I contributed reusable Python and Manim scenes for school mathematics.
-        Changing a scene’s inputs let me illustrate another example of fractions
-        or geometric constructions for curriculum review.
+        I contributed reusable Python and Manim scenes for school mathematics. I
+        prepared variations of scenes for curriculum review.
       </p>
       <a href="https://github.com/Skillbanc/manim-templates">
         Upstream animation templates ↗
       </a>
     </div>
-    <svg
-      class="fractions"
-      viewBox="0 0 108 72"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <g fill="none" stroke="#9b5637" stroke-width="1.4">
-        <ellipse cx="42" cy="36" rx="29" ry="29" stroke-dasharray="2 4" />
-        <path d="M42 36V7a29 29 0 0 1 25.1 43.5Z" fill="#d5a984" />
-        <path d="m42 36 25.1 14.5M42 36l-25 14.5M42 36V7" />
-        <path d="m68 17 24-8m-17 26 23-1m-25 16 19 7" stroke="#a69576" />
-      </g>
-    </svg>
   </article>
 </section>
 <style>
@@ -134,18 +97,6 @@ const certificate = "/credentials/viswam-internship.png";
     isolation: isolate;
     overflow: hidden;
     background: #dce5cf;
-    padding-bottom: 6.5rem;
-  }
-  .weave {
-    position: absolute;
-    bottom: -0.7rem;
-    left: 0;
-    width: 100%;
-    height: 6.5rem;
-    fill: none;
-    stroke: #8da383;
-    stroke-width: 1;
-    z-index: -1;
   }
   .date {
     font: 0.75rem/1.45 var(--mono);
@@ -220,7 +171,7 @@ const certificate = "/credentials/viswam-internship.png";
   }
   .skillbanc {
     display: grid;
-    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.1fr) auto;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.1fr);
     align-items: center;
     gap: 1.5rem;
     border-bottom: 1px solid var(--rule);
@@ -232,9 +183,6 @@ const certificate = "/credentials/viswam-internship.png";
     font-weight: 550;
     margin: 0.3rem 0;
   }
-  .fractions {
-    width: clamp(4.2rem, 7vw, 6rem);
-  }
   .templates a {
     color: var(--oxide);
   }
@@ -245,13 +193,7 @@ const certificate = "/credentials/viswam-internship.png";
     .identity {
       padding-bottom: 1.1rem;
     }
-    .weave {
-      width: 40%;
-      height: 5rem;
-      left: auto;
-      right: -0.8rem;
-      bottom: 0.3rem;
-    }
+
     .credential[open] a {
       position: relative;
     }
@@ -262,10 +204,6 @@ const certificate = "/credentials/viswam-internship.png";
     }
     .templates {
       grid-column: 1/-1;
-    }
-    .fractions {
-      grid-column: 2;
-      grid-row: 1;
     }
   }
 </style>

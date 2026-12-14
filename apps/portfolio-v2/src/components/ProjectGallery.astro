@@ -9,67 +9,31 @@ const waveform = [4, 9, 5, 16, 23, 13, 30, 19, 8, 16, 27, 12, 19, 6, 3];
   <div class="features">
     <article class="pharmacy">
       <figure>
-        <svg viewBox="0 0 440 154" aria-hidden="true">
-          <defs>
-            <pattern
-              id="inventory-dots"
-              width="6"
-              height="6"
-              patternUnits="userSpaceOnUse"
-            >
-              <circle cx="1" cy="1" r=".8" fill="#827b91" />
-            </pattern>
-          </defs>
-          <ellipse
-            cx="225"
-            cy="116"
-            rx="146"
-            ry="26"
-            fill="url(#inventory-dots)"
-          />
-          <g transform="translate(164 35) rotate(-9 85 48)">
-            <rect
-              width="166"
-              height="89"
-              rx="5"
-              fill="#dad4e3"
-              stroke="#51485d"
-              stroke-width="2"
-            />
-            <path
-              d="M10 14h46m-46 7h28M13 34v42h136"
-              fill="none"
-              stroke="#73697b"
-            />
-            <path
-              d="m18 67 20-16 20 9 22-17 20 4"
-              fill="none"
-              stroke="#51485d"
-              stroke-width="3"
-            />
-            <path
-              d="m100 47 20-12 26-8"
-              fill="none"
-              stroke="#905334"
-              stroke-dasharray="5 4"
-              stroke-width="3"
-            />
-          </g>
-          <g
-            transform="translate(91 29) rotate(5 32 40)"
-            stroke="#51485d"
-            stroke-width="2"
-          >
-            <path
-              d="M10 22v7Q1 33 1 43v48q0 7 8 7h44q8 0 8-7V43q0-10-10-14v-7z"
-              fill="#b1aabe"
-            />
-            <rect x="8" y="10" width="46" height="15" rx="3" fill="#655970" />
-            <path d="M1 50h60v32H1z" fill="#f4ecdb" />
-            <path d="M11 61h25m-25 7h38" fill="none" />
-          </g>
-        </svg>
-        <figcaption>Inventory forecast · Concept illustration</figcaption>
+        <div class="inventory">
+          <table>
+            <caption>Stock register</caption>
+            <thead>
+              <tr>
+                <th scope="col">Item</th>
+                <th scope="col">Opening</th>
+                <th scope="col">Sold</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Sample A</th>
+                <td>24</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <th scope="row">Sample B</th>
+                <td>32</td>
+                <td>4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>Inventory example · Synthetic records</figcaption>
       </figure>
       <p class="meta">Full-stack · Flask / PostgreSQL</p>
       <h3>MediFlow.ai</h3>
@@ -83,13 +47,6 @@ const waveform = [4, 9, 5, 16, 23, 13, 30, 19, 8, 16, 27, 12, 19, 6, 3];
       </a>
     </article>
     <article class="scheme">
-      <p class="meta">Conversational AI · Python / Telegram</p>
-      <h3>Scheme Saathi</h3>
-      <p>
-        A Telugu-first assistant for small business owners exploring Telangana
-        government schemes. Text and voice questions lead into eligibility and
-        document guidance.
-      </p>
       <figure>
         <svg viewBox="0 0 340 115" aria-hidden="true">
           <path
@@ -124,12 +81,22 @@ const waveform = [4, 9, 5, 16, 23, 13, 30, 19, 8, 16, 27, 12, 19, 6, 3];
             stroke-width="2"
           />
         </svg>
-        <figcaption>Voice to text · Concept illustration</figcaption>
+        <figcaption>
+          Voice question → document guidance · Illustration
+        </figcaption>
       </figure>
+      <p class="meta">Conversational AI · Python / Telegram</p>
+      <h3>Scheme Saathi</h3>
+      <p>
+        A Telugu-first assistant for small business owners exploring Telangana
+        government schemes. Text and voice questions lead into eligibility and
+        document guidance.
+      </p>
+
       <a href="https://t.me/scheme_saathi_bot">Telegram bot ↗</a>
     </article>
   </div>
-  <article class="entry">
+  <article class="entry" id="faqsense">
     <div>
       <p class="meta">Retrieval · FAISS / Streamlit</p>
       <h3>FAQSense</h3>
@@ -199,7 +166,7 @@ const waveform = [4, 9, 5, 16, 23, 13, 30, 19, 8, 16, 27, 12, 19, 6, 3];
   }
   .features {
     display: grid;
-    grid-template-columns: 1.15fr 1fr;
+    grid-template-columns: 1fr 1fr;
     gap: clamp(1rem, 2.5vw, 2.2rem);
     margin-bottom: 1.3rem;
   }
@@ -227,24 +194,66 @@ const waveform = [4, 9, 5, 16, 23, 13, 30, 19, 8, 16, 27, 12, 19, 6, 3];
   .gallery figure svg {
     width: 100%;
     display: block;
-    height: clamp(7rem, 11vw, 10.2rem);
   }
   .gallery figcaption {
     text-align: center;
     padding: 0.25rem 0.6rem 0.7rem;
   }
-  .pharmacy figure {
-    border-radius: 5px;
-    background: #e6e1e7;
+  .features article {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+  .features article > a {
+    margin-top: auto;
+  }
+  .features figure {
+    width: 100%;
+    padding: 0.8rem 0.75rem 0.3rem;
+    border-radius: 0.4rem;
     margin-bottom: 1rem;
   }
-  .scheme {
-    background: #f0e5d2;
-    border-left: 3px solid #ba805c;
-    padding: clamp(1rem, 2.2vw, 2rem);
+  .pharmacy figure {
+    background: #e4dfeb;
   }
   .scheme figure {
-    margin: 0.6rem 0;
+    background: #eedbc3;
+  }
+  .inventory,
+  .scheme svg {
+    height: 8rem;
+  }
+  .inventory {
+    max-width: 21rem;
+    margin: auto;
+    padding: 0.65rem 1rem;
+    background: #faf8ff;
+    border: 1px solid #a69bb6;
+    border-radius: 0.35rem;
+    color: #473758;
+  }
+  .inventory table {
+    border-collapse: collapse;
+    text-align: left;
+    width: 100%;
+    font: 0.74rem/1.35 var(--mono);
+  }
+  .inventory caption {
+    text-align: left;
+    font: 600 1rem var(--sans);
+    margin: 0 0 0.35rem;
+  }
+  .inventory :is(th, td) {
+    border-top: 1px solid #d5cedb;
+    padding: 0.22rem 0;
+  }
+  .features figcaption {
+    padding: 0.4rem 0;
+  }
+  .gallery figure svg {
+    display: block;
+    width: 100%;
   }
   .gallery a,
   .gallery summary {

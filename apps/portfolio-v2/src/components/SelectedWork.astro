@@ -1,7 +1,3 @@
----
-import PassagePrint from "./PassagePrint.astro";
----
-
 <section class="work" aria-labelledby="selected-work">
   <div class="work-heading">
     <h2 id="selected-work">
@@ -21,8 +17,9 @@ import PassagePrint from "./PassagePrint.astro";
       </p>
       <p>
         I worked on hybrid retrieval over document segments in PostgreSQL and
-        connected the search flow to the client. Full-text search follows shared
-        words; trigram similarity helps when the spelling drifts.
+        connected the search flow to the client. Full-text search matches words.
+        Trigram similarity also compares short character sequences, so a
+        spelling mistake needn’t hide the right passage.
       </p>
       <a
         class="source-link"
@@ -32,8 +29,21 @@ import PassagePrint from "./PassagePrint.astro";
       </a>
     </div>
     <figure class="passages">
-      <PassagePrint />
-      <figcaption>Retrieving a passage · Concept illustration</figcaption>
+      <figcaption>Retrieval example · Synthetic text</figcaption>
+      <div class="query">
+        <small>Search query</small>
+        <strong>“millet varities”</strong>
+      </div>
+      <div class="match">
+        <small>Matching passage</small>
+        <blockquote>
+          The seed bank keeps <mark>millet varieties</mark> in separate labelled
+          jars.
+        </blockquote>
+      </div>
+      <p class="engine">
+        PostgreSQL <span> / </span> Full-text search <span> + </span> pg_trgm
+      </p>
     </figure>
   </article>
   <article class="camp" id="swecha-ehrs" aria-labelledby="camp-title">
@@ -45,9 +55,9 @@ import PassagePrint from "./PassagePrint.astro";
       </p>
       <p>
         I contributed React and TypeScript interface changes and tests for the
-        doctor-unregistration workflow. The volunteer making the change and the
-        person assigning the next patient both rely on the same availability
-        state.
+        doctor-unregistration workflow. Ending a shift should remove that doctor
+        from the next volunteer’s assignment list. Switch Doctor A’s shift to
+        see the effect.
       </p>
       <div class="evidence">
         <a
@@ -76,7 +86,13 @@ import PassagePrint from "./PassagePrint.astro";
         </label>
       </fieldset>
       <div class="assignment">
-        <p class="roster-title">Available for assignment</p>
+        <p class="roster-title">
+          Available for assignment{" "}
+          <span class="count" aria-hidden="true">
+            <span class="on-view">2</span>
+            <span class="off-view">1</span>
+          </span>
+        </p>
         <ul>
           <li class="doctor-a">
             <span aria-hidden="true">A</span>Doctor A
@@ -86,8 +102,12 @@ import PassagePrint from "./PassagePrint.astro";
           </li>
         </ul>
       </div>
-      <p class="on-view">The next volunteer can assign either doctor.</p>
-      <p class="off-view">Only Doctor B appears for the next volunteer.</p>
+      <p class="on-view">
+        Both doctors are on duty and appear in the assignment list.
+      </p>
+      <p class="off-view">
+        Doctor A’s shift has ended. Only Doctor B can receive the next patient.
+      </p>
     </div>
   </article>
 </section>
@@ -187,13 +207,47 @@ import PassagePrint from "./PassagePrint.astro";
   .corpus .source-link {
     color: #f5ce9c;
   }
-  .passages svg {
-    width: 100%;
-    height: auto;
+  .passages {
+    background: #f6f2e7;
+    color: var(--ink);
+    padding: clamp(1rem, 2vw, 1.65rem);
+    border-radius: 0.45rem;
+    box-shadow: 5px 5px 0 #78947a;
+  }
+  .corpus .passages figcaption,
+  .passages small,
+  .engine {
+    font: 0.72rem/1.45 var(--mono);
+    color: var(--muted);
+  }
+  .corpus .passages figcaption {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 0.65rem;
+  }
+  .passages small,
+  .query strong {
     display: block;
   }
-  .passages figcaption {
-    text-align: center;
+  .query,
+  .match {
+    padding-top: 0.9rem;
+  }
+  .query strong {
+    font-size: clamp(1.3rem, 2vw, 1.9rem);
+    letter-spacing: -0.05em;
+  }
+  .match blockquote {
+    margin: 0.25rem 0 1rem;
+    border-left: 2px solid var(--oxide);
+    padding-left: 0.7rem;
+    font: italic clamp(1.15rem, 1.8vw, 1.5rem)/1.35 var(--serif);
+  }
+  mark {
+    background: #f3ce85;
+    color: inherit;
+  }
+  .engine span {
+    color: var(--oxide);
   }
   .camp {
     display: grid;
@@ -253,6 +307,23 @@ import PassagePrint from "./PassagePrint.astro";
     border: 1px solid #c3b59c;
     border-radius: 4px;
     padding: 0.9rem 1rem;
+  }
+  .roster-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .count {
+    border-radius: 1rem;
+    padding: 0.15rem 0.55rem;
+    background: #334f42;
+    color: white;
+    font: 0.76rem var(--mono);
+  }
+  .count .on-view {
+    font: inherit;
+    margin: 0;
   }
   .assignment ul {
     padding: 0;
@@ -314,7 +385,7 @@ import PassagePrint from "./PassagePrint.astro";
       padding-block: 0.9rem;
     }
     .corpus {
-      gap: 0.1rem;
+      gap: 1rem;
     }
   }
 </style>

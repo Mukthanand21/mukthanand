@@ -6,7 +6,7 @@ import ProjectGallery from "../components/ProjectGallery.astro";
 import EngineeringCapabilities from "../components/EngineeringCapabilities.astro";
 import ProfessionalExperience from "../components/ProfessionalExperience.astro";
 import SelectedWork from "../components/SelectedWork.astro";
-import SignaturePrint from "../components/SignaturePrint.astro";
+
 import "../styles/global.css";
 
 const profile = await getEntry("profiles", "mukthanand");
@@ -64,38 +64,35 @@ const resume =
       </header>
       <main id="intro" tabindex="-1">
         <div class="hero">
-          <div class="introduction">
-            <p class="location">
-              <span class="pin" aria-hidden="true"></span>
-              {role}
-            </p>
-            <h1>
-              {givenName} <em>{familyNames.join(" ")}</em>
-            </h1>
+          <p class="location">
+            <span class="pin" aria-hidden="true"></span>
+            {role}
+            <span class="geo">{location}</span>
+          </p>
+          <h1>
+            {givenName} <em>{familyNames.join(" ")}</em>
+          </h1>
+          <div class="hello">
             <p class="lead">
-              I build web applications and the systems behind them.
+              I build the backend, the interface, and the search that connects
+              people to information.
             </p>
-            <p class="story">
-              At Viswam AI, I worked on document retrieval and tools for medical
-              camps. I’m interested in where applied AI fits into the software
-              people use every day.
-            </p>
-            <div class="actions">
-              <a class="contact" href="#contact">
-                Get in touch <span aria-hidden="true">↓</span>
-              </a>
-              <a class="experience-link" href="#experience-title">
-                My experience ↓
-              </a>
+            <div class="bio">
+              <p>
+                My work spans full-stack software and applied AI. At Viswam AI,
+                that meant helping readers find a passage and volunteers run a
+                medical camp.
+              </p>
+              <div class="actions">
+                <a class="contact" href="#contact">
+                  Get in touch <span aria-hidden="true">↘</span>
+                </a>
+                <a class="experience-link" href="#experience-title">
+                  My experience ↓
+                </a>
+              </div>
             </div>
           </div>
-          <figure class="place">
-            <SignaturePrint />
-            <figcaption>
-              <span class="place-line"></span>
-              {location}
-            </figcaption>
-          </figure>
         </div>
         <SelectedWork />
         <ProfessionalExperience />

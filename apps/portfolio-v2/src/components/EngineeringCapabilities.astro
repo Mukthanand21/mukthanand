@@ -1,310 +1,130 @@
 ---
-const examples = [
-  {
-    id: "retrieve",
-    label: "Retrieve",
-    title: "Find a passage from imperfect wording.",
-    tools: "PostgreSQL · Full-text search · pg_trgm",
-    copy: "For Ask Your Corpus, I combined word matching and trigram similarity over document segments, then connected the retrieval backend to the reader’s search interface.",
-    link: "#ask-your-corpus",
-    source: "Ask Your Corpus",
-  },
-  {
-    id: "connect",
-    label: "Connect",
-    title: "Carry one change across a shared workflow.",
-    tools: "React · TypeScript · FastAPI backend",
-    copy: "In Swecha eHRS, I worked on the doctor-unregistration flow. The client has to reflect a change in availability when another volunteer chooses a doctor for the next patient.",
-    link: "#swecha-ehrs",
-    source: "Swecha eHRS",
-  },
-  {
-    id: "generate",
-    label: "Generate",
-    title: "Give an answer model relevant context.",
-    tools: "Sentence Transformers · FAISS · LLM integration",
-    copy: "In my FAQSense project, I used embeddings to retrieve related FAQ entries and supplied them as context for answer generation. The retrieval and generation steps serve different purposes.",
-    link: "https://faqsense.streamlit.app/",
-    source: "FAQSense demo",
-  },
+const skills = [
+  [
+    "Retrieval",
+    "Search across document segments",
+    "PostgreSQL / full-text search / pg_trgm",
+    "#ask-your-corpus",
+    "Ask Your Corpus",
+  ],
+  [
+    "Full-stack",
+    "Connect a client to shared application state",
+    "React / TypeScript / FastAPI backend",
+    "#swecha-ehrs",
+    "Swecha eHRS",
+  ],
+  [
+    "Applied AI",
+    "Ground an answer in related FAQ entries",
+    "Sentence Transformers / FAISS / LLM integration",
+    "#faqsense",
+    "FAQSense",
+  ],
+  [
+    "Quality",
+    "Test changes in a shared codebase",
+    "Unit tests / Git / merge-request review",
+    "#experience-title",
+    "Viswam AI",
+  ],
 ];
 ---
 
 <section class="capabilities" aria-labelledby="capabilities-title">
-  <h2 id="capabilities-title">
-    Engineering <em>capabilities.</em>
-  </h2>
-  <div class="examples">
-    <fieldset>
-      <legend>Explore a capability</legend>
-      {examples.map(({ id, label }, i) => (
-        <label>
-          <input
-            type="radio"
-            name="capability"
-            value={id}
-            aria-controls={"cap-" + id}
-            checked={i === 0}
-          />
-          <span>{label}</span>
-        </label>
-      ))}
-    </fieldset>
-    {examples.map(({ id, title, tools, copy, link, source }) => (
-      <div class="example" id={"cap-" + id}>
-        <div class="drawing" aria-hidden="true">
-          <svg viewBox="0 0 210 125" focusable="false">
-            {id === "retrieve" && (
-              <g>
-                {[0, 1, 2, 3, 4].map((n) => (
-                  <g transform={`translate(${16 + n * 8} ${72 - n * 12})`}>
-                    <path
-                      d="m0 0 72-19 41 14-71 21Z"
-                      fill={n === 2 ? "#e8af69" : "#d5dfc7"}
-                      stroke="#365947"
-                    />
-                    <path d="m16 0 48-13" stroke="#829982" />
-                  </g>
-                ))}
-                <path
-                  d="m128 54 28 9 29-9m-6-3 7 3-4 6"
-                  fill="none"
-                  stroke="#94532f"
-                  stroke-width="2"
-                />
-              </g>
-            )}
-            {id === "connect" && (
-              <g stroke="#426350" stroke-width="2">
-                <path
-                  d="M39 63H90Q100 63 100 52V37Q100 27 112 27h52M100 55v31q0 10 12 10h52"
-                  fill="none"
-                />
-                {[
-                  [20, 44],
-                  [142, 9],
-                  [142, 77],
-                ].map(([x, y]) => (
-                  <g transform={`translate(${x} ${y})`}>
-                    <rect width="45" height="32" rx="4" fill="#e1e6d1" />
-                    <path d="M0 8h45M9 18h17" />
-                  </g>
-                ))}
-                <circle cx="99" cy="59" r="6" fill="#e6ad68" />
-              </g>
-            )}
-            {id === "generate" && (
-              <g stroke="#466551" stroke-width="1.6">
-                {[0, 1, 2].map((n) => (
-                  <g transform={`translate(15 ${16 + n * 30})`}>
-                    <rect
-                      width="54"
-                      height="18"
-                      rx="2"
-                      fill={n === 1 ? "#e8af69" : "#e0e7d2"}
-                    />
-                    <path d="M8 7h34m-34 4h22" />
-                  </g>
-                ))}
-                <path d="M69 54h38q10 0 10-11V33h14" fill="none" />
-                <path d="M133 17h62v55h-33l-15 12V72h-14z" fill="#d2dfc6" />
-                <path d="M144 34h39m-39 8h33m-33 8h21" />
-              </g>
-            )}
-          </svg>
+  <div class="heading">
+    <h2 id="capabilities-title">Engineering capabilities</h2>
+    <p>Tools I’ve used, and where.</p>
+  </div>
+  <ul>
+    {skills.map(([area, task, tools, link, project]) => (
+      <li>
+        <div>
+          <small>{area}</small>
+          <h3>{task}</h3>
         </div>
-        <div class="description">
-          <p class="tools">{tools}</p>
-          <h3>{title}</h3>
-          <p>{copy}</p>
-          <a href={link}>
-            {source}{" "}
-            <span aria-hidden="true">{link.startsWith("#") ? "↑" : "↗"}</span>
-          </a>
-        </div>
-      </div>
+        <p>{tools}</p>
+        <a href={link}>{project} ↗</a>
+      </li>
     ))}
-  </div>
-  <div class="practice">
-    <div>
-      <h3>Testing &amp; developer tooling</h3>
-      <p>
-        In eHRS I contributed frontend fixes and unit tests through
-        merge-request reviews. At Skillbanc I used Git to collaborate on
-        reusable Python animation templates.
-      </p>
-      <a href="#experience-title">Internship contributions ↑</a>
-    </div>
-    <div>
-      <h3>Cloud foundations</h3>
-      <p>
-        My formal cloud training is the AWS Academy Cloud Foundations course. I
-        completed it in April 2025.
-      </p>
-      <a href="/credentials/aws-academy-cloud-foundations.pdf">
-        Course completion record (PDF) ↗
-      </a>
-    </div>
-  </div>
+  </ul>
+  <p class="training">
+    <strong>Coursework</strong> · Cloud fundamentals through{" "}
+    <a href="#education">AWS Academy</a>.
+  </p>
 </section>
 <style>
   .capabilities {
-    padding: 0 0 clamp(3rem, 6vw, 6rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
   }
-  .capabilities h2,
-  .capabilities h3 {
-    margin: 0;
-    font-weight: 550;
-  }
-  .capabilities h2 {
-    font-size: clamp(1.65rem, 3vw, 2.65rem);
-    letter-spacing: -0.06em;
-    line-height: 1.12;
-    margin-bottom: 1.2rem;
-  }
-  .capabilities h2 em {
-    font-family: var(--serif);
-    font-weight: 400;
-    color: var(--pine);
-  }
-  .examples {
-    border-block: 1px solid var(--rule);
-    padding-block: 1rem;
-    background: #f0eddf;
-  }
-  fieldset {
-    margin: 0 clamp(1rem, 3vw, 2.5rem);
-    padding: 0;
-    border: 0;
+  .heading {
     display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 1rem;
     flex-wrap: wrap;
-    gap: 0.4rem;
   }
-  legend {
-    padding: 0;
-    margin-bottom: 0.5rem;
-    font: 0.73rem/1.5 var(--mono);
-    color: var(--muted);
-  }
-  label {
-    position: relative;
-    cursor: pointer;
-  }
-  input {
-    position: absolute;
-    opacity: 0;
-    inset: 0;
-    cursor: pointer;
+  h2 {
     margin: 0;
-    width: 100%;
-    height: 100%;
-  }
-  label span {
-    display: grid;
-    place-items: center;
-    border: 1px solid #aab4a4;
-    border-radius: 2rem;
-    min-height: 44px;
-    padding: 0 1.2rem;
-    font-size: 0.9rem;
-    font-weight: 550;
-  }
-  input:checked + span {
-    background: var(--pine);
-    color: var(--paper);
-    border-color: var(--pine);
-  }
-  input:focus-visible + span {
-    outline: 2px solid var(--oxide);
-    outline-offset: 3px;
-  }
-  .example {
-    display: none;
-    grid-template-columns: minmax(8rem, 0.43fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(1rem, 3vw, 3rem);
-    margin: 1.2rem clamp(1rem, 3vw, 2.5rem) 0;
-    padding-top: 1.4rem;
-    border-top: 1px solid var(--rule);
-  }
-  .examples:has([value="retrieve"]:checked) #cap-retrieve,
-  .examples:has([value="connect"]:checked) #cap-connect,
-  .examples:has([value="generate"]:checked) #cap-generate {
-    display: grid;
-  }
-  .drawing {
-    color: var(--pine);
-  }
-  .drawing svg {
-    display: block;
-    width: 100%;
-    max-width: 15rem;
-    margin: auto;
-  }
-  .tools {
-    font: 0.74rem/1.5 var(--mono);
-    color: var(--muted);
-  }
-  .description h3 {
-    font-size: clamp(1.45rem, 2.2vw, 2rem);
-    letter-spacing: -0.05em;
-    line-height: 1.16;
-    margin: 0.45rem 0;
-  }
-  .description > p:last-of-type,
-  .practice p {
-    max-width: 58ch;
-    font-size: 0.96rem;
-    line-height: 1.5;
-    color: var(--muted);
-  }
-  .capabilities a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    min-height: 44px;
-    text-underline-offset: 0.23em;
-    font-size: 0.86rem;
+    font-size: clamp(1.65rem, 3vw, 2.6rem);
     font-weight: 540;
+    line-height: 1.1;
+    letter-spacing: -0.06em;
   }
-  .practice {
+  .heading p,
+  .training,
+  li p {
+    color: var(--muted);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0.65rem;
+    border-top: 2px solid var(--pine);
+  }
+  li {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: clamp(1.5rem, 5vw, 5rem);
-    padding-block: 1.25rem;
+    grid-template-columns: 1.15fr 1fr 0.55fr;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.85rem 0;
     border-bottom: 1px solid var(--rule);
   }
-  .practice h3 {
-    font-size: 1.12rem;
-    letter-spacing: -0.03em;
-    margin-bottom: 0.3rem;
+  small {
+    font: 0.72rem var(--mono);
+    color: var(--oxide);
   }
-  .practice > div + div {
-    border-left: 1px solid var(--rule);
-    padding-left: clamp(1.2rem, 3vw, 3rem);
+  h3 {
+    font-size: 1.13rem;
+    font-weight: 520;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    margin: 0.25rem 0;
   }
-  @media (max-width: 650px) {
-    .example {
+  li p,
+  .training,
+  li a {
+    font-size: 0.88rem;
+  }
+  a {
+    color: var(--pine);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  li a {
+    justify-self: end;
+  }
+  @media (max-width: 680px) {
+    li {
       grid-template-columns: 1fr;
-      gap: 0.35rem;
-      padding-top: 0.75rem;
+      gap: 0;
     }
-    .drawing svg {
-      height: 5rem;
-      width: auto;
-      margin-left: 0;
+    li a {
+      justify-self: start;
     }
-    label span {
-      padding: 0 0.8rem;
-    }
-    .practice {
-      grid-template-columns: 1fr;
-      gap: 0.65rem;
-    }
-    .practice > div + div {
-      border-left: 0;
-      border-top: 1px solid var(--rule);
-      padding: 0.95rem 0 0;
+    .heading p {
+      font-size: 0.9rem;
     }
   }
 </style>
