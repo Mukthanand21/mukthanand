@@ -1,209 +1,195 @@
----
-const certificate = "/credentials/viswam-internship.png";
----
-
 <section class="experience-section" aria-labelledby="experience-title">
   <h2 id="experience-title">
     Professional <em>experience.</em>
   </h2>
-  <article class="viswam" aria-labelledby="viswam-title">
-    <div class="identity">
-      <p class="date">Jan – Jun 2026</p>
-      <h3 id="viswam-title">Viswam AI</h3>
-      <p class="role">
+  <article class="viswam">
+    <div class="job">
+      <p class="date">January – June 2026</p>
+      <h3>Viswam AI</h3>
+      <p>
         Full-time AI internship
         <br />
         IIIT Hyderabad
       </p>
-      <details class="credential">
-        <summary>Internship certificate</summary>
-        <a href={certificate}>
-          <img
-            src={certificate}
-            width="868"
-            height="614"
-            loading="lazy"
-            alt="Mukthanand Reddy Marri’s Viswam AI completion certificate, January 5 to June 30, 2026"
-          />
-          <span>Open full-size certificate ↗</span>
-        </a>
-      </details>
     </div>
-    <div class="contributions">
-      <h4>Inside the shared codebases</h4>
-      <div class="entry">
-        <p>
-          On the Corpus client, I worked on transcript synchronization and
-          cleaned up API calls. In eHRS, I submitted frontend fixes and unit
-          tests for merge-request review.
-        </p>
-        <a href="https://corpus.swecha.org/mukthanand21">Corpus profile ↗</a> ·{" "}
-        <a href="https://code.swecha.org/mukthanand21">Swecha Code profile ↗</a>
+    <div class="notes">
+      <h4>Working in shared codebases</h4>
+      <p>
+        I synchronized transcripts and cleaned up API calls in the Corpus
+        client. In eHRS, I contributed frontend fixes and unit tests for team
+        review.
+      </p>
+      <div class="sources">
+        <a href="https://code.swecha.org/mukthanand21">Swecha Code ↗</a>
+        <a href="https://corpus.swecha.org/mukthanand21">Corpus profile ↗</a>
       </div>
     </div>
+    <a class="proof" href="/credentials/viswam-internship.png">
+      <img
+        src="/credentials/viswam-internship.png"
+        width="868"
+        height="614"
+        loading="lazy"
+        alt="Viswam AI internship completion certificate issued to Mukthanand Reddy Marri"
+      />
+      <span>View certificate ↗</span>
+    </a>
   </article>
-  <article class="skillbanc" aria-labelledby="skillbanc-title">
-    <div class="past-role">
-      <p class="date">2024</p>
-      <h3 id="skillbanc-title">Skillbanc</h3>
-      <p class="role">Project internship</p>
+  <article class="previous">
+    <p class="date">2024</p>
+    <div>
+      <h3>Skillbanc</h3>
+      <p>Project internship</p>
     </div>
-    <div class="templates">
-      <h4>Curriculum development</h4>
-      <p>
-        I contributed reusable Python and Manim scenes for school mathematics. I
-        prepared variations of scenes for curriculum review.
-      </p>
-      <a href="https://github.com/Skillbanc/manim-templates">
-        Upstream animation templates ↗
-      </a>
-    </div>
+    <p>
+      I wrote reusable Python and Manim scenes for school mathematics and
+      prepared variations for curriculum review.
+    </p>
+    <a href="https://github.com/Skillbanc/manim-templates">
+      Upstream templates ↗
+    </a>
   </article>
 </section>
 <style>
   .experience-section {
-    padding-bottom: clamp(2.5rem, 5vw, 5rem);
+    margin: 1rem 0 clamp(2.5rem, 5vw, 4.5rem);
   }
-  .experience-section h2,
-  .experience-section h3,
-  .experience-section h4,
-  .experience-section h5 {
-    margin: 0;
-  }
-  .experience-section h2 {
-    font-size: clamp(1.65rem, 3vw, 2.65rem);
-    font-weight: 540;
+  h2 {
+    font-size: clamp(1.85rem, 3.5vw, 3rem);
     letter-spacing: -0.06em;
-    line-height: 1.12;
-    margin-bottom: 1.25rem;
+    font-weight: 550;
+    line-height: 1.1;
+    margin: 0 0 1.3rem;
   }
-  .experience-section h2 em {
+  em {
     font-family: var(--serif);
     font-weight: 400;
-    color: var(--pine);
   }
   .viswam {
     display: grid;
-    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-    background: #edf0e3;
-    border-block: 1px solid #bec8b5;
-  }
-  .identity,
-  .contributions {
-    padding: clamp(1.25rem, 2.8vw, 2.5rem);
-  }
-  .identity {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background: #dce5cf;
+    grid-template-columns: 1fr 1.4fr 0.8fr;
+    align-items: center;
+    background: #e5e9db;
+    border-block: 1px solid #b9c3af;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    padding: clamp(1rem, 2.5vw, 2rem);
   }
   .date {
-    font: 0.75rem/1.45 var(--mono);
+    font: 0.74rem/1.5 var(--mono);
     color: var(--muted);
   }
-  .identity h3 {
-    font-size: clamp(2.5rem, 4.1vw, 3.65rem);
-    line-height: 1.05;
+  h3 {
     font-weight: 550;
+    line-height: 1.05;
     letter-spacing: -0.065em;
-    margin: 0.6rem 0;
+    margin: 0.35rem 0;
   }
-  .role {
-    line-height: 1.4;
-    color: var(--pine);
+  .job h3 {
+    font-size: clamp(2.2rem, 3.7vw, 3.7rem);
   }
-  .credential {
-    margin-top: 0.8rem;
+  .job > p:last-child,
+  .previous p,
+  .notes p {
+    color: var(--muted);
+    font-size: 0.93rem;
   }
-  .credential summary,
-  .experience-section a {
-    font-size: 0.85rem;
-    font-weight: 540;
-    min-height: 44px;
-    text-underline-offset: 0.22em;
+  .notes h4 {
+    margin: 0 0 0.45rem;
+    font-size: 1.12rem;
+    letter-spacing: -0.035em;
   }
-  .credential summary {
-    width: fit-content;
-    cursor: pointer;
-    align-content: center;
-    text-decoration: underline;
+  .proof {
+    text-align: center;
+    display: block;
+    font-size: 0.8rem;
   }
-  .credential a,
-  .entry a,
-  .templates a {
+  .proof img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 4px solid #fffdf5;
+    box-shadow: 2px 4px 8px #233e342b;
+    transform: rotate(3deg);
+    margin-bottom: 0.65rem;
+  }
+  .sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.85rem;
+  }
+  .sources a,
+  .previous a {
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
+    font-size: 0.82rem;
   }
-  .credential a {
-    flex-direction: column;
-    align-items: start;
-    gap: 0.35rem;
-  }
-  .credential img {
-    width: 100%;
-    max-width: 19rem;
-    height: auto;
-  }
-  .contributions h4 {
-    font: italic 400 clamp(1.4rem, 2.2vw, 1.8rem)/1.16 var(--serif);
-    letter-spacing: -0.035em;
-    margin-bottom: 1rem;
-  }
-  .entry + .entry {
-    border-top: 1px solid #c5cebc;
-    margin-top: 0.4rem;
-    padding-top: 0.85rem;
-  }
-  .entry h5,
-  .templates h4 {
-    font-size: 1.06rem;
-    letter-spacing: -0.025em;
-    font-weight: 610;
-  }
-  .entry p,
-  .templates p {
-    color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin-top: 0.3rem;
-    max-width: 64ch;
-  }
-  .skillbanc {
+  .previous {
     display: grid;
-    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.1fr);
+    grid-template-columns: auto 1fr 1.8fr auto;
+    gap: 1.25rem;
     align-items: center;
-    gap: 1.5rem;
     border-bottom: 1px solid var(--rule);
-    padding: clamp(1.2rem, 2.8vw, 2.5rem);
+    padding: 1.25rem 0.3rem;
   }
-  .past-role h3 {
-    font-size: clamp(1.65rem, 2.6vw, 2.2rem);
-    letter-spacing: -0.055em;
-    font-weight: 550;
-    margin: 0.3rem 0;
+  .previous h3 {
+    font-size: 1.65rem;
   }
-  .templates a {
-    color: var(--oxide);
-  }
-  @media (max-width: 700px) {
+  @media (max-width: 850px) {
     .viswam {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1.6fr;
     }
-    .identity {
-      padding-bottom: 1.1rem;
-    }
-
-    .credential[open] a {
-      position: relative;
-    }
-    .skillbanc {
-      grid-template-columns: 1fr auto;
-      padding-inline: 0.3rem;
-      gap: 0.65rem 1rem;
-    }
-    .templates {
+    .proof {
       grid-column: 1/-1;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .proof img {
+      width: 5rem;
+      margin: 0;
+    }
+    .previous {
+      grid-template-columns: 1fr 1.6fr;
+    }
+    .previous > .date {
+      grid-column: 1;
+    }
+    .previous > div {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .previous > p:nth-child(3) {
+      grid-column: 2;
+      grid-row: 1/3;
+    }
+    .previous a {
+      grid-column: 2;
+    }
+  }
+  @media (max-width: 560px) {
+    .viswam,
+    .previous {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.7rem;
+    }
+    .job > p:last-child br {
+      display: none;
+    }
+    .job > p:last-child br::after {
+      content: " ";
+    }
+    .previous {
+      gap: 0.35rem;
+    }
+    .proof img {
+      width: 4.4rem;
+    }
+    .job > p:last-child br {
+      display: block;
     }
   }
 </style>

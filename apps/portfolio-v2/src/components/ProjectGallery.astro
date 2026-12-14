@@ -1,335 +1,480 @@
 ---
-const waveform = [4, 9, 5, 16, 23, 13, 30, 19, 8, 16, 27, 12, 19, 6, 3];
+const projects = [
+  {
+    id: "mediflow",
+    name: "MediFlow.ai",
+    group: "applications",
+    tools: "Flask · PostgreSQL",
+    summary:
+      "A pharmacy management project connecting inventory, sales and stock planning.",
+    url: "https://github.com/Mukthanand21/MediFlow.ai",
+    link: "Repository",
+  },
+  {
+    id: "scheme-saathi",
+    name: "Scheme Saathi",
+    group: "ai",
+    tools: "Python · Telegram",
+    summary:
+      "A Telugu-first assistant for small business owners navigating government schemes and eligibility.",
+    url: "https://t.me/scheme_saathi_bot",
+    link: "Telegram bot",
+  },
+  {
+    id: "swecha-ehrs",
+    name: "Swecha eHRS",
+    group: "applications",
+    tools: "React · TypeScript",
+    summary:
+      "I contributed interface changes and unit tests for doctor unregistration in a shared medical-camp application.",
+    url: "https://code.swecha.org/healthcare/medical-camp/ehrs-frontend-vite",
+    link: "Frontend source",
+  },
+  {
+    id: "manim",
+    name: "Manim Templates",
+    group: "applications",
+    tools: "Python · Manim",
+    summary:
+      "At Skillbanc I contributed reusable animation scenes for school mathematics.",
+    url: "https://github.com/Skillbanc/manim-templates",
+    link: "Upstream templates",
+  },
+  {
+    id: "ask-your-corpus",
+    name: "Ask Your Corpus",
+    group: "ai",
+    tools: "PostgreSQL · pg_trgm",
+    summary:
+      "I connected hybrid document retrieval to the reader. Word and trigram matches help surface passages even when spelling varies.",
+    url: "https://code.swecha.org/corpus/corpus-client-app",
+    link: "Client repository",
+  },
+  {
+    id: "faqsense",
+    name: "FAQSense",
+    group: "ai",
+    tools: "FAISS · Streamlit",
+    summary:
+      "A semantic FAQ assistant that retrieves related entries as context for answer generation.",
+    url: "https://faqsense.streamlit.app/",
+    link: "Streamlit app",
+  },
+];
 ---
 
-<section class="gallery" aria-labelledby="other-projects">
-  <h2 id="other-projects">
-    Other projects <em>&amp; experiments.</em>
-  </h2>
-  <div class="features">
-    <article class="pharmacy">
-      <figure>
-        <div class="inventory">
-          <table>
-            <caption>Stock register</caption>
-            <thead>
-              <tr>
-                <th scope="col">Item</th>
-                <th scope="col">Opening</th>
-                <th scope="col">Sold</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Sample A</th>
-                <td>24</td>
-                <td>6</td>
-              </tr>
-              <tr>
-                <th scope="row">Sample B</th>
-                <td>32</td>
-                <td>4</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <figcaption>Inventory example · Synthetic records</figcaption>
-      </figure>
-      <p class="meta">Full-stack · Flask / PostgreSQL</p>
-      <h3>MediFlow.ai</h3>
-      <p>
-        A pharmacy management project that brings medicine inventory and sales
-        records together. A linear regression model explores how past sales can
-        inform stock planning.
-      </p>
-      <a href="https://github.com/Mukthanand21/MediFlow.ai">
-        Project repository ↗
-      </a>
-    </article>
-    <article class="scheme">
-      <figure>
-        <svg viewBox="0 0 340 115" aria-hidden="true">
-          <path
-            d="M24 24h109q8 0 8 8v33q0 8-8 8H55L33 86V73h-9q-8 0-8-8V32q0-8 8-8Z"
-            fill="#e5b996"
-            stroke="#815039"
-            stroke-width="1.5"
+<section class="gallery" id="other-projects" aria-labelledby="selected-work">
+  <div class="head">
+    <h2 id="selected-work">
+      Selected <em>work.</em>
+    </h2>
+    <fieldset>
+      <legend>Filter projects</legend>
+      {["All projects", "Applications", "AI & retrieval"].map((label, i) => (
+        <label>
+          <input
+            type="radio"
+            name="work-filter"
+            id={["all", "applications", "ai"][i]}
+            checked={i === 0}
           />
-          {waveform.map((h, i) => (
-            <path
-              d={`M${35 + i * 6} ${48 - h / 2}v${h}`}
-              stroke="#71402d"
-              stroke-width="2.8"
-              stroke-linecap="round"
-            />
-          ))}
-          <path
-            d="M147 52q22 0 22 15t26 15"
-            fill="none"
-            stroke="#915b3c"
-            stroke-dasharray="3 4"
-          />
-          <path
-            d="M208 47h101q8 0 8 8v29q0 8-8 8h-7v11l-18-11h-76q-8 0-8-8V55q0-8 8-8Z"
-            fill="#fbf3dd"
-            stroke="#815039"
-          />
-          <path
-            d="M214 61h72m-72 8h80m-80 8h49"
-            fill="none"
-            stroke="#9b7858"
-            stroke-width="2"
-          />
-        </svg>
-        <figcaption>
-          Voice question → document guidance · Illustration
-        </figcaption>
-      </figure>
-      <p class="meta">Conversational AI · Python / Telegram</p>
-      <h3>Scheme Saathi</h3>
-      <p>
-        A Telugu-first assistant for small business owners exploring Telangana
-        government schemes. Text and voice questions lead into eligibility and
-        document guidance.
-      </p>
-
-      <a href="https://t.me/scheme_saathi_bot">Telegram bot ↗</a>
-    </article>
+          {label}
+        </label>
+      ))}
+    </fieldset>
   </div>
-  <article class="entry" id="faqsense">
-    <div>
-      <p class="meta">Retrieval · FAISS / Streamlit</p>
-      <h3>FAQSense</h3>
-    </div>
-    <p>
-      A semantic FAQ assistant that retrieves related entries and passes their
-      text to a language model to compose an answer.
-    </p>
-    <a href="https://faqsense.streamlit.app/">Streamlit app ↗</a>
-  </article>
-  <article class="entry manim">
-    <div>
-      <p class="meta">Education · Python / Manim</p>
-      <h3>Skillbanc Manim Templates</h3>
-    </div>
-    <div>
-      <p>
-        I contributed reusable scenes that turn school mathematics into
-        animation. A template can illustrate a new example by changing its
-        inputs.
-      </p>
-      <details>
-        <summary>See a fraction example</summary>
-        <div class="fraction">
-          <svg viewBox="0 0 120 32" aria-hidden="true">
-            <rect
-              x="1"
-              y="4"
-              width="118"
-              height="24"
-              rx="2"
-              fill="#e2e7d9"
-              stroke="#54735b"
-            />
-            <path d="M2 5h28v22H2z" fill="#91aa7f" />
-            <path d="M30 4v24m30-24v24m30-24v24" stroke="#54735b" />
-          </svg>
-          <span>One of four equal parts · Concept illustration</span>
+  <p class="note">Project previews use illustrative data.</p>
+  <div class="wall">
+    {projects.map(({ id, name, group, tools, summary, url, link }) => (
+      <article id={id} class={group}>
+        <div class="preview">
+          {id === "mediflow" && (
+            <div class="ledger">
+              <strong>Stock register</strong>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Medicine</th>
+                    <th>Opening</th>
+                    <th>Sold</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Sample A</td>
+                    <td>24</td>
+                    <td>6</td>
+                  </tr>
+                  <tr>
+                    <td>Sample B</td>
+                    <td>32</td>
+                    <td>4</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          )}
+          {id === "scheme-saathi" && (
+            <div class="chat">
+              <div class="voice">
+                <svg viewBox="0 0 150 40" aria-hidden="true">
+                  {[
+                    9, 20, 12, 26, 34, 20, 12, 29, 16, 38, 24, 10, 16, 26, 32,
+                    15, 7, 12, 5,
+                  ].map((h, i) => (
+                    <path
+                      d={`M${6 + i * 7} ${20 - h / 2}v${h}`}
+                      stroke="currentColor"
+                      stroke-width="3.5"
+                      stroke-linecap="round"
+                    />
+                  ))}
+                </svg>
+              </div>
+              <span>Which documents do I need?</span>
+            </div>
+          )}
+          {id === "swecha-ehrs" && (
+            <div class="roster">
+              <fieldset>
+                <legend>Doctor A’s shift</legend>
+                <label>
+                  <input type="radio" name="shift" checked /> On duty
+                </label>
+                <label>
+                  <input class="off-duty" type="radio" name="shift" /> Ended
+                </label>
+              </fieldset>
+              <small>Available for assignment</small>
+              <ul>
+                <li class="doctor-a">Doctor A</li>
+                <li>Doctor B</li>
+              </ul>
+            </div>
+          )}
+          {id === "manim" && (
+            <svg class="geometry" viewBox="0 0 265 112" aria-hidden="true">
+              <g stroke="#4a5147" stroke-width="1.6">
+                <circle cx="66" cy="56" r="40" fill="#fcf3d3" />
+                <path d="M66 56V16a40 40 0 0 1 40 40Z" fill="#ce7949" />
+                <path d="M26 56h80M66 56v40m54-40h26" fill="none" />
+                <rect x="160" y="36" width="84" height="40" fill="#fcf3d3" />
+                <path d="M160 36h21v40h-21z" fill="#ce7949" />
+                <path d="M202 36v40m21-40v40" />
+              </g>
+            </svg>
+          )}
+          {id === "ask-your-corpus" && (
+            <div class="passage">
+              <small>Search · millet varities</small>
+              <p>
+                The seed bank keeps <mark>millet varieties</mark> in labelled
+                jars.
+              </p>
+            </div>
+          )}
+          {id === "faqsense" && (
+            <div class="faq">
+              <strong>Where are the notes?</strong>
+              <span>Matched FAQ entry</span>
+              <p>In the shared project folder.</p>
+            </div>
+          )}
         </div>
-      </details>
-    </div>
-    <a href="https://github.com/Skillbanc/manim-templates">
-      Upstream templates ↗
-    </a>
-  </article>
+        <small class="tools">{tools}</small>
+        <h3>{name}</h3>
+        <p class="summary">{summary}</p>
+        <div class="links">
+          <a href={url}>{link} ↗</a>
+          {id === "swecha-ehrs" && (
+            <a href="https://code.swecha.org/healthcare/medical-camp/ehrs-fastapi">
+              Backend ↗
+            </a>
+          )}
+        </div>
+      </article>
+    ))}
+  </div>
 </section>
 <style>
   .gallery {
-    padding-bottom: clamp(3rem, 6vw, 6rem);
+    border-top: 1px solid var(--rule);
+    padding: clamp(1.6rem, 3vw, 2.8rem) 0;
   }
-  .gallery h2,
-  .gallery h3,
-  .gallery figure {
+  .head,
+  .head fieldset,
+  .links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .head {
+    justify-content: space-between;
+    gap: 0.7rem;
+  }
+  .head h2 {
+    font-size: clamp(2rem, 4vw, 3.4rem);
+    font-weight: 545;
+    line-height: 1;
+    letter-spacing: -0.065em;
     margin: 0;
   }
-  .gallery h2 {
-    font-size: clamp(1.65rem, 3vw, 2.65rem);
-    line-height: 1.12;
-    font-weight: 540;
-    letter-spacing: -0.06em;
-    margin-bottom: 1.25rem;
-  }
-  .gallery h2 em {
+  .head em {
     font-family: var(--serif);
     font-weight: 400;
-    color: var(--pine);
   }
-  .features {
+  .head fieldset {
+    border: 0;
+    padding: 3px;
+    margin: 0;
+    background: #e7e5d7;
+    border-radius: 0.7rem;
+  }
+  .head legend {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .head label {
+    position: relative;
+    cursor: pointer;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.83rem;
+  }
+  .head input {
+    position: absolute;
+    opacity: 0;
+  }
+  .head label:has(:checked) {
+    background: var(--pine);
+    color: white;
+  }
+  .head label:has(:focus-visible) {
+    outline: 3px solid var(--oxide);
+  }
+  .note,
+  .tools,
+  .preview small {
+    font: 0.71rem/1.5 var(--mono);
+  }
+  .note {
+    margin: 0.65rem 0 1rem;
+    color: var(--muted);
+  }
+  .wall {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(1rem, 2.5vw, 2.2rem);
-    margin-bottom: 1.3rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.65rem 1.15rem;
   }
-  .gallery h3 {
-    font-size: clamp(1.5rem, 2.9vw, 2.6rem);
-    line-height: 1.12;
-    letter-spacing: -0.055em;
-    font-weight: 550;
-    margin: 0.4rem 0 0.65rem;
+  .gallery:has(#ai:checked) article.applications,
+  .gallery:has(#applications:checked) article.ai {
+    display: none;
   }
-  .gallery .meta,
-  .gallery figcaption,
-  .fraction span {
-    font: 0.71rem/1.45 var(--mono);
-  }
-  .gallery .meta,
-  .gallery figcaption {
-    color: var(--muted);
-  }
-  .gallery article p:not(.meta) {
-    line-height: 1.52;
-    max-width: 55ch;
-    color: var(--muted);
-  }
-  .gallery figure svg {
-    width: 100%;
-    display: block;
-  }
-  .gallery figcaption {
-    text-align: center;
-    padding: 0.25rem 0.6rem 0.7rem;
-  }
-  .features article {
-    min-width: 0;
+  article {
     display: flex;
     flex-direction: column;
-    align-items: start;
+    min-width: 0;
   }
-  .features article > a {
-    margin-top: auto;
-  }
-  .features figure {
-    width: 100%;
-    padding: 0.8rem 0.75rem 0.3rem;
-    border-radius: 0.4rem;
-    margin-bottom: 1rem;
-  }
-  .pharmacy figure {
-    background: #e4dfeb;
-  }
-  .scheme figure {
-    background: #eedbc3;
-  }
-  .inventory,
-  .scheme svg {
-    height: 8rem;
-  }
-  .inventory {
-    max-width: 21rem;
-    margin: auto;
-    padding: 0.65rem 1rem;
-    background: #faf8ff;
-    border: 1px solid #a69bb6;
-    border-radius: 0.35rem;
-    color: #473758;
-  }
-  .inventory table {
-    border-collapse: collapse;
-    text-align: left;
-    width: 100%;
-    font: 0.74rem/1.35 var(--mono);
-  }
-  .inventory caption {
-    text-align: left;
-    font: 600 1rem var(--sans);
-    margin: 0 0 0.35rem;
-  }
-  .inventory :is(th, td) {
-    border-top: 1px solid #d5cedb;
-    padding: 0.22rem 0;
-  }
-  .features figcaption {
-    padding: 0.4rem 0;
-  }
-  .gallery figure svg {
-    display: block;
-    width: 100%;
-  }
-  .gallery a,
-  .gallery summary {
-    font-size: 0.85rem;
-    font-weight: 550;
-    min-height: 44px;
-    text-underline-offset: 0.25em;
-    width: fit-content;
-  }
-  .gallery a {
-    display: inline-flex;
-    align-items: center;
-  }
-  .gallery a:hover,
-  .gallery summary:hover {
-    color: var(--oxide);
-  }
-  .entry {
+  .preview {
     display: grid;
-    grid-template-columns: 0.98fr 1.28fr auto;
-    align-items: start;
-    gap: clamp(0.8rem, 2vw, 2rem);
-    border-top: 1px solid var(--rule);
-    padding: 1.1rem 0;
+    place-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 10rem;
+    padding: 0.8rem;
+    border-radius: 0.6rem;
+    background: #d5ddce;
   }
-  .entry h3 {
-    font-size: clamp(1.3rem, 2vw, 1.65rem);
-    margin-bottom: 0;
+  .preview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: repeating-linear-gradient(
+      120deg,
+      transparent 0 7px,
+      #fff4 7px 8px
+    );
   }
-  .entry a {
-    min-width: 9rem;
+  .ledger,
+  .passage,
+  .roster,
+  .faq {
+    width: min(100%, 15rem);
+    background: #fffaf0;
+    padding: 0.7rem 1rem;
+    box-shadow: 3px 5px 0 #25271b28;
+    border: 1px solid #39413540;
+    border-radius: 0.35rem;
   }
-  .manim {
-    border-bottom: 1px solid var(--rule);
+  .ledger {
+    transform: rotate(-3deg);
   }
-  .gallery summary {
-    cursor: pointer;
-    padding: 0.65rem 0;
+  .ledger table {
+    width: 100%;
+    border-collapse: collapse;
+    font: 0.7rem/1.8 var(--mono);
+    text-align: left;
   }
-  .fraction {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
+  .ledger th,
+  .ledger td {
+    border-top: 1px solid #d6cebb;
+  }
+  .tools {
+    margin: 0.8rem 0 0.35rem;
     color: var(--muted);
   }
-  .fraction svg {
-    width: 6rem;
-    flex: none;
+  article h3 {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+    letter-spacing: -0.055em;
+    line-height: 1.1;
   }
-  @media (max-width: 760px) {
-    .entry {
-      grid-template-columns: 1fr 1.3fr;
+  .summary {
+    font-size: 0.93rem;
+    line-height: 1.45;
+    margin: 0.5rem 0;
+    color: var(--muted);
+  }
+  .links {
+    margin-top: auto;
+    gap: 0.75rem;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+  #scheme-saathi .preview {
+    background: #e7b495;
+  }
+  .voice {
+    background: #743f32;
+    color: #ffe6c5;
+    border-radius: 1rem 1rem 1rem 0.2rem;
+    width: 65%;
+    padding: 0.5rem 0.7rem;
+    transform: rotate(-4deg);
+  }
+  .voice svg {
+    display: block;
+  }
+  .chat span {
+    display: block;
+    margin: 0.55rem 0 0 1rem;
+    background: #fff9e9;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem 0.75rem 0.15rem 0.75rem;
+    font-size: 0.82rem;
+  }
+  .roster {
+    color: #263e3d;
+  }
+  .roster fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .roster legend,
+  .faq strong,
+  .ledger strong {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .roster label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.2rem;
+    font-size: 0.77rem;
+  }
+  .roster input {
+    accent-color: var(--pine);
+  }
+  .roster ul {
+    display: flex;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0.2rem 0 0;
+    padding: 0;
+  }
+  .roster li {
+    font-size: 0.72rem;
+    border-radius: 1rem;
+    background: #d9e4cd;
+    padding: 0.1rem 0.55rem;
+  }
+  .roster:has(.off-duty:checked) .doctor-a {
+    display: none;
+  }
+  #swecha-ehrs .preview {
+    background: #a6c5bf;
+  }
+  #manim .preview {
+    background: #d9c48e;
+  }
+  .geometry {
+    width: 90%;
+    max-width: 16rem;
+  }
+  #ask-your-corpus .preview {
+    background: #b9c4a5;
+  }
+  .passage {
+    transform: rotate(2deg);
+  }
+  .passage p {
+    font: italic 1.2rem/1.3 var(--serif);
+    margin-top: 0.5rem;
+  }
+  mark {
+    background: #f0ce87;
+  }
+  #faqsense .preview {
+    background: #afc2cc;
+  }
+  .faq span {
+    display: block;
+    color: #52615c;
+    font: 0.65rem var(--mono);
+    margin: 0.7rem 0 0.25rem;
+  }
+  .faq p {
+    font-size: 0.85rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .preview > :first-child {
+      transition: translate 0.2s ease-out;
     }
-    .entry > a {
-      grid-column: 2;
-    }
-    .features {
-      gap: 1rem;
+    article:hover .preview > :first-child,
+    article:focus-within .preview > :first-child {
+      translate: 0 -2px;
     }
   }
-  @media (max-width: 580px) {
-    .features,
-    .entry {
+  @media (max-width: 900px) {
+    .wall {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 570px) {
+    .wall {
       grid-template-columns: 1fr;
+      gap: 1.2rem;
     }
-    .entry {
-      gap: 0.55rem;
+    .preview {
+      min-height: 9.5rem;
     }
-    .entry > a {
-      grid-column: auto;
+    .head label {
+      min-height: 44px;
     }
-    .features {
-      gap: 1.15rem;
-    }
-    .scheme figure svg {
-      height: 6rem;
+    .head {
+      align-items: start;
     }
   }
 </style>

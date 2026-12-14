@@ -5,7 +5,6 @@ import PersonalBackground from "../components/PersonalBackground.astro";
 import ProjectGallery from "../components/ProjectGallery.astro";
 import EngineeringCapabilities from "../components/EngineeringCapabilities.astro";
 import ProfessionalExperience from "../components/ProfessionalExperience.astro";
-import SelectedWork from "../components/SelectedWork.astro";
 
 import "../styles/global.css";
 
@@ -55,6 +54,7 @@ const resume =
         </a>
         <nav aria-label="Primary">
           <a href="#selected-work">Work</a>
+          <a href="#capabilities-title">Skills</a>
           <a href="#about-me">About</a>
           <a href="#contact">Contact</a>
           <a class="resume" href={resume}>
@@ -64,40 +64,80 @@ const resume =
       </header>
       <main id="intro" tabindex="-1">
         <div class="hero">
-          <p class="location">
-            <span class="pin" aria-hidden="true"></span>
-            {role}
-            <span class="geo">{location}</span>
-          </p>
-          <h1>
-            {givenName} <em>{familyNames.join(" ")}</em>
-          </h1>
-          <div class="hello">
-            <p class="lead">
-              I build the backend, the interface, and the search that connects
-              people to information.
+          <div class="intro-copy">
+            <p class="location">
+              <span class="pin" aria-hidden="true"></span>
+              {role} · {location}
             </p>
-            <div class="bio">
-              <p>
-                My work spans full-stack software and applied AI. At Viswam AI,
-                that meant helping readers find a passage and volunteers run a
-                medical camp.
-              </p>
-              <div class="actions">
-                <a class="contact" href="#contact">
-                  Get in touch <span aria-hidden="true">↘</span>
-                </a>
-                <a class="experience-link" href="#experience-title">
-                  My experience ↓
-                </a>
-              </div>
+            <h1>
+              {givenName} <em>{familyNames.join(" ")}</em>
+            </h1>
+            <p class="lead">I build software from database to browser.</p>
+            <p class="bio">
+              I’m a computer science graduate pursuing software engineering
+              roles. My work spans full-stack applications, open-source
+              healthcare software and applied AI.
+            </p>
+            <div class="actions">
+              <a class="contact" href="#contact">
+                Get in touch <span aria-hidden="true">↘</span>
+              </a>
+              <a class="experience-link" href="#experience-title">
+                My experience ↓
+              </a>
             </div>
           </div>
+          <svg class="seal" viewBox="0 0 330 330" aria-hidden="true">
+            <g fill="none" stroke="#dbc38d" stroke-width=".85">
+              {Array.from({ length: 64 }, (_, i) => (
+                <ellipse
+                  cx="165"
+                  cy="165"
+                  rx="89"
+                  ry="141"
+                  transform={`rotate(${i * 2.8125} 165 165)`}
+                />
+              ))}
+            </g>
+            <circle cx="165" cy="165" r="116" fill="#233f34" />
+            <circle
+              cx="165"
+              cy="165"
+              r="108"
+              stroke="#ceab71"
+              stroke-dasharray="1 4"
+              fill="none"
+            />
+            <g
+              transform="translate(165 165)"
+              stroke="#b9cda5"
+              fill="none"
+              stroke-width=".9"
+            >
+              {Array.from({ length: 36 }, (_, i) => (
+                <ellipse
+                  cx="0"
+                  cy="0"
+                  rx="55"
+                  ry="96"
+                  transform={`rotate(${i * 5})`}
+                />
+              ))}
+            </g>
+            <circle cx="165" cy="165" r="55" fill="#203a31" stroke="#cba878" />
+            <path
+              d="m128 187 20-49-4 43 29-43-8 45 32-44-13 51 25-17"
+              fill="none"
+              stroke="#ffe3ad"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
         </div>
-        <SelectedWork />
-        <ProfessionalExperience />
         <EngineeringCapabilities />
         <ProjectGallery />
+        <ProfessionalExperience />
         <PersonalBackground />
       </main>
     </div>

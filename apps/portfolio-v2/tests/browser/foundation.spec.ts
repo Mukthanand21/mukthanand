@@ -39,12 +39,16 @@ test("connects hero actions and closing navigation", async ({ page }) => {
   await expect(page).toHaveURL(/#top$/);
 });
 
-test("follows a project shortcut and updates the volunteer's roster", async ({
+test("filters projects and updates the volunteer's roster", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Swecha eHRS ↓" }).click();
-  await expect(page).toHaveURL(/#swecha-ehrs$/);
+  await page.getByRole("radio", { name: "AI & retrieval" }).check();
+  await expect(
+    page.getByRole("heading", { name: "Ask Your Corpus" }),
+  ).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Swecha eHRS" })).toBeHidden();
+  await page.getByRole("radio", { name: "All projects" }).check();
   const roster = page.getByRole("list").filter({ hasText: "Doctor B" });
   await expect(
     roster.getByRole("listitem").filter({ hasText: "Doctor A" }),

@@ -1,130 +1,172 @@
 ---
-const skills = [
-  [
-    "Retrieval",
-    "Search across document segments",
-    "PostgreSQL / full-text search / pg_trgm",
-    "#ask-your-corpus",
-    "Ask Your Corpus",
-  ],
-  [
-    "Full-stack",
-    "Connect a client to shared application state",
-    "React / TypeScript / FastAPI backend",
-    "#swecha-ehrs",
-    "Swecha eHRS",
-  ],
-  [
-    "Applied AI",
-    "Ground an answer in related FAQ entries",
-    "Sentence Transformers / FAISS / LLM integration",
-    "#faqsense",
-    "FAQSense",
-  ],
-  [
-    "Quality",
-    "Test changes in a shared codebase",
-    "Unit tests / Git / merge-request review",
-    "#experience-title",
-    "Viswam AI",
-  ],
+const groups = [
+  { title: "Languages", tools: ["Python", "TypeScript", "SQL"] },
+  {
+    title: "Backend & databases",
+    tools: ["Flask", "PostgreSQL", "API integration"],
+  },
+  { title: "Frontend", tools: ["React", "Astro", "CSS"] },
+  { title: "Applied AI", tools: ["Sentence Transformers", "FAISS", "RAG"] },
+  {
+    title: "Engineering quality",
+    tools: ["Git", "Unit tests", "Merge reviews"],
+  },
 ];
+const marks = new Set(["Python", "Flask", "PostgreSQL", "React", "Git"]);
 ---
 
 <section class="capabilities" aria-labelledby="capabilities-title">
   <div class="heading">
-    <h2 id="capabilities-title">Engineering capabilities</h2>
-    <p>Tools I’ve used, and where.</p>
+    <h2 id="capabilities-title">
+      Technical <em>skills.</em>
+    </h2>
+    <p>Tools I’ve used in projects and shared codebases.</p>
   </div>
-  <ul>
-    {skills.map(([area, task, tools, link, project]) => (
-      <li>
-        <div>
-          <small>{area}</small>
-          <h3>{task}</h3>
-        </div>
-        <p>{tools}</p>
-        <a href={link}>{project} ↗</a>
-      </li>
+  <div class="groups">
+    {groups.map(({ title, tools }) => (
+      <div>
+        <h3>{title}</h3>
+        <ul>
+          {tools.map((tool) => (
+            <li>
+              {marks.has(tool) && (
+                <img
+                  src={"/skills/" + tool.toLowerCase() + ".svg"}
+                  alt=""
+                  width="20"
+                  height="20"
+                />
+              )}
+              {tool === "TypeScript" && <b aria-hidden="true">TS</b>}
+              {tool}
+            </li>
+          ))}
+        </ul>
+      </div>
     ))}
-  </ul>
-  <p class="training">
-    <strong>Coursework</strong> · Cloud fundamentals through{" "}
-    <a href="#education">AWS Academy</a>.
+    <div class="learning">
+      <h3>Cloud &amp; infrastructure</h3>
+      <a href="/credentials/aws-academy-cloud-foundations.pdf">
+        <img src="/skills/aws.svg" alt="" width="23" height="20" />
+        AWS Academy Cloud Foundations ↗
+      </a>
+      <small>Course completion</small>
+    </div>
+  </div>
+  <p class="interests">
+    <strong>Exploring next</strong> Software architecture, cloud &amp; DevOps,
+    LLMs and AI agents.
   </p>
 </section>
 <style>
   .capabilities {
-    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    padding: clamp(1.8rem, 4vw, 3.5rem) 0;
   }
   .heading {
     display: flex;
     align-items: baseline;
+    gap: 0.4rem 1rem;
     justify-content: space-between;
-    gap: 0.35rem 1rem;
     flex-wrap: wrap;
   }
-  h2 {
-    margin: 0;
-    font-size: clamp(1.65rem, 3vw, 2.6rem);
-    font-weight: 540;
-    line-height: 1.1;
-    letter-spacing: -0.06em;
-  }
   .heading p,
-  .training,
-  li p {
+  .interests {
+    font-size: 0.92rem;
     color: var(--muted);
+  }
+  h2 {
+    font-size: clamp(1.85rem, 3.5vw, 3rem);
+    font-weight: 550;
+    line-height: 1.1;
+    letter-spacing: -0.065em;
+    margin: 0;
+  }
+  em {
+    font-family: var(--serif);
+    font-weight: 400;
+  }
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2rem 1.5rem;
+    margin: 1.25rem 0;
+  }
+  .groups > div {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.65rem;
+  }
+  h3 {
+    font-size: 0.88rem;
+    margin: 0 0 0.55rem;
   }
   ul {
     list-style: none;
+    margin: 0;
     padding: 0;
-    margin: 1rem 0 0.65rem;
-    border-top: 2px solid var(--pine);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
   }
-  li {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr 0.55fr;
-    gap: 0.8rem;
-    align-items: center;
-    padding: 0.85rem 0;
-    border-bottom: 1px solid var(--rule);
-  }
-  small {
-    font: 0.72rem var(--mono);
-    color: var(--oxide);
-  }
-  h3 {
-    font-size: 1.13rem;
-    font-weight: 520;
-    letter-spacing: -0.035em;
-    line-height: 1.2;
-    margin: 0.25rem 0;
-  }
-  li p,
-  .training,
-  li a {
-    font-size: 0.88rem;
-  }
-  a {
-    color: var(--pine);
+  li,
+  .learning a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    gap: 0.4rem;
+    font-size: 0.82rem;
   }
-  li a {
-    justify-self: end;
+  li {
+    padding: 0.25rem 0.5rem;
+    background: #fffdf6;
+    border: 1px solid #dedac9;
+    border-radius: 0.45rem;
   }
-  @media (max-width: 680px) {
-    li {
+  li b {
+    background: #316192;
+    color: white;
+    padding: 0 0.2rem;
+    font-size: 0.65rem;
+  }
+  .learning small {
+    display: block;
+    font: 0.68rem var(--mono);
+    color: var(--muted);
+  }
+  .interests {
+    border-left: 2px solid #be855e;
+    padding-left: 0.65rem;
+  }
+  .interests strong {
+    color: var(--pine);
+    margin-right: 0.5rem;
+  }
+  @media (max-width: 780px) {
+    .groups {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 510px) {
+    .groups {
       grid-template-columns: 1fr;
-      gap: 0;
+      gap: 0.55rem;
     }
-    li a {
-      justify-self: start;
+    .groups > div {
+      display: grid;
+      grid-template-columns: 6.4rem 1fr;
+      align-items: center;
+      gap: 0.4rem;
     }
-    .heading p {
-      font-size: 0.9rem;
+    .learning small {
+      grid-column: 2;
+    }
+    h3 {
+      line-height: 1.2;
+      margin: 0;
+    }
+    li {
+      font-size: 0.78rem;
+    }
+    .learning a {
+      min-height: 40px;
     }
   }
 </style>
