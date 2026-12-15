@@ -1,4 +1,5 @@
 ---
+import SocialLinks from "./SocialLinks.astro";
 interface Props {
   name: string;
   location: string;
@@ -17,15 +18,40 @@ const { name, location, email, resume } = Astro.props;
           Let’s talk <em>software.</em>
         </h2>
         <p class="note">
-          Have a backend, full-stack or applied AI role in mind? I’d like to
-          hear about the team and the problem you’re working on.
+          Hiring for a backend, full-stack or applied AI role? I'd love to hear
+          about your team and what you're building.
         </p>
         <div class="email-line">
           <a class="email" href={`mailto:${email}`}>
             {email}
           </a>
-          <button type="button" data-copy-address hidden>
-            Copy email
+          <button
+            type="button"
+            data-copy-address
+            aria-label="Copy email"
+            hidden
+          >
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <g class="copy-icon">
+                <rect x="8" y="8" width="13" height="13" rx="2.5" />
+                <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1" />
+              </g>
+              <path class="check" d="m4 12 5 5L20 6" pathLength="1" />
+            </svg>
+            <span class="labels" aria-hidden="true">
+              <span>Copy email</span>
+              <span>Copied!</span>
+            </span>
           </button>
         </div>
         <p class="feedback" role="status"></p>
@@ -47,12 +73,28 @@ const { name, location, email, resume } = Astro.props;
     </div>
     <div class="end">
       <div class="profiles">
-        <a href="https://github.com/Mukthanand21">GitHub ↗</a>
-        <a href="https://code.swecha.org/Mukthanand21">GitLab ↗</a>
-        <a href="https://linkedin.com/in/mukthanand21">LinkedIn ↗</a>
-        <a href={resume}>Résumé ↗</a>
+        <SocialLinks />
       </div>
-      <a href="#top">Back to top ↑</a>
+      <a class="resume" href={resume}>
+        <svg
+          class="document-icon"
+          width="17"
+          height="17"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M14 3H5v18h14V8l-5-5ZM14 3v5h5M9 12h6M9 16h4" />
+        </svg>
+        Résumé ↗
+      </a>
+      <a href="#top">
+        Back to top <span class="up">↑</span>
+      </a>
     </div>
   </div>
 </footer>
@@ -62,14 +104,55 @@ const { name, location, email, resume } = Astro.props;
   );
   const link = document.querySelector<HTMLAnchorElement>(".closing .email");
   const status = document.querySelector<HTMLElement>(".closing .feedback");
-  if (button && link && status) {
-    button.hidden = false;
-    button.addEventListener("click", async () => {
-      const address = link.textContent.trim();
+  async function copyAddress(address: string) {
+    if (navigator.clipboard?.writeText) {
       try {
         await navigator.clipboard.writeText(address);
-        status.textContent = "Email copied.";
+        return true;
       } catch {
+        // Some mobile browsers expose the API but reject the write.
+      }
+    }
+
+    // Keep this synchronous when the modern API is unavailable (e.g. LAN HTTP).
+    const field = document.createElement("textarea");
+    field.value = address;
+    field.readOnly = true;
+    field.tabIndex = -1;
+    field.style.cssText =
+      "position:fixed;top:0;left:0;opacity:0;font-size:16px;pointer-events:none";
+    const previous = document.activeElement;
+    document.body.append(field);
+    try {
+      field.focus({ preventScroll: true });
+      field.select();
+      field.setSelectionRange(0, address.length);
+      return document.execCommand("copy");
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      if (previous instanceof HTMLElement)
+        previous.focus({ preventScroll: true });
+    }
+  }
+
+  if (button && link && status) {
+    let resetTimer: number | undefined;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      window.clearTimeout(resetTimer);
+      status.textContent = "";
+      const address = link.textContent.trim();
+      if (await copyAddress(address)) {
+        button.setAttribute("data-copied", "");
+        status.textContent = "Email copied.";
+        resetTimer = window.setTimeout(() => {
+          button.removeAttribute("data-copied");
+          status.textContent = "";
+        }, 2000);
+      } else {
+        button.removeAttribute("data-copied");
         const selection = window.getSelection();
         if (selection) {
           const range = document.createRange();
@@ -153,6 +236,78 @@ const { name, location, email, resume } = Astro.props;
   button:hover {
     background: #315344;
   }
+  button:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+  .labels {
+    display: grid;
+  }
+  .labels span {
+    grid-area: 1/1;
+  }
+  .check,
+  .labels span:last-child,
+  [data-copied] .copy-icon,
+  [data-copied] .labels span:first-child {
+    visibility: hidden;
+  }
+  [data-copied] .check,
+  [data-copied] .labels span:last-child {
+    visibility: visible;
+  }
+  .closing button[data-copied] {
+    background: var(--paper);
+    color: var(--pine);
+    border-color: var(--paper);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button {
+      transition:
+        color 0.15s,
+        background-color 0.15s,
+        transform 0.12s;
+    }
+    button:active {
+      transform: scale(0.96);
+    }
+    [data-copied] .check {
+      stroke-dasharray: 1;
+      animation: draw-check 0.25s ease-out;
+    }
+  }
+  @keyframes draw-check {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @media (min-width: 601px) {
+    .email-line:has([data-copied]) + .feedback {
+      clip-path: inset(50%);
+    }
+  }
+  @media (max-width: 600px) {
+    .email-line {
+      column-gap: 0.5rem;
+      flex-wrap: nowrap;
+    }
+    .email {
+      font-size: clamp(0.875rem, 4.6vw, 1rem);
+    }
+    button {
+      width: 44px;
+      flex: none;
+      padding: 0;
+    }
+    .labels {
+      display: none;
+    }
+  }
   .feedback {
     min-height: 1.25rem;
     font-size: 0.85rem;
@@ -174,6 +329,20 @@ const { name, location, email, resume } = Astro.props;
     justify-content: space-between;
     border-top: 1px solid #607c6b;
     padding-block: 0.8rem;
+  }
+  .profiles {
+    --social-icon: var(--paper);
+    --social-highlight: #e7c6a2;
+    font-size: 0.86rem;
+  }
+  .up {
+    display: contents;
+  }
+  .document-icon {
+    display: none;
+  }
+  .resume {
+    margin-right: auto;
   }
   .end a {
     display: inline-flex;
@@ -204,10 +373,49 @@ const { name, location, email, resume } = Astro.props;
       align-self: start;
     }
     .profiles {
-      gap: 0 0.95rem;
+      width: 100%;
+      justify-content: space-between;
+      gap: 0 0.5rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid #607c6b;
+    }
+    .document-icon {
+      display: block;
+    }
+    .end a {
+      gap: 0.45rem;
+      text-decoration: none;
+    }
+    .up {
+      display: grid;
+      place-items: center;
+      width: 1.8rem;
+      height: 1.8rem;
+      border: 1px solid #95aa99;
+      border-radius: 50%;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    .end a:is(:hover, :focus-visible, :active) {
+      color: #e7c6a2;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .up,
+      .document-icon {
+        transition: transform 150ms ease-out;
+      }
+      .end a:is(:hover, :focus-visible, :active) .up {
+        transform: translateY(-2px);
+      }
+      .resume:active .document-icon {
+        transform: scale(0.9);
+      }
+    }
+    .end :global(.arrow) {
+      display: none;
     }
     .end {
-      gap: 0 1rem;
+      gap: 0.4rem 1rem;
     }
   }
 </style>

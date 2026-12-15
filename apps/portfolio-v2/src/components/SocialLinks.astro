@@ -26,7 +26,7 @@ const profiles = [
       <img src={icon} alt="" width="16" height="16" />
     ) : (
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path fill={color} fill-rule="evenodd" d={path} />
+        <path style={{ "--brand": color }} fill-rule="evenodd" d={path} />
       </svg>
     )}
     <span>{name}</span>
@@ -50,11 +50,17 @@ const profiles = [
     text-decoration: none;
     font-weight: 500;
   }
+  a:focus-visible {
+    outline-color: var(--social-highlight, var(--oxide));
+  }
   img,
   svg {
     width: 1.12em;
     height: 1.12em;
     fill: currentColor;
+  }
+  svg:not(.arrow) path {
+    fill: var(--social-icon, var(--brand));
   }
   .arrow {
     width: 0.78em;
@@ -74,7 +80,7 @@ const profiles = [
     transform-origin: left;
   }
   a:is(:hover, :focus-visible, :active) {
-    color: var(--oxide);
+    color: var(--social-highlight, var(--oxide));
   }
   a:is(:hover, :focus-visible, :active) span::after {
     transform: scaleX(1);

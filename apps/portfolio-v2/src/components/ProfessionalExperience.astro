@@ -76,6 +76,18 @@
           </p>
         </div>
       </div>
+      <div class="related">
+        <strong>Related projects</strong>
+        <a href="/projects/ask-your-corpus/">
+          Ask Your Corpus <span aria-hidden="true">→</span>
+        </a>
+        <a href="/projects/swecha-ehrs/">
+          Swecha eHRS <span aria-hidden="true">→</span>
+        </a>
+        <a href="/projects/faqsense/">
+          FAQSense <span aria-hidden="true">→</span>
+        </a>
+      </div>
       <div class="sources">
         <a href="https://code.swecha.org/Mukthanand21">Swecha GitLab ↗</a>
         <a href="https://corpus.swecha.org/mukthanand21">Corpus profile ↗</a>
@@ -110,9 +122,15 @@
         animation inputs for curriculum review and shared revisions through
         GitHub pull requests.
       </p>
+      <div class="related">
+        <strong>Related project</strong>
+        <a href="/projects/manim-templates/">
+          Manim Templates <span aria-hidden="true">→</span>
+        </a>
+      </div>
       <div class="sources">
         <a href="https://github.com/Skillbanc/manim-templates">
-          Manim templates ↗
+          GitHub repository ↗
         </a>
       </div>
     </div>
@@ -160,7 +178,33 @@
     font: 0.75rem/1.5 var(--mono);
     color: var(--muted);
   }
+  /* Frame the original marks from the certificate images already used below. */
+  .job h3::before {
+    content: "";
+    flex: none;
+    width: 1.35em;
+    aspect-ratio: 1;
+    border-radius: 0.25em;
+    background-repeat: no-repeat;
+    box-shadow: 0 0 0 1px var(--rule);
+  }
+  .viswam h3::before {
+    /* 96px square at (392, 43) in the 868px certificate. */
+    background-image: url("/credentials/viswam-internship.png");
+    background-size: 904.167% auto;
+    background-position: 50.78% 8.3%;
+  }
+  .skillbanc h3::before {
+    /* 248px square at (54, 47) in the 1200px certificate. */
+    background-image: url("/credentials/skillbanc-internship-certificate.png");
+    background-size: 483.87% auto;
+    background-position: 5.67% 7.82%;
+  }
   h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.32em;
+
     font-size: clamp(1.7rem, 3vw, 2.4rem);
     font-weight: 550;
     line-height: 1.1;
@@ -215,6 +259,43 @@
     .proof:hover img,
     .proof:focus-visible img {
       transform: none;
+    }
+  }
+  .related {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1rem;
+    border-top: 1px solid var(--rule);
+    margin-top: 1rem;
+    padding-top: 0.35rem;
+    color: var(--pine);
+    font-size: 0.88rem;
+  }
+  .related a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    font-weight: 550;
+    text-decoration: none;
+  }
+  .related a:is(:hover, :focus-visible) {
+    color: var(--oxide);
+    text-decoration: underline;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .related span {
+      transition: transform 150ms ease-out;
+    }
+    .related a:is(:hover, :focus-visible) span {
+      transform: translateX(3px);
+    }
+  }
+  @media (max-width: 600px) {
+    .related strong {
+      flex-basis: 100%;
+      margin-top: 0.35rem;
     }
   }
   .sources {
