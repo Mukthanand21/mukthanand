@@ -1,0 +1,430 @@
+[
+  {
+    "id": "ask-your-corpus",
+    "order": 1,
+    "title": "Ask Your Corpus",
+    "category": "Retrieval systems",
+    "summary": "Hybrid retrieval helps readers find relevant passages when their wording varies.",
+    "overview": "Ask Your Corpus connects questions to passages in the Swecha Corpus. Its retrieval path combines PostgreSQL search with the reader-facing Corpus client.",
+    "problemStatement": "A reader's wording may differ from the words in a source document, so retrieval needs more than exact matching.",
+    "contributions": [
+      "Implemented PostgreSQL-native hybrid retrieval with full-text search and pg_trgm.",
+      "Built FastAPI retrieval endpoints and connected them to the React and TypeScript Corpus client.",
+      "Integrated multiple LLM providers into Ask Your Corpus."
+    ],
+    "technologies": ["React", "TypeScript", "FastAPI", "PostgreSQL", "pg_trgm"],
+    "architectureSummary": "FastAPI retrieves indexed OCR and ASR segments using PostgreSQL full-text search and pg_trgm, without a dedicated vector database. The client receives the passages and their source references, then sends context to the selected LLM provider using the reader’s own key.",
+    "architectureLayers": [
+      {
+        "label": "Reader",
+        "name": "React",
+        "detail": "The TypeScript client sends questions and displays retrieved passages."
+      },
+      {
+        "label": "Retrieval API",
+        "name": "FastAPI",
+        "detail": "Connects client queries to hybrid retrieval."
+      },
+      {
+        "label": "Search",
+        "name": "PostgreSQL",
+        "detail": "Full-text search and pg_trgm find candidate passages."
+      },
+      {
+        "label": "Answer generation",
+        "name": "LLM providers",
+        "detail": "Bring Your Own Key (BYOK) lets readers provide their answer-generation key."
+      }
+    ],
+    "architectureDecisions": [
+      {
+        "decision": "Combine full-text search with trigram similarity",
+        "rationale": "Word matching and approximate character matching handle different kinds of query variation."
+      }
+    ],
+    "links": [
+      {
+        "label": "Corpus client repository",
+        "href": "https://code.swecha.org/corpus/corpus-client-app",
+        "kind": "repository"
+      },
+      {
+        "label": "Corpus profile",
+        "href": "https://corpus.swecha.org/mukthanand21",
+        "kind": "evidence"
+      },
+      {
+        "label": "Corpus API documentation",
+        "href": "https://api.corpus.swecha.org/docs",
+        "kind": "evidence"
+      }
+    ],
+    "flows": [
+      {
+        "label": "Retrieve source passages",
+        "steps": ["React", "FastAPI", "PostgreSQL"]
+      },
+      {
+        "label": "Generate an answer with the reader’s key",
+        "steps": ["React", "LLM providers"]
+      }
+    ]
+  },
+  {
+    "id": "swecha-ehrs",
+    "order": 2,
+    "title": "Swecha eHRS",
+    "category": "Healthcare workflows",
+    "summary": "An open-source electronic health record system for coordinating medical-camp workflows.",
+    "overview": "Swecha eHRS brings patient registration, doctor assignment and camp operations into a shared application used by administrators, coordinators, volunteers, patients and doctors.",
+    "problemStatement": "When a doctor is unregistered from an assignment, the change must be clear to the volunteer making it and consistent for the next person using the roster.",
+    "contributions": [
+      "Contributed doctor-related API and frontend changes for registration, editing and unregistration in the shared medical-camp application."
+    ],
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "FastAPI",
+      "PostgreSQL",
+      "Vitest",
+      "React Testing Library"
+    ],
+    "architectureSummary": "Role-based authorization governs patient status transitions and doctor registration, editing and unregistration. The updated roster is the outcome of an assignment change. Analytics must still account for earlier consultations by unregistered doctors.",
+    "architectureLayers": [
+      {
+        "label": "Volunteer interface",
+        "name": "React",
+        "detail": "TypeScript and Vite frontend shows camp and doctor views."
+      },
+      {
+        "label": "Shared service",
+        "name": "FastAPI",
+        "detail": "Coordinates doctor registration and assignments."
+      },
+      {
+        "label": "Persistence",
+        "name": "PostgreSQL",
+        "detail": "Stores records for medical-camp workflows."
+      }
+    ],
+    "testing": [
+      "Used Vitest and React Testing Library for frontend testing, including the doctor-unregistration workflow."
+    ],
+    "links": [
+      {
+        "label": "Frontend repository",
+        "href": "https://code.swecha.org/healthcare/medical-camp/ehrs-frontend-vite",
+        "kind": "repository"
+      },
+      {
+        "label": "Backend repository",
+        "href": "https://code.swecha.org/healthcare/medical-camp/ehrs-fastapi",
+        "kind": "repository"
+      }
+    ],
+    "flows": [
+      {
+        "label": "Medical-camp application",
+        "steps": ["React", "FastAPI", "PostgreSQL"]
+      }
+    ]
+  },
+  {
+    "id": "scheme-saathi",
+    "order": 3,
+    "title": "Scheme Saathi",
+    "category": "Conversational AI",
+    "summary": "A Telugu-first Telegram assistant for discovering government schemes and their requirements.",
+    "overview": "Scheme Saathi guides small-business owners through scheme discovery, eligibility questions and document requirements using a Telugu-first Telegram conversation.",
+    "problemStatement": "Scheme information and application requirements can be difficult to navigate; the assistant makes that information available through a conversational interface.",
+    "contributions": [
+      "Built the Telugu-first Telegram bot for scheme discovery and eligibility questions."
+    ],
+    "technologies": [
+      "Python",
+      "Telegram Bot API",
+      "nanobot",
+      "Ollama",
+      "gemma:2b",
+      "JSON"
+    ],
+    "architectureSummary": "The Python assistant uses structured JSON scheme records for lookup. The nanobot framework coordinates the conversation with gemma:2b served by Ollama.",
+    "architectureLayers": [
+      {
+        "label": "User",
+        "name": "Telegram",
+        "detail": "A conversational interface for asking about schemes."
+      },
+      {
+        "label": "Bot",
+        "name": "Python",
+        "detail": "The bot receives messages and connects them to the assistant."
+      },
+      {
+        "label": "Agent",
+        "name": "nanobot",
+        "detail": "Coordinates the assistant’s conversation."
+      },
+      {
+        "label": "Language model",
+        "name": "Ollama · gemma:2b",
+        "detail": "A locally hosted model handles natural-language interaction."
+      },
+      {
+        "label": "Scheme data",
+        "name": "JSON",
+        "detail": "Structured scheme information supports lookup and guidance."
+      }
+    ],
+    "demonstrations": [
+      {
+        "label": "Open Scheme Saathi on Telegram",
+        "href": "https://t.me/scheme_saathi_bot"
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/Mukthanand21/Scheme-Saathi",
+        "kind": "repository"
+      }
+    ],
+    "flows": [
+      {
+        "label": "Telegram conversation",
+        "steps": ["Telegram", "Python", "nanobot"]
+      },
+      {
+        "label": "Language generation",
+        "steps": ["nanobot", "Ollama · gemma:2b"]
+      },
+      {
+        "label": "Scheme lookup",
+        "steps": ["Python", "JSON"]
+      }
+    ]
+  },
+  {
+    "id": "faqsense",
+    "order": 4,
+    "title": "FAQSense",
+    "category": "Applied AI · hackathon project",
+    "summary": "A document-grounded FAQ assistant built with embeddings, FAISS, Streamlit and an LLM.",
+    "overview": "FAQSense accepts FAQ documents and uses semantic retrieval to find relevant answers. The application was built around uploaded content rather than a fixed question catalogue.",
+    "problemStatement": "Users need answers grounded in the FAQ material they provide, with retrieval connecting a question to relevant source content.",
+    "contributions": [
+      "Worked on document ingestion and embedding generation for the FAISS index.",
+      "Connected Streamlit questions to semantic retrieval and passed retrieved FAQ context to the Groq LLM."
+    ],
+    "technologies": [
+      "Python",
+      "Sentence-Transformers",
+      "FAISS",
+      "Streamlit",
+      "Groq API"
+    ],
+    "architectureSummary": "The documented pipeline accepts FAQ files, creates embeddings, retrieves relevant content with FAISS and uses the Groq API for answer generation.",
+    "architectureLayers": [
+      {
+        "label": "Interface",
+        "name": "Streamlit",
+        "detail": "Users upload FAQ documents and submit questions."
+      },
+      {
+        "label": "Embeddings",
+        "name": "Sentence-Transformers",
+        "detail": "Embeds FAQ content and questions for semantic search."
+      },
+      {
+        "label": "Retrieval",
+        "name": "FAISS",
+        "detail": "Finds relevant FAQ text with vector search."
+      },
+      {
+        "label": "Context",
+        "name": "Retrieved FAQ content",
+        "detail": "Passes matching FAQ text to answer generation."
+      },
+      {
+        "label": "Generation",
+        "name": "Groq API",
+        "detail": "Generates answers from retrieved context."
+      },
+      {
+        "label": "Ingestion",
+        "name": "FAQ documents",
+        "detail": "Uploaded FAQ source text."
+      },
+      {
+        "label": "Input",
+        "name": "User question",
+        "detail": "Question about uploaded FAQs."
+      },
+      {
+        "label": "Output",
+        "name": "Answer",
+        "detail": "Answer shown in Streamlit."
+      }
+    ],
+    "demonstrations": [
+      {
+        "label": "Open the FAQSense app",
+        "href": "https://faqsense.streamlit.app/"
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/Mukthanand21/FAQSense",
+        "kind": "repository"
+      }
+    ],
+    "architectureHeading": "Retrieval workflows",
+    "flows": [
+      {
+        "label": "Index uploaded documents",
+        "steps": ["FAQ documents", "Sentence-Transformers", "FAISS"]
+      },
+      {
+        "label": "Answer a question",
+        "steps": [
+          "User question",
+          "Sentence-Transformers",
+          "FAISS",
+          "Retrieved FAQ content",
+          "Groq API",
+          "Answer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mediflow-ai",
+    "order": 5,
+    "title": "MediFlow.ai",
+    "category": "Academic full-stack project",
+    "summary": "A pharmacy workspace for tracking medicines, recording sales and planning stock.",
+    "overview": "A medicine can be on the shelf and still be too close to expiry to count on. Stock planning needs the inventory record, its expiry date and the sales history together.",
+    "problemStatement": "How much stock is available, what is nearing expiry, and what might the pharmacy need next?",
+    "contributions": [
+      "Implemented authentication and medicine CRUD through a React interface and Flask REST APIs.",
+      "Connected sales and expiry records to inventory summaries using SQLAlchemy and PostgreSQL.",
+      "Integrated linear regression for stock prediction alongside the inventory workflow."
+    ],
+    "technologies": [
+      "React.js",
+      "Tailwind CSS",
+      "ShadCN/UI",
+      "Python",
+      "Flask",
+      "REST APIs",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "Linear Regression",
+      "Postman"
+    ],
+    "architectureSummary": "Flask uses SQLAlchemy for database operations. Stock prediction is a separate linear regression component.",
+    "architectureLayers": [
+      {
+        "label": "Client",
+        "name": "React.js",
+        "detail": "Tracks medicines, sales and inventory summaries."
+      },
+      {
+        "label": "REST API",
+        "name": "Flask",
+        "detail": "Handles authentication, medicine CRUD and stock predictions."
+      },
+      {
+        "label": "Prediction",
+        "name": "Linear Regression",
+        "detail": "Estimates inventory needs."
+      },
+      {
+        "label": "Persistence",
+        "name": "PostgreSQL",
+        "detail": "Stores users, medicines, suppliers, sales and expiry records."
+      },
+      {
+        "label": "ORM",
+        "name": "SQLAlchemy",
+        "detail": "Maps pharmacy records to relational tables."
+      }
+    ],
+    "architectureDecisions": [
+      {
+        "decision": "Earlier implementation",
+        "rationale": "Java 21 and Spring Boot with an H2 database."
+      },
+      {
+        "decision": "Current implementation",
+        "rationale": "Python and Flask with SQLAlchemy and PostgreSQL."
+      }
+    ],
+    "decisionsHeading": "Implementation History",
+    "testing": ["Used Postman to validate REST API requests and responses."],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/Mukthanand21/MediFlow.ai",
+        "kind": "repository"
+      }
+    ],
+    "flows": [
+      {
+        "label": "Read and update pharmacy records",
+        "steps": ["React.js", "Flask", "SQLAlchemy", "PostgreSQL"]
+      },
+      {
+        "label": "Request a stock prediction",
+        "steps": ["Flask", "Linear Regression"]
+      }
+    ]
+  },
+  {
+    "id": "manim-templates",
+    "order": 6,
+    "title": "Manim Templates",
+    "category": "Education technology",
+    "summary": "Reusable Manim scenes support mathematics lessons on fractions, exponents and geometry.",
+    "overview": "The Manim Templates repository provides reusable Python scenes for creating mathematics animations. The Skillbanc work applied those templates to nine lessons and shared revisions through GitHub pull requests.",
+    "contributions": [
+      "Built reusable Python and Manim scenes across nine lessons covering fractions, exponents and geometric constructions.",
+      "Adapted animation inputs for curriculum review and shared revisions through GitHub pull requests."
+    ],
+    "technologies": ["Python", "Manim"],
+    "architectureSummary": "Python lesson inputs are composed with reusable Manim scenes, which render the geometric and mathematical animations.",
+    "architectureLayers": [
+      {
+        "label": "Lesson content",
+        "name": "Mathematics inputs",
+        "detail": "Lesson content is adapted for review and animation."
+      },
+      {
+        "label": "Reusable scenes",
+        "name": "Python · Manim",
+        "detail": "Reusable Manim scenes render lesson concepts."
+      },
+      {
+        "label": "Output",
+        "name": "Rendered animation",
+        "detail": "Renders lesson scenes as animation."
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub repository",
+        "href": "https://github.com/Skillbanc/manim-templates",
+        "kind": "repository"
+      }
+    ],
+    "architectureHeading": "Rendering Workflow",
+    "flows": [
+      {
+        "label": "Render a lesson",
+        "steps": ["Mathematics inputs", "Python · Manim", "Rendered animation"]
+      }
+    ]
+  }
+]

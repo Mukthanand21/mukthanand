@@ -80,3 +80,21 @@ Verification: `npm run check`, `npm run lint`, `npm test` (2 tests),
 passed. The focused banner assertions passed in desktop and mobile Chromium
 (4 tests). Whole-app `npm run format:check` still flags the existing
 `public/skills/licenses/SIMPLE-ICONS-LICENSE.md`; the license was not changed.
+
+## Project detail polish · 2026-12-15
+
+The Ask Your Corpus case study expands “Bring Your Own Key (BYOK)” on first
+use. Swecha eHRS lists Vitest and React Testing Library in its stack, and
+MediFlow.ai labels its decision section “Implementation History.” Architecture
+card descriptions are more concise on narrow screens, and the demonstration
+section uses the neutral heading “Demo.”
+
+The default browser-test command now reserves an available loopback port and
+passes it consistently to Playwright workers, avoiding collisions with a
+running preview. The runner still builds and serves the production output for
+desktop and mobile tests.
+
+Verification: formatting, lint, Astro/TypeScript checks, unit tests (5),
+production build (10 static pages) and desktop/mobile Playwright tests (52)
+passed. The production preview used the runner-assigned port; the existing
+development server on port 4321 was left unchanged.

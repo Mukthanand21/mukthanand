@@ -1,0 +1,138 @@
+---
+interface Props {
+  name: string;
+  home?: string;
+}
+const { name, home = "" } = Astro.props;
+---
+
+<script is:inline>
+  document.documentElement.classList.add("js");
+</script>
+<header id="top">
+  <a
+    class="brand"
+    href={home || "#main"}
+    aria-label={name + (home ? ", home" : ", introduction")}
+  >
+    Mukthanand
+  </a>
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-label="Open navigation"
+    aria-controls="primary-navigation"
+    aria-expanded="false"
+    hidden
+  >
+    <span class="menu-icon" aria-hidden="true"></span>
+  </button>
+  <nav id="primary-navigation" aria-label="Primary">
+    <a class="mobile-only" href={home + "#main"}>
+      Home
+    </a>
+    <a href={home + "#selected-work"}>Work</a>
+    <a href={home + "#capabilities-title"}>Skills</a>
+    <a href={home + "#experience-title"}>Experience</a>
+    <a class="mobile-only" href={home + "#about-me"}>
+      About
+    </a>
+    <a class="mobile-only" href={home + "#education"}>
+      Education
+    </a>
+    <a class="mobile-only" href={home + "#contact"}>
+      Contact
+    </a>
+  </nav>
+  <a class="desk" href={home + "#contact"}>
+    Get in touch ↗
+  </a>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>("header#top");
+  const menuButton = header?.querySelector<HTMLButtonElement>(".menu-toggle");
+  const navigation = header?.querySelector<HTMLElement>("#primary-navigation");
+
+  if (!header || !menuButton || !navigation) {
+    throw new Error("The primary navigation controls are missing.");
+  }
+
+  function setupMobileNavigation(
+    header: HTMLElement,
+    menuButton: HTMLButtonElement,
+    navigation: HTMLElement,
+  ) {
+    const mobile = window.matchMedia("(max-width: 800px)");
+
+    function setExpanded(expanded: boolean) {
+      menuButton.setAttribute("aria-expanded", String(expanded));
+      menuButton.setAttribute(
+        "aria-label",
+        expanded ? "Close navigation" : "Open navigation",
+      );
+      navigation.hidden = mobile.matches && !expanded;
+    }
+
+    function syncViewport() {
+      header.toggleAttribute("data-mobile-menu-ready", mobile.matches);
+      menuButton.hidden = !mobile.matches;
+      if (!mobile.matches) setExpanded(false);
+      else
+        navigation.hidden = menuButton.getAttribute("aria-expanded") !== "true";
+    }
+
+    menuButton.addEventListener("click", () => {
+      setExpanded(menuButton.getAttribute("aria-expanded") !== "true");
+    });
+
+    navigation.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        setExpanded(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (
+        event.key === "Escape" &&
+        menuButton.getAttribute("aria-expanded") === "true"
+      ) {
+        setExpanded(false);
+        menuButton.focus();
+      }
+    });
+
+    mobile.addEventListener("change", syncViewport);
+    syncViewport();
+  }
+
+  setupMobileNavigation(header, menuButton, navigation);
+</script>
+<style>
+  header {
+    position: relative;
+  }
+  header .desk {
+    border: 1px solid #c5c7b1;
+    border-radius: 2rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 550;
+  }
+  header nav a {
+    position: relative;
+  }
+  header nav a::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--oxide);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  header nav a:is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+  }
+</style>

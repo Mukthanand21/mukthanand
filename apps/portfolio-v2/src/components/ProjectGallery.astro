@@ -1,7 +1,21 @@
 ---
-const projects = [
+import ProjectPreview from "./ProjectPreview.astro";
+import type { ProjectPreviewId } from "../data/project-previews";
+
+const projects: Array<{
+  id: string;
+  previewId: ProjectPreviewId;
+  name: string;
+  group: string;
+  tools: string;
+  summary: string;
+  url: string;
+  link: string;
+  detailUrl: string;
+}> = [
   {
     id: "ask-your-corpus",
+    previewId: "ask-your-corpus",
     name: "Ask Your Corpus",
     group: "ai",
     tools: "PostgreSQL · pg_trgm",
@@ -9,9 +23,11 @@ const projects = [
       "I connected hybrid document retrieval to the reader. Word and trigram matches help surface passages even when spelling varies.",
     url: "https://code.swecha.org/corpus/corpus-client-app",
     link: "Client repository",
+    detailUrl: "/projects/ask-your-corpus/",
   },
   {
     id: "swecha-ehrs",
+    previewId: "swecha-ehrs",
     name: "Swecha eHRS",
     group: "applications",
     tools: "React · TypeScript",
@@ -19,9 +35,11 @@ const projects = [
       "I contributed interface changes and unit tests for doctor unregistration in a shared medical-camp application.",
     url: "https://code.swecha.org/healthcare/medical-camp/ehrs-frontend-vite",
     link: "Frontend source",
+    detailUrl: "/projects/swecha-ehrs/",
   },
   {
     id: "scheme-saathi",
+    previewId: "scheme-saathi",
     name: "Scheme Saathi",
     group: "ai",
     tools: "Python · Telegram",
@@ -29,9 +47,11 @@ const projects = [
       "A Telugu-first assistant for small business owners navigating government schemes and eligibility.",
     url: "https://t.me/scheme_saathi_bot",
     link: "Telegram bot",
+    detailUrl: "/projects/scheme-saathi/",
   },
   {
     id: "faqsense",
+    previewId: "faqsense",
     name: "FAQSense",
     group: "ai",
     tools: "FAISS · Streamlit",
@@ -39,9 +59,11 @@ const projects = [
       "A semantic FAQ assistant that retrieves related entries as context for answer generation.",
     url: "https://faqsense.streamlit.app/",
     link: "Streamlit app",
+    detailUrl: "/projects/faqsense/",
   },
   {
     id: "mediflow",
+    previewId: "mediflow",
     name: "MediFlow.ai",
     group: "applications",
     tools: "Flask · PostgreSQL",
@@ -49,9 +71,11 @@ const projects = [
       "A pharmacy management project connecting inventory, sales and stock planning.",
     url: "https://github.com/Mukthanand21/MediFlow.ai",
     link: "Repository",
+    detailUrl: "/projects/mediflow-ai/",
   },
   {
     id: "manim",
+    previewId: "manim",
     name: "Manim Templates",
     group: "applications",
     tools: "Python · Manim",
@@ -59,6 +83,7 @@ const projects = [
       "At Skillbanc I contributed reusable animation scenes for school mathematics.",
     url: "https://github.com/Skillbanc/manim-templates",
     link: "Upstream templates",
+    detailUrl: "/projects/manim-templates/",
   },
 ];
 ---
@@ -83,117 +108,39 @@ const projects = [
       ))}
     </fieldset>
   </div>
-  <p class="note">Project previews use illustrative data.</p>
+  <p class="note">
+    Project previews are illustrative, not product screenshots.
+  </p>
   <div class="wall">
-    {projects.map(({ id, name, group, tools, summary, url, link }) => (
-      <article id={id} class={group}>
-        <div class="preview">
-          {id === "mediflow" && (
-            <div class="ledger">
-              <strong>Stock register</strong>
-              <table>
-                <thead>
-                  <tr>
-                    <th>Medicine</th>
-                    <th>Opening</th>
-                    <th>Sold</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Sample A</td>
-                    <td>24</td>
-                    <td>6</td>
-                  </tr>
-                  <tr>
-                    <td>Sample B</td>
-                    <td>32</td>
-                    <td>4</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          )}
-          {id === "scheme-saathi" && (
-            <div class="chat">
-              <div class="voice">
-                <svg viewBox="0 0 150 40" aria-hidden="true">
-                  {[
-                    9, 20, 12, 26, 34, 20, 12, 29, 16, 38, 24, 10, 16, 26, 32,
-                    15, 7, 12, 5,
-                  ].map((h, i) => (
-                    <path
-                      d={`M${6 + i * 7} ${20 - h / 2}v${h}`}
-                      stroke="currentColor"
-                      stroke-width="3.5"
-                      stroke-linecap="round"
-                    />
-                  ))}
-                </svg>
-              </div>
-              <span>Which documents do I need?</span>
-            </div>
-          )}
-          {id === "swecha-ehrs" && (
-            <div class="roster">
-              <fieldset>
-                <legend>Doctor A’s shift</legend>
-                <label>
-                  <input type="radio" name="shift" checked /> On duty
-                </label>
-                <label>
-                  <input class="off-duty" type="radio" name="shift" /> Ended
-                </label>
-              </fieldset>
-              <small>Available for assignment</small>
-              <ul>
-                <li class="doctor-a">Doctor A</li>
-                <li>Doctor B</li>
-              </ul>
-            </div>
-          )}
-          {id === "manim" && (
-            <svg class="geometry" viewBox="0 0 265 112" aria-hidden="true">
-              <g stroke="#4a5147" stroke-width="1.6">
-                <circle cx="66" cy="56" r="40" fill="#fcf3d3" />
-                <path d="M66 56V16a40 40 0 0 1 40 40Z" fill="#ce7949" />
-                <path d="M26 56h80M66 56v40m54-40h26" fill="none" />
-                <rect x="160" y="36" width="84" height="40" fill="#fcf3d3" />
-                <path d="M160 36h21v40h-21z" fill="#ce7949" />
-                <path d="M202 36v40m21-40v40" />
-              </g>
-            </svg>
-          )}
-          {id === "ask-your-corpus" && (
-            <div class="passage">
-              <small>Search · millet varities</small>
-              <p>
-                The seed bank keeps <mark>millet varieties</mark> in labelled
-                jars.
-              </p>
-            </div>
-          )}
-          {id === "faqsense" && (
-            <div class="faq">
-              <strong>Where are the notes?</strong>
-              <span>Matched FAQ entry</span>
-              <p>In the shared project folder.</p>
-            </div>
-          )}
-        </div>
-        <small class="tools">{tools}</small>
-        <h3>{name}</h3>
-        <p class="summary">{summary}</p>
-        <div class="links">
-          <a href={url}>{link} ↗</a>
-          {id === "swecha-ehrs" && (
-            <a href="https://code.swecha.org/healthcare/medical-camp/ehrs-fastapi">
-              Backend ↗
-            </a>
-          )}
-        </div>
-      </article>
-    ))}
+    {projects.map(
+      ({
+        id,
+        previewId,
+        name,
+        group,
+        tools,
+        summary,
+        url,
+        link,
+        detailUrl,
+      }) => (
+        <article id={id} class={group}>
+          <ProjectPreview projectId={previewId} />
+          <small class="tools">{tools}</small>
+          <h3>{name}</h3>
+          <p class="summary">{summary}</p>
+          <div class="links">
+            {detailUrl && <a href={detailUrl}>Case study ↗</a>}
+            <a href={url}>{link} ↗</a>
+            {id === "swecha-ehrs" && (
+              <a href="https://code.swecha.org/healthcare/medical-camp/ehrs-fastapi">
+                Backend ↗
+              </a>
+            )}
+          </div>
+        </article>
+      ),
+    )}
   </div>
 </section>
 <style>
@@ -256,8 +203,7 @@ const projects = [
     outline: 3px solid var(--oxide);
   }
   .note,
-  .tools,
-  .preview small {
+  .tools {
     font: 0.71rem/1.5 var(--mono);
   }
   .note {
@@ -277,52 +223,6 @@ const projects = [
     display: flex;
     flex-direction: column;
     min-width: 0;
-  }
-  .preview {
-    display: grid;
-    place-items: center;
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    min-height: 10rem;
-    padding: 0.8rem;
-    border-radius: 0.6rem;
-    background: #d5ddce;
-  }
-  .preview::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: repeating-linear-gradient(
-      120deg,
-      transparent 0 7px,
-      #fff4 7px 8px
-    );
-  }
-  .ledger,
-  .passage,
-  .roster,
-  .faq {
-    width: min(100%, 15rem);
-    background: #fffaf0;
-    padding: 0.7rem 1rem;
-    box-shadow: 3px 5px 0 #25271b28;
-    border: 1px solid #39413540;
-    border-radius: 0.35rem;
-  }
-  .ledger {
-    transform: rotate(-3deg);
-  }
-  .ledger table {
-    width: 100%;
-    border-collapse: collapse;
-    font: 0.7rem/1.8 var(--mono);
-    text-align: left;
-  }
-  .ledger th,
-  .ledger td {
-    border-top: 1px solid #d6cebb;
   }
   .tools {
     margin: 0.8rem 0 0.35rem;
@@ -351,112 +251,6 @@ const projects = [
     font-size: 0.83rem;
     font-weight: 600;
   }
-  #scheme-saathi .preview {
-    background: #e7b495;
-  }
-  .voice {
-    background: #743f32;
-    color: #ffe6c5;
-    border-radius: 1rem 1rem 1rem 0.2rem;
-    width: 65%;
-    padding: 0.5rem 0.7rem;
-    transform: rotate(-4deg);
-  }
-  .voice svg {
-    display: block;
-  }
-  .chat span {
-    display: block;
-    margin: 0.55rem 0 0 1rem;
-    background: #fff9e9;
-    padding: 0.5rem 0.75rem;
-    border-radius: 0.75rem 0.75rem 0.15rem 0.75rem;
-    font-size: 0.82rem;
-  }
-  .roster {
-    color: #263e3d;
-  }
-  .roster fieldset {
-    border: 0;
-    padding: 0;
-    margin: 0;
-  }
-  .roster legend,
-  .faq strong,
-  .ledger strong {
-    font-size: 0.95rem;
-    font-weight: 600;
-  }
-  .roster label {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    gap: 0.2rem;
-    font-size: 0.77rem;
-  }
-  .roster input {
-    accent-color: var(--pine);
-  }
-  .roster ul {
-    display: flex;
-    gap: 0.4rem;
-    list-style: none;
-    margin: 0.2rem 0 0;
-    padding: 0;
-  }
-  .roster li {
-    font-size: 0.72rem;
-    border-radius: 1rem;
-    background: #d9e4cd;
-    padding: 0.1rem 0.55rem;
-  }
-  .roster:has(.off-duty:checked) .doctor-a {
-    display: none;
-  }
-  #swecha-ehrs .preview {
-    background: #a6c5bf;
-  }
-  #manim .preview {
-    background: #d9c48e;
-  }
-  .geometry {
-    width: 90%;
-    max-width: 16rem;
-  }
-  #ask-your-corpus .preview {
-    background: #b9c4a5;
-  }
-  .passage {
-    transform: rotate(2deg);
-  }
-  .passage p {
-    font: italic 1.2rem/1.3 var(--serif);
-    margin-top: 0.5rem;
-  }
-  mark {
-    background: #f0ce87;
-  }
-  #faqsense .preview {
-    background: #afc2cc;
-  }
-  .faq span {
-    display: block;
-    color: #52615c;
-    font: 0.65rem var(--mono);
-    margin: 0.7rem 0 0.25rem;
-  }
-  .faq p {
-    font-size: 0.85rem;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .preview > :first-child {
-      transition: translate 0.2s ease-out;
-    }
-    article:hover .preview > :first-child,
-    article:focus-within .preview > :first-child {
-      translate: 0 -2px;
-    }
-  }
   @media (max-width: 900px) {
     .wall {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -466,9 +260,6 @@ const projects = [
     .wall {
       grid-template-columns: 1fr;
       gap: 1.2rem;
-    }
-    .preview {
-      min-height: 9.5rem;
     }
     .head label {
       min-height: 44px;

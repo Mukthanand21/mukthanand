@@ -258,6 +258,10 @@ nav a {
     display: none;
   }
 
+  html.js body > .shell > header:not([data-mobile-menu-ready]) nav {
+    display: none;
+  }
+
   .menu-toggle:not([hidden]) {
     display: inline-flex;
   }

@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PharmacyInventoryIllustration from "../../components/PharmacyInventoryIllustration.astro";
+import ProjectDetail from "../../components/ProjectDetail.astro";
+import ProjectPreview from "../../components/ProjectPreview.astro";
+import { projectPreviewBySlug } from "../../data/project-previews";
+import { getCollection } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  previousProject: CollectionEntry<"projects"> | null;
+  nextProject: CollectionEntry<"projects"> | null;
+  previewId: NonNullable<ReturnType<typeof projectPreviewBySlug.get>>;
+}
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects")).sort(
+    (first, second) => first.data.order - second.data.order,
+  );
+
+  return projects.map((project, index) => {
+    const previewId = projectPreviewBySlug.get(project.id);
+    if (!previewId) {
+      throw new Error(
+        `Missing project preview configuration for "${project.id}".`,
+      );
+    }
+
+    return {
+      params: { slug: project.id },
+      props: {
+        project,
+        previousProject: index > 0 ? (projects[index - 1] ?? null) : null,
+        nextProject: projects[index + 1] ?? null,
+        previewId,
+      },
+    };
+  });
+}
+
+const { project, previousProject, nextProject, previewId } = Astro.props;
+---
+
+<ProjectDetail {project} {previousProject} {nextProject}>
+  {project.id === "mediflow-ai" && (
+    <PharmacyInventoryIllustration slot="preview" />
+  )}
+  {project.id !== "mediflow-ai" && (
+    <ProjectPreview slot="preview" projectId={previewId} variant="detail" />
+  )}
+</ProjectDetail>
