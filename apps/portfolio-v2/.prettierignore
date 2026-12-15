@@ -6,3 +6,4 @@ test-results
 playwright-report
 package-lock.json
 public/fonts
+public/skills/licenses/SIMPLE-ICONS-LICENSE.md

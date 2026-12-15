@@ -28,25 +28,64 @@ const { name, home = "" } = Astro.props;
     <span class="menu-icon" aria-hidden="true"></span>
   </button>
   <nav id="primary-navigation" aria-label="Primary">
-    <a class="mobile-only" href={home + "#main"}>
+    <a class="mobile-only" data-nav="main" href={home + "#main"}>
       Home
     </a>
-    <a href={home + "#selected-work"}>Work</a>
-    <a href={home + "#capabilities-title"}>Skills</a>
-    <a href={home + "#experience-title"}>Experience</a>
-    <a class="mobile-only" href={home + "#about-me"}>
+    <a
+      href={home + "#selected-work"}
+      data-nav="work"
+      aria-current={home ? "location" : undefined}
+    >
+      Work
+    </a>
+    <a href={home + "#capabilities-title"} data-nav="skills">
+      Skills
+    </a>
+    <a href={home + "#experience-title"} data-nav="experience">
+      Experience
+    </a>
+    <a class="mobile-only" data-nav="about" href={home + "#about-me"}>
       About
     </a>
-    <a class="mobile-only" href={home + "#education"}>
+    <a class="mobile-only" data-nav="education" href={home + "#education"}>
       Education
     </a>
-    <a class="mobile-only" href={home + "#contact"}>
+    <a class="mobile-only" data-nav="contact" href={home + "#contact"}>
       Contact
     </a>
   </nav>
   <a class="desk" href={home + "#contact"}>
     Get in touch ↗
   </a>
+  <dialog aria-label="Site menu">
+    <div class="menu-head">
+      <span class="menu-name">Mukthanand</span>
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="Close navigation"
+        aria-expanded="true"
+        aria-controls="primary-navigation"
+        autofocus
+      >
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="menu-body">
+      <div class="socials">
+        <a href="https://github.com/Mukthanand21">GitHub ↗</a>
+        <a href="https://linkedin.com/in/mukthanand21">LinkedIn ↗</a>
+        <button class="bot" type="button" aria-label="Wave to the robot">
+          <img
+            src="/illustrations/robot-float.png"
+            alt=""
+            width="91"
+            height="116"
+          />
+        </button>
+      </div>
+    </div>
+  </dialog>
 </header>
 <script>
   const header = document.querySelector<HTMLElement>("header#top");
@@ -64,43 +103,97 @@ const { name, home = "" } = Astro.props;
   ) {
     const mobile = window.matchMedia("(max-width: 800px)");
 
-    function setExpanded(expanded: boolean) {
-      menuButton.setAttribute("aria-expanded", String(expanded));
-      menuButton.setAttribute(
-        "aria-label",
-        expanded ? "Close navigation" : "Open navigation",
-      );
-      navigation.hidden = mobile.matches && !expanded;
+    const dialog = header.querySelector("dialog")!;
+    const body = dialog.querySelector(".menu-body")!;
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const desktopCurrent = navigation.querySelector("[aria-current]");
+    const links = Array.from(navigation.querySelectorAll("a"));
+    let exit: Animation | undefined;
+    function closeMenu() {
+      exit?.cancel();
+      exit = undefined;
+      dialog.removeAttribute("data-closing");
+      dialog.close();
+      menuButton.setAttribute("aria-expanded", "false");
     }
-
+    function dismiss(animate = false) {
+      if (!dialog.open) return;
+      if (!animate || !motion.matches) return closeMenu();
+      if (exit) return;
+      dialog.setAttribute("data-closing", "");
+      // Start from the current position even if the entrance is unfinished.
+      exit = dialog.animate([{ opacity: 0, transform: "translateY(-16px)" }], {
+        duration: 120,
+        easing: "ease-in",
+        fill: "forwards",
+      });
+      exit.onfinish = closeMenu;
+    }
     function syncViewport() {
       header.toggleAttribute("data-mobile-menu-ready", mobile.matches);
       menuButton.hidden = !mobile.matches;
-      if (!mobile.matches) setExpanded(false);
-      else
-        navigation.hidden = menuButton.getAttribute("aria-expanded") !== "true";
+      if (mobile.matches) {
+        body.prepend(navigation);
+        navigation.hidden = false;
+      } else {
+        dismiss();
+        menuButton.after(navigation);
+        navigation.hidden = false;
+        links.forEach((link) => link.removeAttribute("aria-current"));
+        desktopCurrent?.setAttribute("aria-current", "location");
+      }
     }
-
     menuButton.addEventListener("click", () => {
-      setExpanded(menuButton.getAttribute("aria-expanded") !== "true");
+      const active =
+        links.find(
+          (link) =>
+            link.pathname === location.pathname && link.hash === location.hash,
+        ) ??
+        links.find((link) => link.pathname === location.pathname) ??
+        links[1];
+      links.forEach((link, index) => {
+        link.style.setProperty("--order", String(index));
+        if (link === active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      menuButton.setAttribute("aria-expanded", "true");
+      dialog.showModal();
+      body.scrollTop = 0;
     });
 
-    navigation.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest("a")) {
-        setExpanded(false);
-      }
+    dialog.addEventListener("cancel", (event) => {
+      event.preventDefault();
+      dismiss(true);
     });
-
-    document.addEventListener("keydown", (event) => {
+    dialog
+      .querySelector(".menu-toggle")!
+      .addEventListener("click", () => dismiss(true));
+    dialog.addEventListener("click", (event) => {
       if (
-        event.key === "Escape" &&
-        menuButton.getAttribute("aria-expanded") === "true"
+        event.target === dialog &&
+        event.clientY >= dialog.getBoundingClientRect().bottom
       ) {
-        setExpanded(false);
-        menuButton.focus();
+        dismiss(true);
+        return;
       }
+      if (event.target instanceof Element && event.target.closest("a"))
+        dismiss();
     });
-
+    const bot = dialog.querySelector(".bot")!;
+    bot.addEventListener("click", () => {
+      if (motion.matches)
+        bot.animate(
+          {
+            transform: [
+              "rotate(0)",
+              "translateY(-10px) rotate(-15deg)",
+              "rotate(12deg)",
+              "rotate(0)",
+            ],
+          },
+          { duration: 580 },
+        );
+    });
     mobile.addEventListener("change", syncViewport);
     syncViewport();
   }
@@ -131,8 +224,220 @@ const { name, home = "" } = Astro.props;
     background: var(--oxide);
     transform: scaleX(0);
     transform-origin: left;
+    transition: transform 150ms ease;
   }
-  header nav a:is(:hover, :focus-visible)::after {
+  header nav a:is(:hover, :focus-visible)::after,
+  header nav a[aria-current]::after,
+  :global(body:has(#main:target)) nav a[data-nav="main"]::after,
+  :global(body:has(#selected-work:target)) nav a[data-nav="work"]::after,
+  :global(body:has(#capabilities-title:target)) nav a[data-nav="skills"]::after,
+  :global(body:has(#experience-title:target))
+    nav
+    a[data-nav="experience"]::after,
+  :global(body:has(#about-me:target)) nav a[data-nav="about"]::after,
+  :global(body:has(#education:target)) nav a[data-nav="education"]::after,
+  :global(body:has(#contact:target)) nav a[data-nav="contact"]::after {
     transform: scaleX(1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    header nav a::after {
+      transition: none;
+    }
+  }
+
+  :global(html:has(#top dialog[open])) {
+    overflow: hidden;
+  }
+  dialog[open] {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    border: 0;
+    width: 100%;
+    max-width: none;
+    max-height: 90dvh;
+    height: fit-content;
+    border-radius: 0 0 1.25rem 1.25rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+    color: var(--ink);
+    padding: env(safe-area-inset-top) 0 0;
+  }
+  dialog::backdrop {
+    background: rgb(18 34 28 / 0.38);
+  }
+  .menu-head,
+  .menu-body {
+    padding-inline: max(5vw, 1rem);
+  }
+  .menu-name {
+    font-weight: 630;
+    letter-spacing: -0.035em;
+  }
+  .menu-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 64px;
+  }
+  .menu-body {
+    overflow: auto;
+    overscroll-behavior: contain;
+    flex: 0 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+  dialog #primary-navigation {
+    position: static;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    counter-reset: item;
+    border-top: 1px solid var(--rule);
+    flex: none;
+  }
+  dialog #primary-navigation a {
+    padding: 0;
+    border-radius: 0;
+    counter-increment: item;
+    min-height: clamp(48px, 7.25dvh, 62px);
+    border-bottom: 1px solid var(--rule);
+    font: 500 clamp(1.5rem, 6.4vw, 1.625rem)/1.15 var(--sans);
+    letter-spacing: -0.045em;
+    gap: 1.15rem;
+    color: var(--pine);
+  }
+  dialog #primary-navigation a::before {
+    content: counter(item, decimal-leading-zero);
+    color: var(--oxide);
+    font: normal 0.6875rem var(--mono);
+    letter-spacing: 0;
+  }
+  dialog #primary-navigation a::after {
+    content: "↗";
+    position: static;
+    transform: none;
+    background: none;
+    height: auto;
+    margin-left: auto;
+    font: normal 1.25rem var(--sans);
+    color: var(--muted);
+  }
+  dialog #primary-navigation a[aria-current] {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--oxide);
+  }
+  dialog #primary-navigation a[aria-current]::after {
+    color: var(--oxide);
+    content: "✦";
+  }
+  dialog #primary-navigation a[data-nav="contact"] {
+    margin-top: clamp(16px, 3dvh, 32px);
+    padding: 0 1.25rem;
+    min-height: 48px;
+    border-radius: 2rem;
+    color: var(--paper);
+    background: var(--pine);
+    font: 550 1rem var(--sans);
+    letter-spacing: -0.02em;
+  }
+  dialog #primary-navigation a[data-nav="contact"]::before {
+    display: none;
+  }
+  dialog #primary-navigation a[data-nav="contact"]::after {
+    color: inherit;
+  }
+  .socials {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+  .socials a {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .bot {
+    margin-left: auto;
+    padding: 5px;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .bot img {
+    display: block;
+    width: clamp(38px, 5.5dvh, 48px);
+    height: auto;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    dialog[open]::backdrop {
+      animation: dim 160ms ease-out;
+    }
+    dialog[data-closing]::backdrop {
+      animation: undim 120ms ease-in forwards;
+    }
+    dialog[open] {
+      animation: panel-in 200ms cubic-bezier(0.2, 0.8, 0.25, 1);
+    }
+    dialog[open] nav a {
+      animation: reveal 120ms ease-out backwards;
+      animation-delay: calc(var(--order) * 15ms);
+    }
+    dialog[open] .menu-icon {
+      animation: spin 180ms ease-out;
+    }
+    .bot img {
+      animation: bob 3s infinite ease-in-out;
+    }
+  }
+  :global(html:has(#top dialog[open]) .banner-frame *),
+  :global(html:has(#top dialog[open]) .banner-frame .details::before),
+  :global(html:has(#top dialog[open]) .banner-frame .details::after) {
+    animation-play-state: paused !important;
+  }
+  @keyframes dim {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes undim {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes panel-in {
+    from {
+      transform: translateY(-18px);
+      opacity: 0;
+    }
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes spin {
+    from {
+      transform: rotate(-90deg);
+    }
+  }
+  @keyframes bob {
+    50% {
+      transform: translateY(-5px) rotate(5deg);
+    }
   }
 </style>

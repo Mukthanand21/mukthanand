@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import ArchitectureDiagram from "./ArchitectureDiagram.astro";
 import SiteHeader from "./SiteHeader.astro";
 import { technologyIcons } from "../data/technology-icons";
 import "../styles/global.css";
@@ -20,7 +21,6 @@ const {
   contributions,
   technologies,
   architectureSummary,
-  architectureLayers,
   architectureHeading = "System architecture.",
   flows = [],
   architectureDecisions,
@@ -74,38 +74,25 @@ const {
           <section class="architecture">
             <h2>{architectureHeading}</h2>
             <figure>
-              {flows.map((flow) => (
-                <div class="flow">
-                  <h3>{flow.label}</h3>
-                  <ol aria-label={flow.label}>
-                    {flow.steps.map((name) => {
-                      const icon = technologyIcons.get(name);
-                      const node = architectureLayers.find(
-                        (layer) => layer.name === name,
-                      );
-                      return (
-                        <li>
-                          {icon && (
-                            <img
-                              src={`/skills/${icon}.svg`}
-                              width="18"
-                              height="18"
-                              alt=""
-                            />
-                          )}
-                          <strong>{name}</strong>
-                          <p>{node?.detail}</p>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </div>
-              ))}
+              <ArchitectureDiagram
+                projectId={project.id}
+                summary={architectureSummary}
+              />
               <figcaption>
                 Illustrative system architecture · based on documented project
                 information
               </figcaption>
             </figure>
+            <div class="visually-hidden">
+              <h3>Documented data flows</h3>
+              <ol>
+                {flows.map((flow) => (
+                  <li>
+                    {flow.label}: {flow.steps.join(" to ")}.
+                  </li>
+                ))}
+              </ol>
+            </div>
             {architectureSummary && <p>{architectureSummary}</p>}
           </section>
         )}
@@ -522,55 +509,6 @@ const {
   .architecture figure {
     margin: 0;
   }
-  .architecture ol {
-    margin: 0;
-    padding: 1.25rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
-    gap: 2rem;
-    background: #e5e9db;
-    border-block: 1px solid #bbc6b2;
-    list-style: none;
-  }
-  .architecture li {
-    position: relative;
-    border-top: 3px solid var(--pine);
-    padding: 0.8rem 1rem;
-    background: var(--paper);
-  }
-  .architecture li + li::before {
-    content: "→";
-    position: absolute;
-    left: -2rem;
-    width: 2rem;
-    top: 40%;
-    text-align: center;
-    color: var(--pine);
-  }
-  .architecture small {
-    font: 0.75rem var(--mono);
-    color: var(--oxide);
-  }
-  .architecture strong {
-    display: block;
-    font: 600 1.45rem/1.4 var(--sans);
-    letter-spacing: -0.045em;
-  }
-  .architecture-title {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-  }
-  .architecture-icon {
-    flex: none;
-    width: 1.35rem;
-    height: 1.35rem;
-    object-fit: contain;
-  }
-  .architecture li p {
-    font-size: 0.92rem;
-    color: var(--muted);
-  }
   .architecture figcaption {
     font: 0.73rem/1.5 var(--mono);
     color: var(--muted);
@@ -579,6 +517,17 @@ const {
   .architecture > p {
     max-width: 78ch;
   }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
   .case-content .problem {
     font: italic 1.35rem/1.35 var(--serif);
     margin: 0.7rem 0;
@@ -586,18 +535,6 @@ const {
   .case-aside {
     border-left: 1px solid var(--rule);
     padding-left: 1.4rem;
-  }
-  @media (max-width: 900px) {
-    .architecture ol {
-      grid-template-columns: 1fr;
-      gap: 1.6rem;
-    }
-    .architecture li + li::before {
-      content: "↓";
-      left: 50%;
-      top: -1.85rem;
-      width: auto;
-    }
   }
   @media (max-width: 720px) {
     .case-hero {
@@ -613,28 +550,12 @@ const {
     padding-block: 1rem;
     max-width: 74ch;
   }
-  .overview h2,
-  .flow h3 {
+  .overview h2 {
     margin: 0.5rem 0;
   }
   .overview .problem {
     font: italic 1.2rem var(--serif);
     margin-bottom: 0.5rem;
-  }
-  .flow h3 {
-    font-size: 0.95rem;
-    color: var(--pine);
-  }
-  .flow + .flow {
-    margin-top: 1rem;
-  }
-  .architecture strong {
-    font-size: 1rem;
-    overflow-wrap: anywhere;
-  }
-  .architecture li img {
-    vertical-align: middle;
-    margin-right: 0.35rem;
   }
   .technology-list {
     display: flex;
@@ -646,20 +567,5 @@ const {
   }
   .case-aside section + section {
     margin-top: 1.5rem;
-  }
-  @media (max-width: 900px) {
-    .architecture ol {
-      padding: 0.6rem;
-      gap: 1rem;
-    }
-    .architecture li {
-      padding: 0.35rem 0.65rem;
-    }
-    .architecture li + li::before {
-      top: -1.35rem;
-    }
-    .architecture li p {
-      font-size: 0.85rem;
-    }
   }
 </style>

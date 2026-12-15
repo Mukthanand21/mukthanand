@@ -9,51 +9,90 @@
     fetchpriority="high"
     decoding="async"
   />
-  <img
-    class="floating-window floating-window--terminal"
-    src="/illustrations/window-terminal.png"
-    alt=""
-    aria-hidden="true"
-    width="265"
-    height="155"
-    decoding="async"
-  />
-  <img
-    class="floating-window floating-window--build"
-    src="/illustrations/window-build.png"
-    alt=""
-    aria-hidden="true"
-    width="152"
-    height="109"
-    decoding="async"
-  />
-  <img
-    class="floating-window floating-window--plan"
-    src="/illustrations/window-plan.png"
-    alt=""
-    aria-hidden="true"
-    width="258"
-    height="159"
-    decoding="async"
-  />
-  <img
-    class="floating-window floating-window--main"
-    src="/illustrations/window-main.png"
-    alt=""
-    aria-hidden="true"
-    width="213"
-    height="118"
-    decoding="async"
-  />
-  <img
-    class="floating-robot"
-    src="/illustrations/robot-float.png"
-    alt=""
-    aria-hidden="true"
-    width="91"
-    height="116"
-    decoding="async"
-  />
+  <button
+    type="button"
+    class="card-control floating-window--terminal"
+    aria-label="Nudge terminal window"
+  >
+    <img
+      class="floating-window"
+      src="/illustrations/window-terminal.png"
+      alt=""
+      aria-hidden="true"
+      width="265"
+      height="155"
+      decoding="async"
+    />
+  </button>
+  <button
+    type="button"
+    class="card-control floating-window--build"
+    aria-label="Nudge build window"
+  >
+    <img
+      class="floating-window"
+      src="/illustrations/window-build.png"
+      alt=""
+      aria-hidden="true"
+      width="152"
+      height="109"
+      decoding="async"
+    />
+  </button>
+  <button
+    type="button"
+    class="card-control floating-window--plan"
+    aria-label="Nudge plan window"
+  >
+    <img
+      class="floating-window"
+      src="/illustrations/window-plan.png"
+      alt=""
+      aria-hidden="true"
+      width="258"
+      height="159"
+      decoding="async"
+    />
+  </button>
+  <button
+    type="button"
+    class="card-control floating-window--main"
+    aria-label="Nudge main window"
+  >
+    <img
+      class="floating-window"
+      src="/illustrations/window-main.png"
+      alt=""
+      aria-hidden="true"
+      width="213"
+      height="118"
+      decoding="async"
+    />
+  </button>
+  <button type="button" class="companion" aria-label="Wake the robot">
+    <span class="face">
+      <img
+        class="floating-robot"
+        src="/illustrations/robot-float.png"
+        alt=""
+        aria-hidden="true"
+        width="91"
+        height="116"
+        decoding="async"
+      />
+      <span class="details"></span>
+    </span>
+  </button>
+  <button
+    type="button"
+    class="suit-control"
+    aria-label="Nudge the astronaut"
+  ></button>
+  <button
+    type="button"
+    class="light-control"
+    aria-label="Light up the laptop"
+  ></button>
   <svg
     class="banner-motion"
     viewBox="0 0 1200 540"
@@ -66,15 +105,66 @@
         <stop stop-color="#ffe49a" stop-opacity=".62" />
         <stop offset="1" stop-color="#f6c95f" stop-opacity="0" />
       </radialGradient>
+      <!-- Outline in original artwork coordinates. -->
+      <path
+        id="suit"
+        d="M584 198 C559 157 592 119 627 119 C687 118 705 201 644 218 L651 238 650 244 664 262 678 238 754 245 729 291 700 288 664 302 Q653 304 646 294 L640 286 Q637 308 626 318 L641 354 Q642 360 638 369 L615 414 C606 431 578 421 584 401 L602 359 585 325 579 323 495 373 C476 380 463 355 479 343 L551 296 Q529 292 531 279 L545 225 531 217 508 172 C500 155 524 139 534 156 L554 193 Z"
+      />
+      <clipPath id="suit-clip">
+        <use href="#suit" />
+      </clipPath>
+      <pattern
+        id="space-patch"
+        patternUnits="userSpaceOnUse"
+        width="1200"
+        height="540"
+      >
+        <image
+          href="/illustrations/adrift-underlay.webp"
+          x="450"
+          y="100"
+          width="320"
+          height="340"
+        />
+      </pattern>
     </defs>
-    <ellipse
-      class="laptop-bloom"
-      cx="701"
-      cy="263"
-      rx="66"
-      ry="52"
-      fill="url(#laptop-glow)"
-    />
+    <g class="patch">
+      <use
+        href="#suit"
+        fill="url(#space-patch)"
+        stroke="url(#space-patch)"
+        stroke-width="3"
+      />
+      <path
+        d="M486 378 Q491 319 546 283"
+        stroke="url(#space-patch)"
+        fill="none"
+        stroke-width="13"
+      />
+      <path
+        class="tether"
+        d="M486 378 Q491 319 546 283"
+        fill="none"
+        stroke="#e77960"
+        stroke-width="5"
+      />
+    </g>
+    <g class="pilot">
+      <image
+        href="/illustrations/adrift-tech-v2-clean.webp"
+        width="1200"
+        height="540"
+        clip-path="url(#suit-clip)"
+      />
+      <ellipse
+        class="laptop-bloom"
+        cx="701"
+        cy="263"
+        rx="66"
+        ry="52"
+        fill="url(#laptop-glow)"
+      />
+    </g>
     <circle class="twinkle twinkle-a" cx="462" cy="33" r="4.6" />
     <circle class="twinkle twinkle-b" cx="784" cy="57" r="3.8" />
     <circle class="twinkle twinkle-c" cx="1104" cy="255" r="4.6" />
@@ -89,11 +179,79 @@
   .banner-frame {
     position: relative;
     isolation: isolate;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .banner-frame img {
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+  .banner-frame button {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    color: inherit;
+  }
+  .banner-frame button:focus-visible {
+    outline: 2px solid #ffe49a;
+    outline-offset: 2px;
+  }
+  .banner-frame .card-control {
+    cursor: grab;
+    transition: transform 0.56s cubic-bezier(0.23, 1.48, 0.36, 1);
+  }
+  .banner-frame .dragging {
+    cursor: grabbing;
+    transition: none;
+    z-index: 3;
+  }
+  .suit-control {
+    left: 40%;
+    top: 22%;
+    width: 15%;
+    height: 55%;
+  }
+  .light-control {
+    left: 55%;
+    top: 41%;
+    width: 9%;
+    height: 16%;
+  }
+  .face {
+    display: block;
+  }
+  .companion::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .banner-frame .card-control {
+      transition: none;
+    }
+    .banner-frame button:active {
+      outline: 2px solid #ffe49a;
+    }
+  }
+  .banner-frame {
     width: 100%;
     aspect-ratio: 20 / 9;
     overflow: hidden;
     border-radius: 0.65rem;
     background: var(--pine);
+  }
+
+  @media (min-width: 781px) {
+    .banner-frame {
+      max-width: 98svh;
+      margin-inline: auto;
+    }
   }
 
   .banner-background {
@@ -105,44 +263,59 @@
   }
 
   .floating-window {
-    position: absolute;
-    z-index: 1;
+    width: 100%;
     display: block;
     height: auto;
     object-fit: contain;
     pointer-events: none;
-    animation: window-float 5.6s ease-in-out infinite;
+    animation: window-float var(--period) ease-in-out var(--phase) infinite;
   }
 
   .floating-window--terminal {
+    --dx: 3px;
+    --dy: -10px;
+    --turn: 2deg;
+    --period: 7s;
     top: 12.407%;
     left: 5.417%;
     width: 22.083%;
-    animation-delay: -1.1s;
+    --phase: -1.1s;
   }
 
   .floating-window--build {
+    --dx: -2px;
+    --dy: -7px;
+    --turn: -2.3deg;
+    --period: 4.8s;
     top: 8.889%;
     left: 67.083%;
     width: 12.667%;
-    animation-delay: -2.8s;
+    --phase: -2.8s;
   }
 
   .floating-window--plan {
+    --dx: 8px;
+    --dy: -6px;
+    --turn: 1.6deg;
+    --period: 6.2s;
     top: 28.333%;
     left: 75.25%;
     width: 21.5%;
-    animation-delay: -0.3s;
+    --phase: -1.4s;
   }
 
   .floating-window--main {
+    --dx: -4px;
+    --dy: -11px;
+    --turn: -2deg;
+    --period: 6.8s;
     top: 60.556%;
     left: 13.917%;
     width: 17.75%;
-    animation-delay: -3.9s;
+    --phase: -2s;
   }
 
-  .floating-robot {
+  .companion {
     position: absolute;
     z-index: 1;
     top: 55.37%;
@@ -150,7 +323,14 @@
     display: block;
     width: 7.583%;
     height: auto;
-    pointer-events: none;
+  }
+  .floating-robot {
+    height: auto;
+    display: block;
+    width: 100%;
+  }
+  .floating-robot,
+  .details {
     animation: robot-float 5.1s ease-in-out infinite;
     animation-delay: -1.7s;
   }
@@ -199,18 +379,20 @@
       transform: scale(0.9);
     }
     50% {
-      opacity: 0.8;
-      transform: scale(1.08);
+      opacity: 0.96;
+      transform: scale(1.18);
     }
   }
 
   @keyframes window-float {
     0%,
     100% {
-      transform: translateY(0);
+      transform: translate(calc(-0.5 * var(--dx)), calc(-0.5 * var(--dy)))
+        rotate(calc(-0.5 * var(--turn)));
     }
     50% {
-      transform: translateY(-4px);
+      transform: translate(calc(0.5 * var(--dx)), calc(0.5 * var(--dy)))
+        rotate(calc(0.5 * var(--turn)));
     }
   }
 
@@ -220,7 +402,7 @@
       transform: translateY(0);
     }
     50% {
-      transform: translateY(-3px);
+      transform: translateY(-8px);
     }
   }
 
@@ -236,7 +418,137 @@
     }
   }
 
+  .face {
+    position: relative;
+    animation: tilt 9s ease-in-out infinite;
+    transform-origin: 50% 80%;
+  }
+  .details {
+    position: absolute;
+    inset: 0;
+  }
+  .companion.excited .details::before {
+    animation: blink 0.32s -0.15s 2;
+  }
+  .companion.excited .details::after {
+    animation: pulse 0.16s alternate 4;
+  }
+  .details::before,
+  .details::after {
+    content: "";
+    position: absolute;
+  }
+  .details::before {
+    left: 24%;
+    top: 56%;
+    width: 52%;
+    height: 20%;
+    background: #091815;
+    border-radius: 40%;
+    opacity: 0;
+    animation: blink 6.7s infinite;
+  }
+  .details::after {
+    left: 39%;
+    top: 3%;
+    width: 20%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #ff9768;
+    box-shadow: 0 0 9px #ff945e;
+    animation: pulse 3s ease-in-out infinite alternate;
+  }
+  @keyframes blink {
+    0%,
+    94%,
+    98%,
+    100% {
+      opacity: 0;
+    }
+    95%,
+    97% {
+      opacity: 1;
+    }
+  }
+  @keyframes pulse {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 0.68;
+    }
+  }
+  @keyframes tilt {
+    0%,
+    65%,
+    100% {
+      transform: rotate(0);
+    }
+    80% {
+      transform: rotate(-7deg);
+    }
+  }
+  .pilot {
+    transform-origin: 610px 270px;
+    animation: drift 8s ease-in-out -1s infinite;
+  }
+  .tether {
+    transform-origin: 486px 378px;
+    animation: flex 11s ease-in-out infinite;
+  }
+  @keyframes flex {
+    0%,
+    100% {
+      transform: scale(0.96, 0.92);
+    }
+    42% {
+      transform: scale(1.07, 1.12);
+    }
+    73% {
+      transform: scale(1.1, 1.03);
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate(-3px, 6px) rotate(-1deg);
+    }
+    42% {
+      transform: translate(4px, -10px) rotate(1.4deg);
+    }
+    73% {
+      transform: translate(6px, -2px) rotate(0.5deg);
+    }
+  }
+  .floating-window,
+  .companion,
+  .pilot {
+    transition: translate 0.5s ease-out;
+    translate: var(--x, 0px) var(--y, 0px);
+  }
+  .pilot {
+    translate: calc(var(--x, 0px) * 0.45) calc(var(--y, 0px) * 0.45);
+  }
   @media (prefers-reduced-motion: reduce) {
+    .tether,
+    .companion.excited .details::before,
+    .companion.excited .details::after,
+    .details::before,
+    .details::after {
+      animation: none;
+    }
+    .patch,
+    .details {
+      display: none;
+    }
+    .pilot,
+    .companion,
+    .floating-window {
+      translate: none;
+      transition: none;
+    }
+    .pilot,
+    .face,
     .floating-window,
     .floating-robot,
     .laptop-bloom,
@@ -245,3 +557,130 @@
     }
   }
 </style>
+
+<script>
+  const frame = document.querySelector<HTMLElement>(".banner-frame");
+  if (frame) setupBanner(frame);
+
+  function setupBanner(frame: HTMLElement) {
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let gesture:
+      | {
+          id: number;
+          x: number;
+          y: number;
+          card: HTMLElement | null;
+          moved: boolean;
+        }
+      | undefined;
+    let reaction: Animation | undefined;
+    const reset = () => {
+      frame.style.removeProperty("--x");
+      frame.style.removeProperty("--y");
+    };
+    function release() {
+      if (gesture?.card) {
+        gesture.card.classList.remove("dragging");
+        gesture.card.style.removeProperty("transform");
+      }
+      gesture = undefined;
+      reset();
+    }
+    reduced.addEventListener("change", () => {
+      release();
+      reaction?.cancel();
+    });
+    frame.addEventListener("pointerdown", (event) => {
+      if (!event.isPrimary || event.button !== 0 || reduced.matches) return;
+      const target = event.target as Element;
+      const card = target.closest<HTMLElement>(".card-control");
+      dragged = false;
+      gesture = {
+        id: event.pointerId,
+        x: event.clientX,
+        y: event.clientY,
+        card,
+        moved: false,
+      };
+      (target.closest("button") ?? frame).setPointerCapture(event.pointerId);
+    });
+    frame.addEventListener("pointermove", (event) => {
+      if (reduced.matches || !event.isPrimary) return;
+      const rect = frame.getBoundingClientRect();
+      if (gesture && gesture.id === event.pointerId) {
+        const dx = event.clientX - gesture.x,
+          dy = event.clientY - gesture.y;
+        if (Math.hypot(dx, dy) > 6) gesture.moved = true;
+        if (!gesture.moved) return;
+        const card = gesture.card;
+        if (card) {
+          const x = Math.max(
+            -card.offsetLeft,
+            Math.min(dx, rect.width - card.offsetLeft - card.offsetWidth),
+          );
+          const y = Math.max(
+            -card.offsetTop,
+            Math.min(dy, rect.height - card.offsetTop - card.offsetHeight),
+          );
+          card.classList.add("dragging");
+          card.style.transform =
+            "translate(" +
+            x +
+            "px," +
+            y +
+            "px) rotate(" +
+            Math.max(-6, Math.min(6, x / 12)) +
+            "deg)";
+          return;
+        }
+      } else if (event.pointerType !== "mouse") return;
+      frame.style.setProperty(
+        "--x",
+        ((event.clientX - rect.left) / rect.width - 0.5) * 14 + "px",
+      );
+      frame.style.setProperty(
+        "--y",
+        ((event.clientY - rect.top) / rect.height - 0.5) * 10 + "px",
+      );
+    });
+    let dragged = false;
+    frame.addEventListener("pointerup", (event) => {
+      if (gesture?.id !== event.pointerId) return;
+      dragged = gesture.moved;
+      release();
+    });
+    frame.addEventListener("pointercancel", (event) => {
+      if (gesture?.id === event.pointerId) release();
+    });
+    frame.addEventListener("pointerleave", reset);
+    frame.addEventListener("click", (event) => {
+      const button = (event.target as Element).closest("button");
+      if (!button || reduced.matches || (event.detail && dragged)) return;
+      reaction?.cancel();
+      let target: Element = button;
+      let frames: PropertyIndexedKeyframes = {
+        rotate: ["0deg", "6deg", "-3deg", "0deg"],
+        scale: [1, 1.09, 0.98, 1],
+      };
+      if (button.matches(".light-control")) {
+        target = frame.querySelector(".laptop-bloom")!;
+        frames = {
+          filter: ["brightness(1)", "brightness(2.4)", "brightness(1)"],
+          scale: [1, 1.55, 1],
+        };
+      } else if (button.matches(".suit-control")) {
+        target = frame.querySelector(".pilot")!;
+        frames = {
+          rotate: ["0deg", "3deg", "-1deg", "0deg"],
+          scale: [1, 1.04, 1, 1],
+        };
+      } else if (button.matches(".companion")) {
+        button.classList.add("excited");
+      }
+      reaction = target.animate(frames, { duration: 720, easing: "ease-out" });
+      const clear = () => button.classList.remove("excited");
+      reaction.onfinish = clear;
+      reaction.oncancel = clear;
+    });
+  }
+</script>

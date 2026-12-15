@@ -2,23 +2,80 @@
   <h2 id="experience-title">
     Professional <em>experience.</em>
   </h2>
-  <article class="experience-entry">
+  <article class="experience-entry viswam">
     <div class="job">
-      <p class="date">January – June 2026</p>
+      <p class="date">January 5 – June 30, 2026</p>
       <h3>Viswam AI</h3>
       <p>
-        Full-time AI internship
+        AI Developer Intern
         <br />
-        IIIT Hyderabad
+        Swecha × IIIT Hyderabad
+        <br />
+        Full-time, onsite
       </p>
     </div>
+    <div class="metrics">
+      <p>Internship in numbers</p>
+      <ul>
+        <li>
+          <strong>17</strong> merge requests merged
+        </li>
+        <li>
+          <strong>7</strong> projects contributed to
+        </li>
+        <li>
+          <strong>40+</strong> issues created
+        </li>
+        <li>
+          <strong>300+</strong> commits
+        </li>
+        <li>
+          <strong>2</strong> AI hackathons participated in
+        </li>
+      </ul>
+    </div>
     <div class="notes">
-      <h4>Working in shared codebases</h4>
-      <p>
-        I synchronized transcripts and cleaned up API calls in the Corpus
-        client. In eHRS, I contributed frontend fixes and unit tests for team
-        review.
-      </p>
+      <div class="work-groups">
+        <div>
+          <h4>Full-stack development</h4>
+          <p>
+            I built FastAPI retrieval endpoints using PostgreSQL full-text
+            search and pg_trgm, then connected them to the Corpus client. In
+            React and TypeScript, I improved transcript sync, profiles and
+            leaderboards, and fixed eHRS medical-camp workflows, including
+            doctor unregistration.
+          </p>
+        </div>
+        <div>
+          <h4>Applied AI</h4>
+          <p>
+            I implemented hybrid RAG for Ask Your Corpus and integrated multiple
+            LLM providers. I built FAQSense with FAISS, embeddings, Streamlit
+            and an LLM, and participated in coding-agent and RAG hackathons.
+          </p>
+        </div>
+        <div>
+          <h4>Engineering quality</h4>
+          <p>
+            I wrote frontend unit tests, fixed CI/CD pipelines and Ruff lint
+            checks, and removed unused API endpoints. I used Docker and API
+            testing tools during service integration.
+          </p>
+        </div>
+        <div>
+          <h4>Open-source collaboration</h4>
+          <p>
+            I used Git and GitLab to contribute and review merge requests and
+            track issues. Our team coordinated through daily stand-ups and
+            sprint planning.
+          </p>
+          <p class="ownership">
+            <strong>Team coordination.</strong> As reported, I handled
+            product-owner responsibilities for Corpus and coordinated its
+            frontend team as it grew from three to six members.
+          </p>
+        </div>
+      </div>
       <div class="sources">
         <a href="https://code.swecha.org/mukthanand21">Swecha Code ↗</a>
         <a href="https://corpus.swecha.org/mukthanand21">Corpus profile ↗</a>
@@ -37,18 +94,25 @@
   </article>
   <article class="experience-entry skillbanc">
     <div class="job">
-      <p class="date">2024</p>
+      <p class="date">June – July 2024</p>
       <h3>Skillbanc</h3>
-      <p>Project internship</p>
+      <p>
+        Software Development Intern
+        <br />
+        Remote
+      </p>
     </div>
     <div class="notes">
+      <h4>Reusable mathematics lessons</h4>
       <p>
-        I wrote reusable Python and Manim scenes for school mathematics and
-        prepared variations for curriculum review.
+        I worked on nine mathematics lessons, building reusable Python and Manim
+        scenes for fractions, exponents and geometric constructions. I adapted
+        animation inputs for curriculum review and shared revisions through
+        GitHub pull requests.
       </p>
       <div class="sources">
         <a href="https://github.com/Skillbanc/manim-templates">
-          Upstream templates ↗
+          Manim templates ↗
         </a>
       </div>
     </div>
@@ -81,95 +145,201 @@
   }
   .experience-entry {
     display: grid;
-    grid-template-columns: 1fr 1.4fr 0.8fr;
-    align-items: center;
+    grid-template-columns: minmax(10rem, 0.8fr) minmax(0, 2fr) 7rem;
+    align-items: start;
     background: #e5e9db;
-    border-block: 1px solid #b9c3af;
+    border-block-start: 1px solid #b9c3af;
     gap: clamp(1rem, 2.5vw, 2rem);
     padding: clamp(1rem, 2.5vw, 2rem);
   }
+  .experience-entry + .experience-entry {
+    margin-top: 0.8rem;
+  }
   .date {
-    font: 0.74rem/1.5 var(--mono);
+    margin: 0;
+    font: 0.75rem/1.5 var(--mono);
     color: var(--muted);
   }
   h3 {
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
     font-weight: 550;
-    line-height: 1.05;
-    letter-spacing: -0.065em;
+    line-height: 1.1;
+    letter-spacing: -0.05em;
     margin: 0.35rem 0;
   }
-  .job h3 {
-    font-size: clamp(2.2rem, 3.7vw, 3.7rem);
-  }
-  .job > p:last-child,
-  .notes p {
+  .job > p:last-child {
     color: var(--muted);
-    font-size: 0.93rem;
+    font-size: 0.88rem;
+    margin: 0;
   }
   .notes h4 {
-    margin: 0 0 0.45rem;
-    font-size: 1.12rem;
-    letter-spacing: -0.035em;
+    margin: 0 0 0.2rem;
+    font-size: 1.04rem;
+    line-height: 1.3;
+    color: var(--pine);
+  }
+  .notes p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .notes p + h4 {
+    margin-top: 0.85rem;
   }
   .proof {
-    text-align: center;
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 0.4rem;
     font-size: 0.8rem;
   }
   .proof img {
-    display: block;
     width: 100%;
     height: auto;
-    border: 4px solid #fffdf5;
-    box-shadow: 2px 4px 8px #233e342b;
-    transform: rotate(3deg);
-    margin-bottom: 0.65rem;
+    border: 3px solid #fffdf5;
+    box-shadow: 1px 2px 5px #233e342b;
+    transition: transform 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .proof:hover img {
+      transform: scale(1.02);
+    }
+  }
+  .proof:focus-visible img {
+    transform: scale(1.02);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .proof img {
+      transition: none;
+    }
+    .proof:hover img,
+    .proof:focus-visible img {
+      transform: none;
+    }
   }
   .sources {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 0.85rem;
+    gap: 0 1rem;
   }
   .sources a {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 0.82rem;
+    font-size: 0.84rem;
   }
   @media (max-width: 850px) {
     .experience-entry {
-      grid-template-columns: 1fr 1.6fr;
+      grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.5fr);
+      row-gap: 0;
     }
     .proof {
-      grid-column: 1/-1;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
+      grid-column: 2;
+      justify-self: start;
+      flex-direction: row;
+      gap: 0.65rem;
     }
     .proof img {
-      width: 5rem;
-      margin: 0;
+      width: 4.25rem;
     }
   }
-  @media (max-width: 560px) {
+  @media (max-width: 600px) {
     .experience-entry {
-      display: flex;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .notes {
+      border-top: 1px solid #b9c3af;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+    }
+    .proof {
+      grid-column: 1;
+    }
+  }
+
+  .viswam {
+    grid-template-columns: minmax(0, 1fr) 7rem;
+    grid-template-areas: "job proof" "metrics metrics" "notes notes";
+    row-gap: 1rem;
+  }
+  .viswam .job {
+    grid-area: job;
+  }
+  .viswam .proof {
+    grid-area: proof;
+  }
+  .viswam .notes {
+    grid-area: notes;
+  }
+  .metrics {
+    grid-area: metrics;
+    border-block: 1px solid #b9c3af;
+    padding-block: 0.65rem;
+  }
+  .metrics p {
+    margin: 0 0 0.45rem;
+    color: var(--muted);
+    font: 0.75rem/1.4 var(--mono);
+  }
+  .metrics ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+    gap: 0.65rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .metrics li {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+  .metrics strong {
+    display: block;
+    color: var(--pine);
+    font-size: 1.2rem;
+    line-height: 1.25;
+  }
+  .work-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 2rem;
+  }
+  .notes .ownership {
+    margin-top: 0.45rem;
+  }
+  @media (min-width: 601px) and (max-width: 850px) {
+    .viswam .proof {
       flex-direction: column;
-      align-items: stretch;
+    }
+  }
+  @media (max-width: 600px) {
+    .viswam {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "job" "metrics" "notes" "proof";
+      row-gap: 0.6rem;
+    }
+    .viswam.experience-entry,
+    .skillbanc.experience-entry {
+      padding: 0.85rem;
+    }
+    .viswam .notes {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .metrics {
+      padding-block: 0.5rem;
+    }
+    .metrics ul {
+      gap: 0.45rem;
+    }
+    .work-groups {
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.7rem;
     }
-    .job > p:last-child br {
-      display: none;
-    }
-    .job > p:last-child br::after {
-      content: " ";
-    }
-    .proof img {
-      width: 4.4rem;
-    }
-    .job > p:last-child br {
-      display: block;
+    .work-groups p {
+      font-size: 0.9rem;
+      line-height: 1.45;
     }
   }
 </style>

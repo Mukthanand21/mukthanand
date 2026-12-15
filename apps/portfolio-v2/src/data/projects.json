@@ -13,7 +13,7 @@
       "Integrated multiple LLM providers into Ask Your Corpus."
     ],
     "technologies": ["React", "TypeScript", "FastAPI", "PostgreSQL", "pg_trgm"],
-    "architectureSummary": "FastAPI retrieves indexed OCR and ASR segments using PostgreSQL full-text search and pg_trgm, without a dedicated vector database. The client receives the passages and their source references, then sends context to the selected LLM provider using the reader’s own key.",
+    "architectureSummary": "FastAPI retrieves indexed OCR and ASR segments using PostgreSQL full-text search and pg_trgm, without a dedicated vector database. The client receives the passages and their source references, then calls the selected LLM provider directly. Bring Your Own Key (BYOK) is a client-side setting: the reader’s key stays in the browser.",
     "architectureLayers": [
       {
         "label": "Reader",
@@ -33,7 +33,7 @@
       {
         "label": "Answer generation",
         "name": "LLM providers",
-        "detail": "Bring Your Own Key (BYOK) lets readers provide their answer-generation key."
+        "detail": "Bring Your Own Key (BYOK) is a browser setting; generation calls the provider directly."
       }
     ],
     "architectureDecisions": [

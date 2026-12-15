@@ -1,0 +1,97 @@
+---
+import ArchitectureSvg from "./ArchitectureSvg.astro";
+import { getArchitectureDiagram } from "../data/architecture-diagrams";
+
+interface Props {
+  projectId: string;
+  summary?: string;
+}
+
+const { projectId, summary } = Astro.props;
+const diagram = getArchitectureDiagram(projectId);
+const description =
+  summary ??
+  `${diagram.title}, showing the documented components and their data flow.`;
+
+const hasDashed = [...diagram.desktop.edges, ...diagram.compact.edges].some(
+  (edge) => edge.dashed,
+);
+const hasBoth = [...diagram.desktop.edges, ...diagram.compact.edges].some(
+  (edge) => edge.both,
+);
+---
+
+<div class="arch-diagram">
+  <ArchitectureSvg
+    layout={diagram.desktop}
+    theme={diagram.theme}
+    id={diagram.id}
+    title={diagram.title}
+    description={description}
+    layoutName="desktop"
+  />
+  <ArchitectureSvg
+    layout={diagram.compact}
+    theme={diagram.theme}
+    id={diagram.id}
+    title={diagram.title}
+    description={description}
+    layoutName="compact"
+  />
+  <p class="arch-legend">
+    <span>
+      <b class="key">→</b> request / data flow
+    </span>
+    {hasDashed && (
+      <span>
+        <b class="key return">⇢</b> response / return path
+      </span>
+    )}
+    {hasBoth && (
+      <span>
+        <b class="key both">↔</b> request and response
+      </span>
+    )}
+    <span class="legend-note">{diagram.legendNote}</span>
+  </p>
+</div>
+
+<style>
+  .arch-diagram {
+    margin: 0;
+  }
+  .arch-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    font: 0.7rem/1.55 var(--mono);
+  }
+  .arch-legend span {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+  .key {
+    color: var(--pine);
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+  .key.return {
+    color: var(--oxide);
+  }
+  .legend-note {
+    flex-basis: 100%;
+    color: var(--muted);
+  }
+  @media (max-width: 760px) {
+    .arch-legend {
+      font-size: 0.68rem;
+    }
+    .key {
+      font-size: 0.9rem;
+    }
+  }
+</style>

@@ -1,4 +1,6 @@
 ---
+import { technologyIcons } from "../data/technology-icons";
+
 const groups = [
   { title: "Languages", tools: ["Python", "Java", "C", "JavaScript"] },
   { title: "Backend & APIs", tools: ["FastAPI", "Flask"] },
@@ -24,24 +26,6 @@ const groups = [
     ],
   },
 ];
-const icons = new Map<string, string>([
-  ["Python", "python"],
-  ["C", "c"],
-  ["JavaScript", "javascript"],
-  ["FastAPI", "fastapi"],
-  ["Flask", "flask"],
-  ["PostgreSQL", "postgresql"],
-  ["MySQL", "mysql"],
-  ["GitLab CI/CD", "gitlab"],
-  ["Docker", "docker"],
-  ["AWS", "aws"],
-  ["Linux", "linux"],
-  ["React", "react"],
-  ["TypeScript", "typescript"],
-  ["Tailwind CSS", "tailwindcss"],
-  ["Bruno", "bruno"],
-  ["Postman", "postman"],
-]);
 ---
 
 <section class="capabilities" aria-labelledby="capabilities-title">
@@ -57,7 +41,7 @@ const icons = new Map<string, string>([
         <h3>{title}</h3>
         <ul>
           {tools.map((tool) => {
-            const icon = icons.get(tool);
+            const icon = technologyIcons.get(tool);
             return (
               <li>
                 {icon && (
@@ -164,20 +148,7 @@ const icons = new Map<string, string>([
   @media (max-width: 510px) {
     .groups {
       grid-template-columns: 1fr;
-      gap: 0.55rem;
-    }
-    .groups > div {
-      display: grid;
-      grid-template-columns: 6.4rem 1fr;
-      align-items: center;
-      gap: 0.4rem;
-    }
-    h3 {
-      line-height: 1.2;
-      margin: 0;
-    }
-    li {
-      font-size: 0.78rem;
+      gap: 1rem;
     }
   }
 </style>

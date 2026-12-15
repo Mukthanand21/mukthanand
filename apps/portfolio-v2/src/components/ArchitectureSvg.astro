@@ -1,0 +1,521 @@
+---
+import type {
+  DiagramEdge,
+  DiagramLayout,
+  DiagramNode,
+  DiagramSide,
+  DiagramTheme,
+} from "../data/architecture-diagrams";
+import { edgeLabelPlate } from "../data/architecture-diagrams";
+
+interface Props {
+  layout: DiagramLayout;
+  theme: DiagramTheme;
+  id: string;
+  title: string;
+  description: string;
+  layoutName: "desktop" | "compact";
+}
+
+const { layout, theme, id, title, description, layoutName } = Astro.props;
+const uid = `${id}-${layoutName}`;
+const nodes = new Map(layout.nodes.map((node) => [node.id, node]));
+
+interface Point {
+  x: number;
+  y: number;
+}
+
+function center(node: DiagramNode): Point {
+  return { x: node.x + node.w / 2, y: node.y + node.h / 2 };
+}
+
+function port(node: DiagramNode, side: DiagramSide, offset = 0): Point {
+  switch (side) {
+    case "left":
+      return { x: node.x, y: node.y + node.h / 2 + offset };
+    case "right":
+      return { x: node.x + node.w, y: node.y + node.h / 2 + offset };
+    case "top":
+      return { x: node.x + node.w / 2 + offset, y: node.y };
+    case "bottom":
+      return { x: node.x + node.w / 2 + offset, y: node.y + node.h };
+  }
+}
+
+function chooseSides(
+  from: DiagramNode,
+  to: DiagramNode,
+): { fromSide: DiagramSide; toSide: DiagramSide } {
+  const fromCenter = center(from);
+  const toCenter = center(to);
+  const dx = toCenter.x - fromCenter.x;
+  const dy = toCenter.y - fromCenter.y;
+
+  if (Math.abs(dx) >= Math.abs(dy)) {
+    return dx >= 0
+      ? { fromSide: "right", toSide: "left" }
+      : { fromSide: "left", toSide: "right" };
+  }
+
+  return dy >= 0
+    ? { fromSide: "bottom", toSide: "top" }
+    : { fromSide: "top", toSide: "bottom" };
+}
+
+function controlPoint(
+  point: Point,
+  side: DiagramSide,
+  distance: number,
+): Point {
+  switch (side) {
+    case "left":
+      return { x: point.x - distance, y: point.y };
+    case "right":
+      return { x: point.x + distance, y: point.y };
+    case "top":
+      return { x: point.x, y: point.y - distance };
+    case "bottom":
+      return { x: point.x, y: point.y + distance };
+  }
+}
+
+function edgePath(edge: DiagramEdge): {
+  d: string;
+  start: Point;
+  end: Point;
+} {
+  const from = nodes.get(edge.from);
+  const to = nodes.get(edge.to);
+  if (!from || !to) {
+    throw new Error(
+      `Architecture edge "${edge.from}" → "${edge.to}" is missing a node.`,
+    );
+  }
+
+  const chosen = chooseSides(from, to);
+  const fromSide = edge.fromSide ?? chosen.fromSide;
+  const toSide = edge.toSide ?? chosen.toSide;
+  const start = port(from, fromSide, edge.fromOffset ?? 0);
+  const end = port(to, toSide, edge.toOffset ?? 0);
+
+  if (edge.via?.length) {
+    const points = [start, ...edge.via.map(([x, y]) => ({ x, y })), end];
+    return {
+      d: `M ${points.map(({ x, y }) => `${x} ${y}`).join(" L ")}`,
+      start,
+      end,
+    };
+  }
+
+  const distance = Math.hypot(end.x - start.x, end.y - start.y);
+  const control = Math.min(96, Math.max(28, distance * 0.42));
+  const first = controlPoint(start, fromSide, control);
+  const second = controlPoint(end, toSide, control);
+
+  return {
+    d: `M ${start.x} ${start.y} C ${first.x} ${first.y}, ${second.x} ${second.y}, ${end.x} ${end.y}`,
+    start,
+    end,
+  };
+}
+
+const isCompact = layoutName === "compact";
+
+const edges = layout.edges.map((edge) => {
+  const path = edgePath(edge);
+  const [labelX, labelY] = edge.labelAt ?? [
+    (path.start.x + path.end.x) / 2,
+    (path.start.y + path.end.y) / 2,
+  ];
+  const plate = edge.label ? edgeLabelPlate(edge.label, isCompact) : null;
+  const stroke = edge.dashed ? theme.returnLine : theme.line;
+  const marker = edge.dashed ? `${uid}-arrow-return` : `${uid}-arrow`;
+
+  return { edge, path, labelX, labelY, plate, stroke, marker };
+});
+
+function iconBoxSize(node: DiagramNode) {
+  return node.dense ? 26 : 32;
+}
+
+function iconBoxPadding(node: DiagramNode) {
+  return node.dense ? 12 : 14;
+}
+
+function textX(node: DiagramNode) {
+  return (
+    node.x + iconBoxPadding(node) + iconBoxSize(node) + (node.dense ? 8 : 10)
+  );
+}
+
+function titleSize(node: DiagramNode) {
+  if (node.dense) return node.title.length > 12 ? 11.5 : 12.5;
+  return node.title.length > 18 ? 12.5 : 14.5;
+}
+
+function detailStart(node: DiagramNode) {
+  return node.y + (node.dense ? 45 : 51);
+}
+
+function detailLineHeight(node: DiagramNode) {
+  return node.dense ? 12 : 14;
+}
+
+function detailSize(node: DiagramNode) {
+  return node.dense ? 9.5 : 10.5;
+}
+
+const tileSize =
+  theme.texture === "diagonal" ? 14 : theme.texture === "geometry" ? 32 : 22;
+const patternId = `${uid}-texture`;
+const clipId = `${uid}-clip`;
+const shadowId = `${uid}-shadow`;
+const vignetteId = `${uid}-vignette`;
+---
+
+<svg
+  class:list={["arch-svg", layoutName]}
+  viewBox={`0 0 ${layout.width} ${layout.height}`}
+  role="img"
+  aria-label={title}
+  aria-describedby={`${uid}-desc`}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <desc id={`${uid}-desc`}>
+    {description}
+    {" Nodes: "}
+    {layout.nodes.map((node) => node.title).join(", ")}.
+  </desc>
+  <defs>
+    <clipPath id={clipId}>
+      <rect width={layout.width} height={layout.height} rx="18"></rect>
+    </clipPath>
+    <pattern
+      id={patternId}
+      width={tileSize}
+      height={tileSize}
+      patternUnits="userSpaceOnUse"
+    >
+      {theme.texture === "diagonal" && (
+        <path
+          d={`M-4 4 L4 -4 M0 ${tileSize} L${tileSize} 0 M${tileSize - 4} ${tileSize + 4} L${tileSize + 4} ${tileSize - 4}`}
+          fill="none"
+          stroke={theme.textureColor}
+          stroke-width="0.8"
+        />
+      )}
+      {theme.texture === "grid" && (
+        <path
+          d={`M${tileSize} 0 H0 V${tileSize}`}
+          fill="none"
+          stroke={theme.textureColor}
+          stroke-width="0.7"
+        />
+      )}
+      {theme.texture === "dots" && (
+        <circle cx="2" cy="2" r="1.1" fill={theme.textureColor}></circle>
+      )}
+      {theme.texture === "arcs" && (
+        <path
+          d={`M0 ${tileSize} Q${tileSize / 2} 2 ${tileSize} ${tileSize}`}
+          fill="none"
+          stroke={theme.textureColor}
+          stroke-width="0.8"
+        />
+      )}
+      {theme.texture === "geometry" && (
+        <g fill="none" stroke={theme.textureColor} stroke-width="0.7">
+          <path
+            d={`M0 ${tileSize} L${tileSize / 2} 4 L${tileSize} ${tileSize} Z`}
+          />
+          <circle cx={tileSize / 2} cy={tileSize / 2} r="2.4" />
+        </g>
+      )}
+    </pattern>
+    <linearGradient id={vignetteId} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color={theme.shadow} stop-opacity="0"></stop>
+      <stop offset="1" stop-color={theme.shadow} stop-opacity="0.35"></stop>
+    </linearGradient>
+    <filter
+      id={shadowId}
+      x="-20%"
+      y="-20%"
+      width="140%"
+      height="160%"
+      color-interpolation-filters="sRGB"
+    >
+      <feDropShadow
+        dx="0"
+        dy="5"
+        stdDeviation="7"
+        flood-color={theme.shadow}
+      ></feDropShadow>
+    </filter>
+    <marker
+      id={`${uid}-arrow`}
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill={theme.arrow}></path>
+    </marker>
+    <marker
+      id={`${uid}-arrow-return`}
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill={theme.returnLine}></path>
+    </marker>
+  </defs>
+
+  <g clip-path={`url(#${clipId})`}>
+    <rect
+      width={layout.width}
+      height={layout.height}
+      fill={theme.background}
+    ></rect>
+    <rect
+      width={layout.width}
+      height={layout.height}
+      fill={`url(#${patternId})`}
+      opacity={theme.textureOpacity}
+    ></rect>
+    <rect
+      width={layout.width}
+      height={layout.height}
+      fill={`url(#${vignetteId})`}
+    ></rect>
+  </g>
+
+  <g class="arch-zones">
+    {layout.zones.map((zone) => (
+      <g>
+        <rect
+          x={zone.x}
+          y={zone.y}
+          width={zone.w}
+          height={zone.h}
+          rx="18"
+          fill={theme.zoneFill}
+          stroke={theme.zoneBorder}
+          stroke-width="1"
+          stroke-dasharray="5 5"
+        ></rect>
+        <rect
+          x={zone.x + 14}
+          y={zone.y + 13}
+          width="7"
+          height="7"
+          rx="2"
+          fill={theme.accent}
+        ></rect>
+        <text
+          class="zone-label"
+          x={zone.x + 27}
+          y={zone.y + 21}
+          fill={theme.zoneInk}
+        >
+          {zone.label}
+        </text>
+      </g>
+    ))}
+  </g>
+
+  <g class="arch-edges">
+    {edges.map(({ edge, path, stroke, marker }) => (
+      <path
+        d={path.d}
+        fill="none"
+        stroke={stroke}
+        stroke-width={edge.tone === "accent" ? 2.3 : 1.6}
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-dasharray={edge.dashed ? "5 5" : undefined}
+        marker-end={`url(#${marker})`}
+        marker-start={edge.both ? `url(#${marker})` : undefined}
+      ></path>
+    ))}
+  </g>
+
+  <g class="arch-edge-labels">
+    {edges.map(
+      ({ edge, labelX, labelY, plate }) =>
+        edge.label &&
+        plate && (
+          <g>
+            <rect
+              x={labelX - plate.width / 2}
+              y={labelY - plate.height / 2}
+              width={plate.width}
+              height={plate.height}
+              rx="5"
+              fill={theme.plate}
+              stroke={theme.zoneBorder}
+              stroke-width="0.6"
+              stroke-opacity="0.55"
+            ></rect>
+            <text
+              class="edge-label"
+              x={labelX}
+              y={labelY + plate.textOffset}
+              text-anchor="middle"
+              fill={theme.labelInk}
+            >
+              {edge.label}
+            </text>
+          </g>
+        ),
+    )}
+  </g>
+
+  <g class="arch-nodes" aria-hidden="true">
+    {layout.nodes.map((node) => {
+      const box = iconBoxSize(node);
+      const padding = iconBoxPadding(node);
+      return (
+        <g filter={`url(#${shadowId})`}>
+          <rect
+            x={node.x}
+            y={node.y}
+            width={node.w}
+            height={node.h}
+            rx="13"
+            fill={node.variant === "muted" ? theme.surfaceAlt : theme.surface}
+            stroke={node.variant === "accent" ? theme.accent : theme.border}
+            stroke-width="1"
+            stroke-dasharray={node.variant === "muted" ? "4 3" : undefined}
+          ></rect>
+          <rect
+            x={node.x + padding}
+            y={node.y + padding}
+            width={box}
+            height={box}
+            rx="8"
+            fill={theme.iconSurface}
+            stroke={theme.border}
+            stroke-width="0.8"
+          ></rect>
+          {node.icon ? (
+            <image
+              href={`/skills/${node.icon}.svg`}
+              x={node.x + padding + (box - (node.dense ? 16 : 20)) / 2}
+              y={node.y + padding + (box - (node.dense ? 16 : 20)) / 2}
+              width={node.dense ? 16 : 20}
+              height={node.dense ? 16 : 20}
+              preserveAspectRatio="xMidYMid meet"
+            />
+          ) : (
+            <text
+              class="node-glyph"
+              x={node.x + padding + box / 2}
+              y={node.y + padding + box / 2 + 3.5}
+              text-anchor="middle"
+              fill={theme.iconInk}
+            >
+              {node.glyph}
+            </text>
+          )}
+          <text
+            class="node-title"
+            x={textX(node)}
+            y={node.y + (node.dense ? 30 : 32)}
+            fill={theme.ink}
+            font-size={titleSize(node)}
+          >
+            {node.title}
+          </text>
+          {node.detail.map((line, index) => (
+            <text
+              class="node-detail"
+              x={textX(node)}
+              y={detailStart(node) + index * detailLineHeight(node)}
+              fill={theme.muted}
+              font-size={detailSize(node)}
+            >
+              {line}
+            </text>
+          ))}
+        </g>
+      );
+    })}
+  </g>
+
+  {layout.notes?.map((note) => (
+    <text
+      class:list={["arch-note", note.tone === "accent" ? "accent" : "muted"]}
+      x={note.x}
+      y={note.y}
+      text-anchor={note.anchor ?? "start"}
+      fill={note.tone === "accent" ? theme.accent : theme.muted}
+    >
+      {note.text}
+    </text>
+  ))}
+
+  <rect
+    x="0.5"
+    y="0.5"
+    width={layout.width - 1}
+    height={layout.height - 1}
+    rx="17.5"
+    fill="none"
+    stroke={theme.zoneBorder}
+    stroke-opacity="0.55"
+  ></rect>
+</svg>
+
+<style>
+  .arch-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .arch-svg.compact {
+    display: none;
+  }
+  .zone-label {
+    font: 600 9px/1 var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .node-title {
+    font-family: var(--sans);
+    font-weight: 620;
+    letter-spacing: -0.02em;
+  }
+  .node-detail {
+    font-family: var(--sans);
+  }
+  .node-glyph {
+    font: 600 9px/1 var(--mono);
+    letter-spacing: 0.02em;
+  }
+  .edge-label {
+    font: 500 9.5px/1 var(--mono);
+    letter-spacing: 0.01em;
+  }
+  .arch-svg.compact .edge-label {
+    font-size: 10.5px;
+  }
+  .arch-note {
+    font: 500 9.5px/1 var(--mono);
+    letter-spacing: 0.01em;
+  }
+  @media (max-width: 760px) {
+    .arch-svg.desktop {
+      display: none;
+    }
+    .arch-svg.compact {
+      display: block;
+    }
+  }
+</style>

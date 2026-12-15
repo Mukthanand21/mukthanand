@@ -16,7 +16,7 @@ From `~/Desktop/Portfolio/apps/portfolio-v2/`, use Node 24.20.0 and npm 11.19.0.
 
 See the [living creative direction](creative-direction.md) for first-viewport typography, composition and review criteria.
 
-The baseline contains the identity and contact route, a validated profile collection and Field Notes typography and color tokens. Develop one approved section, case study or interaction at a time. Compare it with the reference at desktop and mobile widths, verify the content and keyboard behavior, and record deliberate changes to the design. Keep illustrative data clearly labeled.
+The baseline contains the identity and contact route, validated profile and project collections, and Field Notes typography and color tokens. Project detail routes are generated from the project collection; optional fields keep undocumented content out of the page. Develop one approved section, case study or interaction at a time. Compare it with the reference at desktop and mobile widths, verify the content and keyboard behavior, and record deliberate changes to the design. Keep illustrative data clearly labeled.
 
 ## Baseline validation
 
@@ -81,6 +81,87 @@ passed. The focused banner assertions passed in desktop and mobile Chromium
 (4 tests). Whole-app `npm run format:check` still flags the existing
 `public/skills/licenses/SIMPLE-ICONS-LICENSE.md`; the license was not changed.
 
+The December 15 homepage refinement sizes the desktop astronaut banner against
+viewport height while preserving the 20:9 frame. At phone widths, each skill
+category uses the full row. Hero roles share a grid cell throughout rotation.
+The introduction and Viswam AI entry now describe a broader range of engineering
+work. The Simple Icons license is excluded from Prettier by its exact path.
+
+Local verification passed for build, Astro check, lint, formatting and both
+unit tests. The sandbox denied the preview server's local socket and Chromium
+startup. Browser assertions, frame timing and fresh screenshots remain unverified.
+
+The subsequent Professional Experience update groups Viswam AI work by medical-camp
+software, Corpus backend integration and open-source delivery. The local November
+résumé, internship credentials and public eHRS account informed the copy.
+The latest update uses candidate-supplied contribution figures and identifies
+Corpus product ownership and frontend coordination as reported responsibilities.
+Skillbanc’s June–July 2024 dates match its completion certificate.
+
+Build, Astro check, lint, formatting and both unit tests passed. The sandbox
+blocked the Playwright preview listener. Firefox rendered the local production
+build for visual review at 1366px and 390px widths. Section captures are in
+`screenshots/experience-refinement/`.
+
+## Experience labels and project case studies
+
+The Viswam AI figures remain candidate-reported: 17 merge requests, 7 projects,
+40+ issues, 300+ commits and 2 hackathons. The page labels them “Internship in
+numbers”; they are not independently audited. “Team coordination” retains the
+reported Corpus product-owner work and frontend-team growth from three to six.
+Both internship certificates remain linked to their local source assets:
+`public/credentials/viswam-internship.png` and
+`public/credentials/skillbanc-internship-certificate.pdf` (with its PNG
+preview). Skillbanc’s June–July 2024 dates follow the completion certificate.
+
+Six project pages now use the validated projects collection, static route and
+reusable ProjectDetail component. Their stable order matches the homepage, and
+each project card links to its detail page. Stack icons share the homepage skill
+icon map; previous/next links follow the same order. Architecture diagrams use
+the documented components and are explicitly illustrative. Existing project
+card art is reused on the pages with captions identifying synthetic previews;
+the MediFlow inventory illustration keeps its existing caption.
+
+The case studies draw from the Corpus client repository, Corpus API
+documentation and profile; the Swecha eHRS frontend and backend repositories;
+the Scheme Saathi repository and Telegram bot; the FAQSense repository and live
+app; the MediFlow.ai repository; and the Manim Templates repository. Internship
+experience records provide individual-contribution details for Corpus, eHRS,
+FAQSense and Manim. Scheme Saathi has no documented individual contribution, so
+its contribution section is omitted. Shared-codebase work is attributed only
+where described in the experience record.
+
+Remaining content gaps: Ask Your Corpus has no project-specific demo or
+retrieval evaluation results; eHRS has no production screenshots, demo or
+documented test counts/results; Scheme Saathi has no individual-role attribution
+or documented test/evaluation results; FAQSense has no test/evaluation results
+or project-specific screenshots; MediFlow.ai has no model-evaluation results or
+project screenshots in the V2 app; and Manim Templates has no rendered lesson
+examples or documented testing outcomes. Synthetic previews are not presented
+as product screenshots, and no performance metrics are inferred from them.
+
+Verification on 2026-12-15: `npm run check`, `npm run lint`,
+`npm run format:check`, `npm test` (4 tests) and `npm run build` passed; the
+build generated all six project routes. Desktop and mobile Playwright coverage
+passed (48 tests) with `npm run test:e2e -- --config=playwright.local.config.ts`.
+The default test port, 4322, was already occupied, so the suite used a temporary
+config on 4328; that config was removed after testing. Desktop and mobile
+captures of the Ask Your Corpus case study were reviewed.
+
+## Mobile navigation flash · 2026-12-15
+
+The mobile no-JavaScript navigation fallback appeared briefly before the
+interactive menu initialized, making route changes look like the hamburger menu
+was opening and closing. SiteHeader now marks JavaScript before rendering the
+header, and mobile CSS hides that fallback only during initialization; the
+no-JavaScript navigation remains available.
+
+Verification: Astro/TypeScript checks, lint, formatting, four unit tests and the
+production build passed. All 50 desktop/mobile Playwright tests passed against
+the existing V2 dev server on port 4321. A temporary test config without a
+webServer entry was removed after the run, so browser tests did not start a
+second site server.
+
 ## Project detail polish · 2026-12-15
 
 The Ask Your Corpus case study expands “Bring Your Own Key (BYOK)” on first
@@ -98,3 +179,77 @@ Verification: formatting, lint, Astro/TypeScript checks, unit tests (5),
 production build (10 static pages) and desktop/mobile Playwright tests (52)
 passed. The production preview used the runner-assigned port; the existing
 development server on port 4321 was left unchanged.
+
+## Architecture diagrams and project actions · 2026-12-15
+
+Each case study now renders one project-specific inline SVG diagram instead of
+architecture cards. Every diagram keeps its own palette, texture, rounded nodes
+and shadows, with desktop and compact layouts; the compact layout is used at
+760px and below. A unit test keeps connectors, nodes and canvases in bounds and
+rejects connector labels that collide with nodes or canvas edges. Connector
+labels carry a shared plate size, so the geometry test and the renderer agree.
+
+Fixes from visual review: the Ask Your Corpus diagram connects React directly to
+the LLM providers, because the BYOK key is client-side configuration rather than
+a service; its legend note explains the dashed browser path. FAQSense gained
+space around the “Shared retrieval core” heading, connector labels are larger on
+compact layouts, and return-path labels now sit on their own connectors instead
+of floating beside them. SVG `<title>` tooltips were removed so hovering a node
+never covers the artwork; the diagram exposes one `aria-label` and a described
+node list instead.
+
+Homepage project cards place “View project” and the repository/demo links in one
+action row, vertically centred, with 44px targets. The row wraps only when the
+card is too narrow for both. Repository links use a branch icon. Scheme Saathi’s
+preview now shows its text chat instead of a voice waveform, matching its case
+study. Clickable previews never wrap an interactive control.
+
+Playwright’s preview server passes `--ignore-lock`. Astro 7 auto-backgrounds
+`astro preview` when an agent runs it, which made Playwright report that the web
+server exited early; the flag keeps one foreground server for the run.
+
+Verification: formatting, lint, Astro/TypeScript checks, unit tests (9),
+production build (10 static pages) and desktop/mobile Playwright tests (58)
+passed. Screenshots at 1366px, 390px and 320px were reviewed; they confirm
+aligned action rows, single-row actions at 1366/390, wrapping at 320 with 44px
+targets, and connector labels clear of nodes.
+
+## Selected Work filters · 2026-12-15
+
+The Selected Work filter is a row of compact pills instead of a segmented
+control: forest green (`--pine`) for the active filter, a `--rule` outline for
+inactive ones, 44px targets, and 150ms background/border/colour transitions on
+hover, focus and selection. The group sits beside the heading on desktop and
+stacks below it at 570px and narrower. “AI & retrieval” is now “Applied AI”.
+Filtering still uses the same radio inputs, so behaviour and the no-JavaScript
+fallback are unchanged; the pills wrap rather than overflow at 320px.
+
+Verification: formatting, lint, Astro/TypeScript checks, unit tests (9),
+production build (10 static pages) and desktop/mobile Playwright tests (64)
+passed, including new checks for pill styling, heading placement and 320px fit.
+
+## Interaction feedback · 2026-12-15
+
+Case studies mark Work as the current location: the header link carries
+`aria-current="location"`, which shows the same oxide underline used for hover
+and keyboard focus. On the homepage the underline follows native `:target`, so
+it appears after a section link is used without tracking manual scrolling.
+
+Linked project previews gain one soft shadow that deepens on hover or focus. The
+artwork lift now applies only to linked previews and only on devices with a fine
+pointer, so the interactive eHRS roster no longer shifts while its radios are
+used. Certificate thumbnails scale to 1.02 on fine-pointer hover and on keyboard
+focus while their caption stays put; the focus outline remains around the link.
+
+CTA arrows move 3px in their pointing direction (right, up-right, down) with
+`transform`, leaving the label and hit area unchanged. The gallery primary
+action and filter pills scale to 0.97 while pressed. Reduced motion keeps the
+underline, colour and focus feedback but removes the new transforms and their
+transitions; the rules are scoped to these controls, so the astronaut animation
+keeps its existing reduced-motion behaviour. Skill chips were left alone.
+
+Verification: formatting, lint, Astro/TypeScript checks, unit tests (9),
+production build (10 static pages) and desktop/mobile Playwright tests (76)
+passed, including new coverage for the Work indicator, `:target`, preview
+shadow, steady roster, arrow motion, press scale, certificate focus and reduced
+motion.

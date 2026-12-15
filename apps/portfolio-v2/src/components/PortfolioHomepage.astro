@@ -5,6 +5,7 @@ interface Props {
 const { storybook = false } = Astro.props;
 
 import { getEntry } from "astro:content";
+import SiteHeader from "./SiteHeader.astro";
 import ContactFooter from "./ContactFooter.astro";
 import PersonalBackground from "./PersonalBackground.astro";
 import ProjectGallery from "./ProjectGallery.astro";
@@ -44,41 +45,7 @@ const resume =
       Skip to content
     </a>
     <div class="shell">
-      <header id="top">
-        <a class="brand" href="#main" aria-label={name + ", introduction"}>
-          Mukthanand
-        </a>
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-label="Open navigation"
-          aria-controls="primary-navigation"
-          aria-expanded="false"
-          hidden
-        >
-          <span class="menu-icon" aria-hidden="true"></span>
-        </button>
-        <nav id="primary-navigation" aria-label="Primary">
-          <a class="mobile-only" href="#main">
-            Home
-          </a>
-          <a href="#selected-work">Work</a>
-          <a href="#capabilities-title">Skills</a>
-          <a href="#experience-title">Experience</a>
-          <a class="mobile-only" href="#about-me">
-            About
-          </a>
-          <a class="mobile-only" href="#education">
-            Education
-          </a>
-          <a class="mobile-only" href="#contact">
-            Contact
-          </a>
-        </nav>
-        <a class="desk" href="#contact">
-          Get in touch ↗
-        </a>
-      </header>
+      <SiteHeader {name} />
       <main id="main" tabindex="-1">
         <div class:list={["profile-cover", { storybook }]}>
           <div class="profile-illustration">
@@ -121,12 +88,16 @@ const resume =
                 </svg>
                 <span>{location}</span>
               </p>
+              <div class="profile-links">
+                <a href="https://github.com/Mukthanand21">GitHub ↗</a>
+                <a href="https://linkedin.com/in/mukthanand21">LinkedIn ↗</a>
+              </div>
             </div>
             <div class="profile-copy">
               <p>
-                I build web applications and the systems behind them. At Swecha,
-                I worked on getting readers from a search query to the right
-                passage.
+                I build full-stack applications, backend APIs and AI-powered
+                search tools. I also contribute to open-source projects, from
+                software for medical camps to animations that teach math.
               </p>
               <div class="actions">
                 <a class="button" href="#selected-work">
@@ -183,68 +154,6 @@ const resume =
     </div>
     <ContactFooter {name} {location} {email} {resume} />
     <script>
-      const header = document.querySelector<HTMLElement>("header#top");
-      const menuButton =
-        header?.querySelector<HTMLButtonElement>(".menu-toggle");
-      const navigation = header?.querySelector<HTMLElement>(
-        "#primary-navigation",
-      );
-
-      if (!header || !menuButton || !navigation) {
-        throw new Error("The primary navigation controls are missing.");
-      }
-
-      function setupMobileNavigation(
-        header: HTMLElement,
-        menuButton: HTMLButtonElement,
-        navigation: HTMLElement,
-      ) {
-        const mobile = window.matchMedia("(max-width: 800px)");
-
-        function setExpanded(expanded: boolean) {
-          menuButton.setAttribute("aria-expanded", String(expanded));
-          menuButton.setAttribute(
-            "aria-label",
-            expanded ? "Close navigation" : "Open navigation",
-          );
-          navigation.hidden = mobile.matches && !expanded;
-        }
-
-        function syncViewport() {
-          header.toggleAttribute("data-mobile-menu-ready", mobile.matches);
-          menuButton.hidden = !mobile.matches;
-          if (!mobile.matches) setExpanded(false);
-          else
-            navigation.hidden =
-              menuButton.getAttribute("aria-expanded") !== "true";
-        }
-
-        menuButton.addEventListener("click", () => {
-          setExpanded(menuButton.getAttribute("aria-expanded") !== "true");
-        });
-
-        navigation.addEventListener("click", (event) => {
-          if (event.target instanceof Element && event.target.closest("a")) {
-            setExpanded(false);
-          }
-        });
-
-        document.addEventListener("keydown", (event) => {
-          if (
-            event.key === "Escape" &&
-            menuButton.getAttribute("aria-expanded") === "true"
-          ) {
-            setExpanded(false);
-            menuButton.focus();
-          }
-        });
-
-        mobile.addEventListener("change", syncViewport);
-        syncViewport();
-      }
-
-      setupMobileNavigation(header, menuButton, navigation);
-
       const roleRotator = document.querySelector<HTMLElement>(".role-rotator");
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
@@ -263,7 +172,11 @@ const resume =
       let roleTimer: number | undefined;
 
       function activateRole(index: number) {
-        roleWords[activeRoleIndex].classList.remove("is-active");
+        if (index === activeRoleIndex) return;
+        roleRotator
+          ?.querySelector(".is-leaving")
+          ?.classList.remove("is-leaving");
+        roleWords[activeRoleIndex].classList.replace("is-active", "is-leaving");
         activeRoleIndex = index;
         roleWords[activeRoleIndex].classList.add("is-active");
       }
@@ -293,33 +206,6 @@ const resume =
 </html>
 
 <style>
-  header {
-    position: relative;
-  }
-  header .desk {
-    border: 1px solid #c5c7b1;
-    border-radius: 2rem;
-    padding: 0.45rem 0.9rem;
-    font-size: 0.85rem;
-    font-weight: 550;
-  }
-  header nav a {
-    position: relative;
-  }
-  header nav a::after {
-    content: "";
-    position: absolute;
-    bottom: 4px;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: var(--oxide);
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-  header nav a:is(:hover, :focus-visible)::after {
-    transform: scaleX(1);
-  }
   .profile-cover {
     padding: 0.15rem 0 clamp(1.6rem, 3vw, 2.8rem);
   }
@@ -378,6 +264,17 @@ const resume =
     color: var(--muted);
     font: 450 0.84rem/1.4 var(--sans);
   }
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .profile-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.84rem;
+  }
   .profile-location svg {
     width: 0.9rem;
     height: 0.9rem;
@@ -390,19 +287,28 @@ const resume =
   }
   .role-rotator {
     display: inline-grid;
+    overflow: clip;
     vertical-align: baseline;
   }
   .role-word {
     grid-area: 1 / 1;
     opacity: 0;
-    transform: translateY(0.35em);
-    transition:
-      opacity 360ms ease,
-      transform 360ms ease;
+    transform: translateY(100%);
   }
   .role-word.is-active {
     opacity: 1;
     transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .role-word.is-leaving {
+      transform: translateY(-100%);
+    }
+    .role-word.is-active,
+    .role-word.is-leaving {
+      transition:
+        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 320ms ease-out;
+    }
   }
   .visually-hidden {
     position: absolute;
@@ -523,9 +429,31 @@ const resume =
     background: var(--pine);
     color: var(--paper);
     text-decoration: none;
+    transition:
+      background-color 150ms ease,
+      transform 150ms ease;
   }
   .button:hover {
     background: var(--ink);
+  }
+  .button span[aria-hidden="true"] {
+    transition: transform 150ms ease;
+  }
+  .button:is(:hover, :focus-visible) span[aria-hidden="true"] {
+    transform: translateY(3px);
+  }
+  .button:active {
+    transform: scale(0.97);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .button,
+    .button span[aria-hidden="true"] {
+      transition: none;
+    }
+    .button:is(:hover, :focus-visible) span[aria-hidden="true"],
+    .button:active {
+      transform: none;
+    }
   }
   @media (max-width: 780px) {
     .profile-text {

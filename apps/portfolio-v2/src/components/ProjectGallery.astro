@@ -2,17 +2,26 @@
 import ProjectPreview from "./ProjectPreview.astro";
 import type { ProjectPreviewId } from "../data/project-previews";
 
-const projects: Array<{
+interface ExternalLink {
+  label: string;
+  href: string;
+  kind: "repository" | "demo";
+}
+
+interface GalleryProject {
   id: string;
   previewId: ProjectPreviewId;
   name: string;
   group: string;
   tools: string;
   summary: string;
-  url: string;
-  link: string;
   detailUrl: string;
-}> = [
+  repositories: ExternalLink[];
+  demo?: ExternalLink;
+  interactivePreview?: boolean;
+}
+
+const projects: GalleryProject[] = [
   {
     id: "ask-your-corpus",
     previewId: "ask-your-corpus",
@@ -21,9 +30,14 @@ const projects: Array<{
     tools: "PostgreSQL · pg_trgm",
     summary:
       "I connected hybrid document retrieval to the reader. Word and trigram matches help surface passages even when spelling varies.",
-    url: "https://code.swecha.org/corpus/corpus-client-app",
-    link: "Client repository",
     detailUrl: "/projects/ask-your-corpus/",
+    repositories: [
+      {
+        label: "Client repo",
+        href: "https://code.swecha.org/corpus/corpus-client-app",
+        kind: "repository",
+      },
+    ],
   },
   {
     id: "swecha-ehrs",
@@ -33,9 +47,20 @@ const projects: Array<{
     tools: "React · TypeScript",
     summary:
       "I contributed interface changes and unit tests for doctor unregistration in a shared medical-camp application.",
-    url: "https://code.swecha.org/healthcare/medical-camp/ehrs-frontend-vite",
-    link: "Frontend source",
     detailUrl: "/projects/swecha-ehrs/",
+    repositories: [
+      {
+        label: "Frontend",
+        href: "https://code.swecha.org/healthcare/medical-camp/ehrs-frontend-vite",
+        kind: "repository",
+      },
+      {
+        label: "Backend",
+        href: "https://code.swecha.org/healthcare/medical-camp/ehrs-fastapi",
+        kind: "repository",
+      },
+    ],
+    interactivePreview: true,
   },
   {
     id: "scheme-saathi",
@@ -45,9 +70,19 @@ const projects: Array<{
     tools: "Python · Telegram",
     summary:
       "A Telugu-first assistant for small business owners navigating government schemes and eligibility.",
-    url: "https://t.me/scheme_saathi_bot",
-    link: "Telegram bot",
     detailUrl: "/projects/scheme-saathi/",
+    repositories: [
+      {
+        label: "Repository",
+        href: "https://github.com/Mukthanand21/Scheme-Saathi",
+        kind: "repository",
+      },
+    ],
+    demo: {
+      label: "Demo",
+      href: "https://t.me/scheme_saathi_bot",
+      kind: "demo",
+    },
   },
   {
     id: "faqsense",
@@ -57,9 +92,19 @@ const projects: Array<{
     tools: "FAISS · Streamlit",
     summary:
       "A semantic FAQ assistant that retrieves related entries as context for answer generation.",
-    url: "https://faqsense.streamlit.app/",
-    link: "Streamlit app",
     detailUrl: "/projects/faqsense/",
+    repositories: [
+      {
+        label: "Repository",
+        href: "https://github.com/Mukthanand21/FAQSense",
+        kind: "repository",
+      },
+    ],
+    demo: {
+      label: "Demo",
+      href: "https://faqsense.streamlit.app/",
+      kind: "demo",
+    },
   },
   {
     id: "mediflow",
@@ -69,9 +114,14 @@ const projects: Array<{
     tools: "Flask · PostgreSQL",
     summary:
       "A pharmacy management project connecting inventory, sales and stock planning.",
-    url: "https://github.com/Mukthanand21/MediFlow.ai",
-    link: "Repository",
     detailUrl: "/projects/mediflow-ai/",
+    repositories: [
+      {
+        label: "Repository",
+        href: "https://github.com/Mukthanand21/MediFlow.ai",
+        kind: "repository",
+      },
+    ],
   },
   {
     id: "manim",
@@ -81,12 +131,47 @@ const projects: Array<{
     tools: "Python · Manim",
     summary:
       "At Skillbanc I contributed reusable animation scenes for school mathematics.",
-    url: "https://github.com/Skillbanc/manim-templates",
-    link: "Upstream templates",
     detailUrl: "/projects/manim-templates/",
+    repositories: [
+      {
+        label: "Upstream",
+        href: "https://github.com/Skillbanc/manim-templates",
+        kind: "repository",
+      },
+    ],
   },
 ];
 ---
+
+<svg class="icon-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="icon-repository" viewBox="0 0 16 16">
+      <g
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.2"
+        stroke-linecap="round"
+      >
+        <circle cx="4.5" cy="3.9" r="1.5"></circle>
+        <circle cx="4.5" cy="12.1" r="1.5"></circle>
+        <circle cx="11.5" cy="3.9" r="1.5"></circle>
+        <path d="M4.5 5.4v5.2"></path>
+        <path d="M11.5 5.4v1.3a2 2 0 0 1-2 2H6.1"></path>
+      </g>
+    </symbol>
+    <symbol id="icon-demo" viewBox="0 0 16 16">
+      <circle
+        cx="8"
+        cy="8"
+        r="5.75"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.2"
+      ></circle>
+      <path d="M6.6 5.45 10.5 8l-3.9 2.55V5.45Z" fill="currentColor"></path>
+    </symbol>
+  </defs>
+</svg>
 
 <section class="gallery" id="other-projects" aria-labelledby="selected-work">
   <div class="head">
@@ -95,7 +180,7 @@ const projects: Array<{
     </h2>
     <fieldset>
       <legend>Filter projects</legend>
-      {["All projects", "Applications", "AI & retrieval"].map((label, i) => (
+      {["All projects", "Applications", "Applied AI"].map((label, i) => (
         <label>
           <input
             type="radio"
@@ -120,23 +205,64 @@ const projects: Array<{
         group,
         tools,
         summary,
-        url,
-        link,
         detailUrl,
+        repositories,
+        demo,
+        interactivePreview,
       }) => (
         <article id={id} class={group}>
-          <ProjectPreview projectId={previewId} />
+          {interactivePreview ? (
+            <ProjectPreview projectId={previewId} />
+          ) : (
+            <a
+              class="preview-link"
+              href={detailUrl}
+              aria-label={`View ${name} project`}
+            >
+              <ProjectPreview projectId={previewId} />
+            </a>
+          )}
           <small class="tools">{tools}</small>
-          <h3>{name}</h3>
+          <h3>
+            <a href={detailUrl}>{name}</a>
+          </h3>
           <p class="summary">{summary}</p>
-          <div class="links">
-            {detailUrl && <a href={detailUrl}>Case study ↗</a>}
-            <a href={url}>{link} ↗</a>
-            {id === "swecha-ehrs" && (
-              <a href="https://code.swecha.org/healthcare/medical-camp/ehrs-fastapi">
-                Backend ↗
-              </a>
-            )}
+          <div class="card-actions">
+            <a class="primary" href={detailUrl}>
+              View project <span aria-hidden="true">→</span>
+            </a>
+            <div class="secondary">
+              {repositories.map(({ label, href }) => (
+                <a href={href}>
+                  <svg
+                    class="secondary-icon"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="#icon-repository" />
+                  </svg>
+                  {label}
+                  <span class="external" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              ))}
+              {demo && (
+                <a href={demo.href}>
+                  <svg
+                    class="secondary-icon"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <use href="#icon-demo" />
+                  </svg>
+                  {demo.label}
+                  <span class="external" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              )}
+            </div>
           </div>
         </article>
       ),
@@ -144,18 +270,20 @@ const projects: Array<{
   </div>
 </section>
 <style>
+  .icon-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
   .gallery {
     border-top: 1px solid var(--rule);
     padding: clamp(1.6rem, 3vw, 2.8rem) 0;
   }
-  .head,
-  .head fieldset,
-  .links {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-  }
   .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
     gap: 0.7rem;
   }
@@ -171,11 +299,13 @@ const projects: Array<{
     font-weight: 400;
   }
   .head fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
     border: 0;
-    padding: 3px;
+    padding: 0;
     margin: 0;
-    background: #e7e5d7;
-    border-radius: 0.7rem;
+    min-width: 0;
   }
   .head legend {
     position: absolute;
@@ -186,10 +316,29 @@ const projects: Array<{
   }
   .head label {
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
     cursor: pointer;
-    padding: 0.6rem 0.75rem;
-    border-radius: 0.5rem;
-    font-size: 0.83rem;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      transform 150ms ease;
+  }
+  .head label:hover {
+    background: #e7e5d7;
+    border-color: var(--pine);
   }
   .head input {
     position: absolute;
@@ -197,10 +346,19 @@ const projects: Array<{
   }
   .head label:has(:checked) {
     background: var(--pine);
-    color: white;
+    border-color: var(--pine);
+    color: var(--paper);
+  }
+  .head label:has(:checked):hover {
+    background: var(--ink);
+    border-color: var(--ink);
   }
   .head label:has(:focus-visible) {
     outline: 3px solid var(--oxide);
+    outline-offset: 2px;
+  }
+  .head label:active {
+    transform: scale(0.97);
   }
   .note,
   .tools {
@@ -224,6 +382,23 @@ const projects: Array<{
     flex-direction: column;
     min-width: 0;
   }
+  .preview-link {
+    display: block;
+    border-radius: 0.6rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .preview-link :global(.preview) {
+    box-shadow: 0 3px 12px #1d302914;
+    transition: box-shadow 200ms ease;
+  }
+  .preview-link:is(:hover, :focus-visible) :global(.preview) {
+    box-shadow: 0 9px 22px #1d302921;
+  }
+  .preview-link:focus-visible {
+    outline: 3px solid var(--oxide);
+    outline-offset: 3px;
+  }
   .tools {
     margin: 0.8rem 0 0.35rem;
     color: var(--muted);
@@ -234,22 +409,100 @@ const projects: Array<{
     letter-spacing: -0.055em;
     line-height: 1.1;
   }
+  article h3 a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-decoration: none;
+  }
+  article h3 a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
   .summary {
     font-size: 0.93rem;
     line-height: 1.45;
     margin: 0.5rem 0;
     color: var(--muted);
   }
-  .links {
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 0.9rem;
     margin-top: auto;
-    gap: 0.75rem;
+    padding-top: 0.4rem;
   }
-  .links a {
+  .primary {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    width: fit-content;
     min-height: 44px;
-    font-size: 0.83rem;
+    padding: 0.55rem 1rem;
+    border-radius: 2rem;
+    background: var(--pine);
+    color: var(--paper);
+    font-size: 0.84rem;
     font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      transform 150ms ease;
+  }
+  .primary:hover {
+    background: var(--ink);
+  }
+  .primary:focus-visible {
+    outline: 3px solid var(--oxide);
+    outline-offset: 3px;
+  }
+  .primary span[aria-hidden="true"] {
+    transition: transform 150ms ease;
+  }
+  .primary:is(:hover, :focus-visible) span[aria-hidden="true"] {
+    transform: translateX(3px);
+  }
+  .primary:active {
+    transform: scale(0.97);
+  }
+  .secondary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.9rem;
+    min-height: 44px;
+  }
+  .secondary a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    min-height: 44px;
+    color: var(--pine);
+    font-size: 0.79rem;
+    font-weight: 560;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .secondary a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .secondary a:is(:hover, :focus-visible) .external {
+    transform: translate(2px, -2px);
+  }
+  .secondary-icon {
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+  .external {
+    color: var(--muted);
+    font-size: 0.78rem;
+    transition: transform 150ms ease;
   }
   @media (max-width: 900px) {
     .wall {
@@ -261,11 +514,25 @@ const projects: Array<{
       grid-template-columns: 1fr;
       gap: 1.2rem;
     }
-    .head label {
-      min-height: 44px;
-    }
     .head {
-      align-items: start;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .preview-link :global(.preview),
+    .primary,
+    .primary span[aria-hidden="true"],
+    .external,
+    .head label {
+      transition: none;
+    }
+    .primary:is(:hover, :focus-visible) span[aria-hidden="true"],
+    .secondary a:is(:hover, :focus-visible) .external,
+    .primary:active,
+    .head label:active {
+      transform: none;
     }
   }
 </style>

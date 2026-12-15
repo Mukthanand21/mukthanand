@@ -43,25 +43,7 @@ const isDetail = variant === "detail";
     )}
     {projectId === "scheme-saathi" && (
       <div class="chat">
-        {isDetail ? (
-          <span>Scheme Saathi · Telegram</span>
-        ) : (
-          <div class="voice">
-            <svg viewBox="0 0 150 40" aria-hidden="true">
-              {[
-                9, 20, 12, 26, 34, 20, 12, 29, 16, 38, 24, 10, 16, 26, 32, 15,
-                7, 12, 5,
-              ].map((height, index) => (
-                <path
-                  d={`M${6 + index * 7} ${20 - height / 2}v${height}`}
-                  stroke="currentColor"
-                  stroke-width="3.5"
-                  stroke-linecap="round"
-                />
-              ))}
-            </svg>
-          </div>
-        )}
+        <span>Scheme Saathi · Telegram</span>
         <span>Which documents do I need?</span>
       </div>
     )}
@@ -169,17 +151,6 @@ const isDetail = variant === "detail";
   }
   .preview small {
     font: 0.71rem/1.5 var(--mono);
-  }
-  .voice {
-    width: 65%;
-    padding: 0.5rem 0.7rem;
-    transform: rotate(-4deg);
-    border-radius: 1rem 1rem 1rem 0.2rem;
-    background: #743f32;
-    color: #ffe6c5;
-  }
-  .voice svg {
-    display: block;
   }
   .chat span {
     display: block;
@@ -291,8 +262,12 @@ const isDetail = variant === "detail";
     .preview > :first-child {
       transition: translate 0.2s ease-out;
     }
-    :global(article:hover) .preview > :first-child,
-    :global(article:focus-within) .preview > :first-child {
+    :global(.preview-link:focus-visible) .preview > :first-child {
+      translate: 0 -2px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    :global(.preview-link:hover) .preview > :first-child {
       translate: 0 -2px;
     }
   }
