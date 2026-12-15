@@ -2,6 +2,7 @@
 
 The brand marks are hosted locally and retain their brand colors.
 
+- [Java](https://github.com/devicons/devicon/blob/v2.16.0/icons/java/java-original.svg) comes from Devicon v2.16.0 under the MIT license in `DEVICON-LICENSE.txt`.
 - The new `c`, `javascript`, `fastapi`, `mysql`, `gitlab`, `docker`, `linux`,
   `typescript`, `tailwindcss`, `bruno`, and `postman` SVGs were downloaded from
   [cdn.simpleicons.org](https://cdn.simpleicons.org/) on 2026-12-14 and are

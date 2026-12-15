@@ -933,6 +933,9 @@ test("shows the requested technical-skill categories and tools", async ({
   ]);
   for (const tool of [
     "Java",
+    "SQL",
+    "REST APIs",
+    "Git",
     "FastAPI",
     "Data Structures & Algorithms",
     "MySQL",
@@ -947,8 +950,11 @@ test("shows the requested technical-skill categories and tools", async ({
   }
   for (const tool of [
     "Python",
+    "Java",
+    "Git",
     "C",
     "JavaScript",
+    "SQL",
     "FastAPI",
     "Flask",
     "PostgreSQL",
