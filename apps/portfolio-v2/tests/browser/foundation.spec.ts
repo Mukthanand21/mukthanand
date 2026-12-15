@@ -461,7 +461,8 @@ test("keeps all section links available on narrow screens", async ({
   const navigation = header.getByRole("navigation", { name: "Primary" });
   await expect(brand).toHaveText("Mukthanand");
   await expect(brand.locator("span")).toHaveCount(0);
-  await expect(header.locator(".menu-toggle")).toBeHidden();
+  await expect(header.getByLabel("Open navigation")).toBeHidden();
+  await expect(header.getByLabel("Close navigation")).toBeHidden();
   await expect(navigation).toBeVisible();
   const links = navigation.getByRole("link");
   await expect(links).toHaveText(navigationItems.map(({ name }) => name));
@@ -789,7 +790,8 @@ test("keeps only primary links in the desktop header", async ({ page }) => {
     "Skills",
     "Experience",
   ]);
-  await expect(header.locator(".menu-toggle")).toBeHidden();
+  await expect(header.getByLabel("Open navigation")).toBeHidden();
+  await expect(header.getByLabel("Close navigation")).toBeHidden();
 });
 
 test("lazy-loads skill icons below the hero", async ({ page }) => {
@@ -1109,4 +1111,42 @@ test("stacks mobile skill headings above their tools", async ({ page }) => {
     if (!heading || !tools) throw new Error("Skill group is missing content");
     expect(heading.y + heading.height).toBeLessThanOrEqual(tools.y);
   }
+});
+
+test("serves the portfolio icons and sharing image", async ({ page }) => {
+  await page.goto("/");
+  for (const selector of [
+    'link[rel="icon"][type="image/svg+xml"]',
+    'link[rel="apple-touch-icon"]',
+    'meta[property="og:image"]',
+  ]) {
+    const asset = await page
+      .locator(selector)
+      .evaluate((el) => el.getAttribute("href") ?? el.getAttribute("content"));
+    expect(asset).toBeTruthy();
+    const response = await page.request.get(asset!);
+    expect(response.ok()).toBe(true);
+    expect(response.headers()["content-type"]).toMatch(/^image\//);
+  }
+});
+
+test.describe("footer signature", () => {
+  test.use({ javaScriptEnabled: true });
+  test("replays on demand and stays visible with reduced motion", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/");
+    const replay = page.getByRole("button", {
+      name: "Replay handwritten signature",
+    });
+    const name = page.locator(".signature span");
+    await replay.scrollIntoViewIfNeeded();
+    await expect(name).toHaveCSS("opacity", "1");
+    await replay.press("Enter");
+    await expect(name).toHaveCSS("opacity", "0");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(replay).toBeHidden();
+    await expect(name).toHaveCSS("opacity", "1");
+  });
 });

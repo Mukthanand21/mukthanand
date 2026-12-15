@@ -1,4 +1,5 @@
 ---
+import BrowserIdentity from "./BrowserIdentity.astro";
 import type { CollectionEntry } from "astro:content";
 import ArchitectureDiagram from "./ArchitectureDiagram.astro";
 import SiteHeader from "./SiteHeader.astro";
@@ -39,10 +40,10 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fbf6e9" />
-    <meta name="description" content={`${title}: ${summary}`} />
-    <meta name="robots" content="noindex" />
-    <title>{title} · Mukthanand Reddy Marri</title>
+    <BrowserIdentity
+      title={`${title} · Mukthanand Reddy Marri`}
+      description={summary}
+    />
   </head>
   <body class="case-study">
     <a class="skip" href="#main">

@@ -1,4 +1,5 @@
 ---
+import BrowserIdentity from "./BrowserIdentity.astro";
 import SocialLinks from "./SocialLinks.astro";
 interface Props {
   storybook?: boolean;
@@ -33,13 +34,10 @@ const resume =
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fbf6e9" />
-    <meta
-      name="description"
-      content="Mukthanand Reddy Marri, a software engineer in Hyderabad working across backend systems, web applications and applied AI."
+    <BrowserIdentity
+      title={`${name} · Software Engineer`}
+      description="Mukthanand Reddy Marri, a software engineer in Hyderabad working across backend systems, web applications and applied AI."
     />
-    <meta name="robots" content="noindex" />
-    <title>{name} · Software Engineer</title>
   </head>
   <body>
     <a class="skip" href="#main">

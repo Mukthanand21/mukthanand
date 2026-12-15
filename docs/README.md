@@ -253,3 +253,17 @@ production build (10 static pages) and desktop/mobile Playwright tests (76)
 passed, including new coverage for the Work indicator, `:target`, preview
 shadow, steady roster, arrow motion, press scale, certificate focus and reduced
 motion.
+
+## V2 browser identity
+
+The favicon uses an ivory italic serif M with a peach finishing stroke on pine, echoing the Field Notes headings. From `apps/portfolio-v2/`, run `node scripts/render-identity.mjs` with Playwright Chromium installed to regenerate the PNG icons and 1200 × 630 social preview. The renderer uses the local JPG and fonts. Run `npm run build` afterward.
+
+Set `SITE_URL` to the public V2 origin before building for deployment. Vercel's production domain is the fallback. Local builds without either setting use root-relative image paths and omit the Open Graph page URL. The existing noindex setting remains in place.
+
+Verified all ten generated pages with a test origin using `SITE_URL=https://portfolio.example npm run build`. The normal build, lint and nine unit tests passed. Astro reported one existing clipboard compatibility hint. Live sharing previews remain unverified.
+
+## Footer signature and browser verification
+
+The existing signature draws once when it scrolls into view. The replay button supports touch and keyboard input. Reduced motion leaves the complete signature visible and hides the replay button.
+
+From `apps/portfolio-v2/`, `npm run format:check`, `npm run lint`, `npm test`, `npm run build` and `npm run test:e2e` passed (9 unit and 80 browser tests). The first browser run exposed a selector matching both navigation buttons. The updated tests check the opener and closer individually and cover signature replay, reduced motion and browser identity assets. `npm run check` reported no errors or warnings and one deprecation hint for the legacy clipboard fallback.

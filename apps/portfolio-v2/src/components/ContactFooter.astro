@@ -57,14 +57,26 @@ const { name, location, email, resume } = Astro.props;
         <p class="feedback" role="status"></p>
       </div>
       <div class="signature">
+        <button
+          type="button"
+          class="replay"
+          aria-label="Replay handwritten signature"
+          hidden
+        ></button>
         <svg viewBox="0 0 210 100" aria-hidden="true" focusable="false">
           <g fill="none" stroke-linecap="round" stroke-linejoin="round">
             <path
               d="M8 80q21-2 38-24c18-25 26-45 20-48-8-3-27 54-29 68 15-22 42-62 49-62 5 0-7 38-13 56 21-26 50-62 54-58 5 6-17 46-18 57-1 8 14 3 30-8s35-16 46-13"
+              pathLength="1"
               stroke="#eadfb9"
               stroke-width="3.5"
             />
-            <path d="M72 87q49-18 123-16" stroke="#d9a17b" stroke-width="1.5" />
+            <path
+              d="M72 87q49-18 123-16"
+              pathLength="1"
+              stroke="#d9a17b"
+              stroke-width="1.5"
+            />
           </g>
         </svg>
         <span>{name}</span>
@@ -166,6 +178,70 @@ const { name, location, email, resume } = Astro.props;
       }
     });
   }
+
+  const signature = document.querySelector<HTMLElement>(".closing .signature");
+  if (signature && "IntersectionObserver" in window) setupSignature(signature);
+
+  function setupSignature(signature: HTMLElement) {
+    const replay = signature.querySelector<HTMLButtonElement>(".replay")!;
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const [initial, underline] = signature.querySelectorAll("path");
+    const name = signature.querySelector("span")!;
+    const location = signature.querySelector("small")!;
+    let animations: Animation[] = [];
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        animations.forEach((animation) => animation.play());
+      }
+    });
+
+    function prepare() {
+      const stroke = [
+        { strokeDasharray: "1 1", strokeDashoffset: "1", opacity: 0 },
+        {
+          strokeDasharray: "1 1",
+          strokeDashoffset: "0.99",
+          opacity: 1,
+          offset: 0.02,
+        },
+        { strokeDasharray: "1 1", strokeDashoffset: "0", opacity: 1 },
+      ];
+      const fade = [
+        { opacity: 0, transform: "translateY(4px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ];
+      const timing = { fill: "backwards" as const, easing: "ease-out" };
+      animations = [
+        initial.animate(stroke, {
+          ...timing,
+          duration: 980,
+          easing: "cubic-bezier(.37,.1,.35,1)",
+        }),
+        underline.animate(stroke, { ...timing, delay: 870, duration: 390 }),
+        name.animate(fade, { ...timing, delay: 1050, duration: 340 }),
+        location.animate(fade, { ...timing, delay: 1260, duration: 340 }),
+      ];
+    }
+    function syncMotion() {
+      observer.disconnect();
+      animations.forEach((animation) => animation.cancel());
+      replay.hidden = !motion.matches;
+      if (!motion.matches) return;
+      prepare();
+      animations.forEach((animation) => animation.pause());
+      observer.observe(signature);
+    }
+    replay.addEventListener("click", () => {
+      observer.disconnect();
+      animations.forEach((animation) => {
+        animation.currentTime = 0;
+        animation.play();
+      });
+    });
+    motion.addEventListener("change", syncMotion);
+    syncMotion();
+  }
 </script>
 <style>
   .closing {
@@ -223,7 +299,7 @@ const { name, location, email, resume } = Astro.props;
     align-items: center;
     min-height: 44px;
   }
-  button {
+  [data-copy-address] {
     font: inherit;
     font-size: 0.85rem;
     background: transparent;
@@ -233,10 +309,10 @@ const { name, location, email, resume } = Astro.props;
     padding: 0.55rem 0.95rem;
     min-height: 44px;
   }
-  button:hover {
+  [data-copy-address]:hover {
     background: #315344;
   }
-  button:not([hidden]) {
+  [data-copy-address]:not([hidden]) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -264,13 +340,13 @@ const { name, location, email, resume } = Astro.props;
     border-color: var(--paper);
   }
   @media (prefers-reduced-motion: no-preference) {
-    button {
+    [data-copy-address] {
       transition:
         color 0.15s,
         background-color 0.15s,
         transform 0.12s;
     }
-    button:active {
+    [data-copy-address]:active {
       transform: scale(0.96);
     }
     [data-copied] .check {
@@ -299,7 +375,7 @@ const { name, location, email, resume } = Astro.props;
     .email {
       font-size: clamp(0.875rem, 4.6vw, 1rem);
     }
-    button {
+    [data-copy-address] {
       width: 44px;
       flex: none;
       padding: 0;
@@ -315,9 +391,28 @@ const { name, location, email, resume } = Astro.props;
     margin-top: 0.3rem;
   }
   .signature {
+    position: relative;
     display: grid;
     justify-items: center;
     gap: 0.12rem;
+  }
+  .replay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    z-index: 1;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .signature path:last-child {
+      transition: translate 200ms ease-out;
+    }
+    .replay:hover + svg path:last-child {
+      translate: 3px -1px;
+    }
   }
   .signature svg {
     width: clamp(7rem, 15vw, 12rem);
