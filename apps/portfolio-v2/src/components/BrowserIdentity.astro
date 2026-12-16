@@ -1,9 +1,49 @@
 ---
+import type { CollectionEntry } from "astro:content";
+import { profiles } from "../data/social-profiles";
+import { publicPaths, indexable } from "../seo";
+
 interface Props {
+  profile?: CollectionEntry<"profiles">["data"];
   title: string;
   description: string;
 }
-const { title, description } = Astro.props;
+const { title, description, profile } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const canonical = Astro.site && new URL(path, Astro.site).href;
+const allowIndex = Astro.site && indexable && publicPaths.includes(path);
+const entityId = (key: string) => `${canonical ?? ""}#${key}`;
+const graph = profile &&
+  path === "/" && {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": entityId("website"),
+        name: profile.name,
+        url: canonical,
+        creator: { "@id": entityId("person") },
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": entityId("profile"),
+        url: canonical,
+        name: title,
+        description,
+        isPartOf: { "@id": entityId("website") },
+        mainEntity: { "@id": entityId("person") },
+      },
+      {
+        "@type": "Person",
+        "@id": entityId("person"),
+        name: profile.name,
+        jobTitle: profile.role,
+        homeLocation: { "@type": "Place", name: profile.location },
+        url: canonical,
+        sameAs: profiles.map(({ href }) => href),
+      },
+    ],
+  };
 const preview = Astro.site
   ? new URL("/social-preview.jpg", Astro.site).href
   : "/social-preview.jpg";
@@ -14,7 +54,15 @@ const alt =
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta name="theme-color" content="#193e32" />
-<meta name="robots" content="noindex" />
+<meta name="robots" content={allowIndex ? "index, follow" : "noindex"} />
+{canonical && <link rel="canonical" href={canonical} />}
+{graph && (
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(graph).replaceAll("<", "\\u003c")}
+  />
+)}
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png?v=4" />
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg?v=4" />
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png" />
@@ -23,16 +71,13 @@ const alt =
 <meta property="og:site_name" content="Mukthanand Reddy Marri" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-{Astro.site && (
-  <meta
-    property="og:url"
-    content={new URL(Astro.url.pathname, Astro.site).href}
-  />
-)}
+{canonical && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={preview} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={alt} />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={preview} />
 <meta name="twitter:image:alt" content={alt} />

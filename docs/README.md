@@ -258,9 +258,23 @@ motion.
 
 The favicon uses an ivory italic serif M with a peach finishing stroke on pine, echoing the Field Notes headings. From `apps/portfolio-v2/`, run `node scripts/render-identity.mjs` with Playwright Chromium installed to regenerate the PNG icons and 1200 × 630 social preview. The renderer uses the local JPG and fonts. Run `npm run build` afterward.
 
-Set `SITE_URL` to the public V2 origin before building for deployment. Vercel's production domain is the fallback. Local builds without either setting use root-relative image paths and omit the Open Graph page URL. The existing noindex setting remains in place.
+### V2 production indexing and discovery
 
-Verified all ten generated pages with a test origin using `SITE_URL=https://portfolio.example npm run build`. The normal build, lint and nine unit tests passed. Astro reported one existing clipboard compatibility hint. Live sharing previews remain unverified.
+Run the commands below from `apps/portfolio-v2/`. Set `SITE_URL` to the final public HTTPS origin with no path. Astro uses this single value for canonical links, Open Graph URLs, social images, homepage structured data and sitemap discovery. There is no automatic hostname fallback. Without an origin the build keeps `noindex`, uses root-relative images and omits canonical links, Open Graph page URLs, the sitemap and its robots entry.
+
+Only a production build with both `VERCEL_ENV=production` and a configured `SITE_URL` enables indexing for the homepage and project collection. Keep the deployment marker scoped to production. Local and preview builds retain the three design routes from `src/designs/`. Production builds exclude them even when the origin is absent. Crawlers can read the page-level directives in every environment.
+
+Use the reserved example origin for local verification only. Inspect each build before starting the next one because Astro replaces `dist/`.
+
+```bash
+VERCEL_ENV=preview SITE_URL=https://portfolio.example npm run build
+VERCEL_ENV=production SITE_URL=https://portfolio.example npm run build
+npm run build
+```
+
+Verified generated HTML with and without an origin in preview and production, plus the default local build. All ten preview pages and all ten local pages stayed non-indexable. The seven production pages became indexable only with the origin configured. Checked canonical and social metadata, project summaries, the homepage JSON-LD graph and the seven sitemap URLs referenced through `robots.txt`. Live crawler access and social previews remain unverified.
+
+For the SEO changes, `npm run lint`, `npm run format:check`, `npm test` (9 tests) and `PLAYWRIGHT_BROWSERS_PATH=0 npm run test:e2e` (80 tests) passed. The browser suite required a local port outside the sandbox. `npm run check` reported only the existing clipboard deprecation hint.
 
 ## Footer signature and browser verification
 

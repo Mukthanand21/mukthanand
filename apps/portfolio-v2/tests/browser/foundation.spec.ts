@@ -1124,7 +1124,10 @@ test("serves the portfolio icons and sharing image", async ({ page }) => {
       .locator(selector)
       .evaluate((el) => el.getAttribute("href") ?? el.getAttribute("content"));
     expect(asset).toBeTruthy();
-    const response = await page.request.get(asset!);
+    // Verify the local build even when social metadata uses the production origin.
+    const response = await page.request.get(
+      new URL(asset!, page.url()).pathname,
+    );
     expect(response.ok()).toBe(true);
     expect(response.headers()["content-type"]).toMatch(/^image\//);
   }
