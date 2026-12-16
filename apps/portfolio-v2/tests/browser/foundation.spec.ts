@@ -386,7 +386,7 @@ test("uses the layered banner and keeps the previous homepage artwork", async ({
   for (const [index, name] of ["terminal", "build", "plan", "main"].entries()) {
     await expect(windows.nth(index)).toHaveAttribute(
       "src",
-      `/illustrations/window-${name}.png`,
+      `/illustrations/window-${name}.webp`,
     );
   }
   await expect(page.locator(".floating-robot")).toHaveAttribute(
@@ -807,6 +807,36 @@ test("lazy-loads skill icons below the hero", async ({ page }) => {
 test.describe("hero role rotation", () => {
   test.use({ javaScriptEnabled: true });
 
+  test("pauses the hero out of view and resumes the same animation", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const pilot = page.locator(".banner-frame .pilot");
+    const animation = await pilot.evaluateHandle(
+      (element) => element.getAnimations()[0],
+    );
+    const active = page.locator(".role-word.is-active");
+    await page.evaluate(() => scrollTo({ top: 2000, behavior: "instant" }));
+    await expect(pilot).toHaveCSS("animation-play-state", "paused");
+    await animation.evaluate(async (a) => {
+      await a.ready;
+    });
+    const pausedAt = await animation.evaluate((a) => Number(a.currentTime));
+    const role = await active.textContent();
+    // Wait past a full rotation interval while the role is outside the viewport.
+    await page.waitForTimeout(3000);
+    expect(await active.textContent()).toBe(role);
+    expect(await animation.evaluate((a) => Number(a.currentTime))).toBe(
+      pausedAt,
+    );
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    await expect(pilot).toHaveCSS("animation-play-state", "running");
+    await expect
+      .poll(() => animation.evaluate((a) => Number(a.currentTime)))
+      .toBeGreaterThan(pausedAt);
+    await expect(active).not.toHaveText(role!);
+  });
+
   test("cycles through the role titles", async ({ page }) => {
     await page.clock.install();
     await page.goto("/");
@@ -1009,12 +1039,12 @@ test("links the Skillbanc internship certificate", async ({ page }) => {
   );
   await expect(certificate.locator("img")).toHaveAttribute(
     "src",
-    "/credentials/skillbanc-internship-certificate.png",
+    "/credentials/skillbanc-thumb.webp",
   );
   await certificate.scrollIntoViewIfNeeded();
   await expect(certificate.locator("img")).toHaveJSProperty(
     "naturalWidth",
-    1200,
+    336,
   );
   const response = await page.request.get(
     new URL(

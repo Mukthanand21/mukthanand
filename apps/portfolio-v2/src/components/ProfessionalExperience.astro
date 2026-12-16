@@ -95,9 +95,9 @@
     </div>
     <a class="proof" href="/credentials/viswam-internship.png">
       <img
-        src="/credentials/viswam-internship.png"
-        width="868"
-        height="614"
+        src="/credentials/viswam-thumb.webp"
+        width="336"
+        height="238"
         loading="lazy"
         alt="Viswam AI internship completion certificate issued to Mukthanand Reddy Marri"
       />
@@ -136,9 +136,9 @@
     </div>
     <a class="proof" href="/credentials/skillbanc-internship-certificate.pdf">
       <img
-        src="/credentials/skillbanc-internship-certificate.png"
-        width="1200"
-        height="849"
+        src="/credentials/skillbanc-thumb.webp"
+        width="336"
+        height="238"
         loading="lazy"
         alt="Skillbanc internship completion certificate"
       />
@@ -178,27 +178,22 @@
     font: 0.75rem/1.5 var(--mono);
     color: var(--muted);
   }
-  /* Frame the original marks from the certificate images already used below. */
+  /* Small logo crops keep the full certificates out of the initial load. */
   .job h3::before {
     content: "";
     flex: none;
     width: 1.35em;
     aspect-ratio: 1;
     border-radius: 0.25em;
+    background-size: cover;
     background-repeat: no-repeat;
     box-shadow: 0 0 0 1px var(--rule);
   }
   .viswam h3::before {
-    /* 96px square at (392, 43) in the 868px certificate. */
-    background-image: url("/credentials/viswam-internship.png");
-    background-size: 904.167% auto;
-    background-position: 50.78% 8.3%;
+    background-image: url("/credentials/viswam-mark.webp");
   }
   .skillbanc h3::before {
-    /* 248px square at (54, 47) in the 1200px certificate. */
-    background-image: url("/credentials/skillbanc-internship-certificate.png");
-    background-size: 483.87% auto;
-    background-position: 5.67% 7.82%;
+    background-image: url("/credentials/skillbanc-mark.webp");
   }
   h3 {
     display: flex;

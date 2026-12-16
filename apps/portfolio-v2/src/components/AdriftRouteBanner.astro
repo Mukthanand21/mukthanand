@@ -16,7 +16,7 @@
   >
     <img
       class="floating-window"
-      src="/illustrations/window-terminal.png"
+      src="/illustrations/window-terminal.webp"
       alt=""
       aria-hidden="true"
       width="265"
@@ -31,7 +31,7 @@
   >
     <img
       class="floating-window"
-      src="/illustrations/window-build.png"
+      src="/illustrations/window-build.webp"
       alt=""
       aria-hidden="true"
       width="152"
@@ -46,7 +46,7 @@
   >
     <img
       class="floating-window"
-      src="/illustrations/window-plan.png"
+      src="/illustrations/window-plan.webp"
       alt=""
       aria-hidden="true"
       width="258"
@@ -61,7 +61,7 @@
   >
     <img
       class="floating-window"
-      src="/illustrations/window-main.png"
+      src="/illustrations/window-main.webp"
       alt=""
       aria-hidden="true"
       width="213"
@@ -631,6 +631,11 @@
     .twinkle {
       animation: none;
     }
+  }
+  .banner-frame[data-paused] *,
+  .banner-frame[data-paused] *::before,
+  .banner-frame[data-paused] *::after {
+    animation-play-state: paused !important;
   }
 </style>
 

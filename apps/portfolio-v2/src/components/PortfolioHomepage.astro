@@ -32,6 +32,14 @@ const resume =
 <!doctype html>
 <html lang="en">
   <head>
+    {Astro.url.pathname === "/" && (
+      <link
+        rel="preload"
+        as="image"
+        href="/illustrations/adrift-underlay.webp"
+        fetchpriority="high"
+      />
+    )}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <BrowserIdentity
@@ -47,7 +55,12 @@ const resume =
     <div class="shell">
       <SiteHeader {name} />
       <main id="main" tabindex="-1">
-        <div class:list={["profile-cover", { storybook }]}>
+        <div
+          class:list={[
+            "profile-cover",
+            { storybook, homepage: Astro.url.pathname === "/" },
+          ]}
+        >
           <div class="profile-illustration">
             <slot />
           </div>
@@ -94,9 +107,10 @@ const resume =
             </div>
             <div class="profile-copy">
               <p>
-                I build full-stack applications, backend APIs and AI-powered
-                search tools. I also contribute to open-source projects, from
-                software for medical camps to animations that teach math.
+                I'm a Computer Science graduate interested in building software,
+                from frontend experiences and backend systems to AI-powered
+                applications. I'm also exploring Cloud and DevOps to better
+                understand how software runs in production.
               </p>
               <div class="actions">
                 <a class="button" href="#selected-work">
@@ -153,6 +167,13 @@ const resume =
     </div>
     <ContactFooter {name} {location} {email} {resume} />
     <script>
+      import { watchVisibility } from "../visibility";
+      const banner = document.querySelector(".banner-frame");
+      if (banner) {
+        watchVisibility(banner, (visible) =>
+          banner.toggleAttribute("data-paused", !visible),
+        );
+      }
       const roleRotator = document.querySelector<HTMLElement>(".role-rotator");
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
@@ -180,26 +201,24 @@ const resume =
         roleWords[activeRoleIndex].classList.add("is-active");
       }
 
-      function startRoleRotation() {
-        if (reducedMotion.matches || roleTimer !== undefined) return;
-        roleTimer = window.setInterval(() => {
-          activateRole((activeRoleIndex + 1) % roleWords.length);
-        }, 2800);
+      let roleVisible = false;
+      function syncRotation() {
+        if (!roleVisible || reducedMotion.matches) {
+          window.clearInterval(roleTimer);
+          roleTimer = undefined;
+          if (reducedMotion.matches) activateRole(0);
+        } else if (roleTimer === undefined) {
+          roleTimer = window.setInterval(() => {
+            activateRole((activeRoleIndex + 1) % roleWords.length);
+          }, 2800);
+        }
       }
 
-      function stopRoleRotation() {
-        if (roleTimer === undefined) return;
-        window.clearInterval(roleTimer);
-        roleTimer = undefined;
-        activateRole(0);
-      }
-
-      reducedMotion.addEventListener("change", () => {
-        if (reducedMotion.matches) stopRoleRotation();
-        else startRoleRotation();
+      reducedMotion.addEventListener("change", syncRotation);
+      watchVisibility(roleRotator, (visible) => {
+        roleVisible = visible;
+        syncRotation();
       });
-
-      startRoleRotation();
     </script>
   </body>
 </html>
@@ -456,7 +475,7 @@ const resume =
       padding-top: 1.2rem;
     }
     .role {
-      margin-top: 0.75rem;
+      margin-top: var(--space-s);
     }
     .profile-location {
       margin-top: 0.25rem;
@@ -466,6 +485,47 @@ const resume =
     }
     .profile-copy p {
       margin-top: 0;
+    }
+    .homepage {
+      padding-bottom: 1.75rem;
+    }
+    .homepage .profile-text {
+      padding-top: 1rem;
+      gap: 1rem;
+    }
+    .homepage .intro {
+      display: grid;
+      row-gap: 0.375rem;
+    }
+    .homepage .role {
+      margin-top: 0.125rem;
+    }
+    .homepage .profile-location,
+    .homepage .actions {
+      margin: 0;
+    }
+    .homepage .profile-links {
+      margin-top: 0.375rem;
+    }
+    /* Keep the 44px tap target outside the social label's layout box. */
+    .homepage .profile-links :global(a) {
+      position: relative;
+      min-height: 0;
+    }
+    .homepage .profile-links :global(a)::before {
+      content: "";
+      position: absolute;
+      inset: 50% 0 auto;
+      height: 44px;
+      transform: translateY(-50%);
+    }
+    .homepage .profile-copy {
+      display: grid;
+      gap: 1rem;
+    }
+    .homepage .profile-copy p {
+      margin: 0;
+      line-height: 1.65;
     }
   }
   @media (max-width: 600px) {

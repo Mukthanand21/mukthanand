@@ -281,3 +281,36 @@ For the SEO changes, `npm run lint`, `npm run format:check`, `npm test` (9 tests
 The existing signature draws once when it scrolls into view. The replay button supports touch and keyboard input. Reduced motion leaves the complete signature visible and hides the replay button.
 
 From `apps/portfolio-v2/`, `npm run format:check`, `npm run lint`, `npm test`, `npm run build` and `npm run test:e2e` passed (9 unit and 80 browser tests). The first browser run exposed a selector matching both navigation buttons. The updated tests check the opener and closer individually and cover signature replay, reduced motion and browser identity assets. `npm run check` reported no errors or warnings and one deprecation hint for the legacy clipboard fallback.
+
+## V2 homepage performance
+
+The banner and role rotator observe their own viewport intersection and document visibility. CSS pauses the existing animation timelines. Reduced motion still disables animation and selects the first role. The homepage alone preloads the astronaut underlay. In a three-run mobile Lighthouse trial the median LCP was 2.33 s without the preload and 1.73 s with it.
+
+Asset maintenance from `apps/portfolio-v2/` uses offline tools only. Preserve the original artwork, licenses and certificate links.
+
+- Convert the four `public/illustrations/window-*.png` files to lossless WebP with alpha. All visible decoded pixels matched the originals. Combined size fell from 181,237 to 112,758 bytes.
+- Crop Viswam at (392, 43) with side 96 and Skillbanc at (54, 47) with side 248 from the original PNGs. Resize to 96 px square using Lanczos and export lossless WebP. Certificate previews use 336 px wide WebP at quality 90.
+- Keep the two full WOFF2 files for fallback and regenerate the Latin files when the originals change. The CSS ranges in `src/styles/global.css` separate the subsets from the full faces. With FontTools and Brotli available outside the app, run the following.
+
+```bash
+for font in public/fonts/{geist,NotoSerifDisplay-Italic}.woff2; do
+  python3 -m fontTools.subset "$font" --flavor=woff2 \
+    --unicodes='U+0000-024F,U+0300-036F,U+1E00-1EFF,U+2000-27FF,U+FEFF,U+FFFD' \
+    --layout-features='*' --name-IDs='*' --output-file="${font%.woff2}-latin.woff2"
+done
+```
+
+After `npm run build`, Lighthouse 13.8.0 ran against gzip-served local static snapshots, alternating the original and final builds three times per device using the same Chromium process and Lighthouse presets. These are lab medians. The local build intentionally used noindex.
+
+| Profile | Performance | LCP (ms) | CLS | TBT (ms) | Transfer (bytes) |
+| --- | --- | --- | --- | --- | --- |
+| Mobile before | 94 | 2707 | 0.00066 | 166 | 985263 |
+| Mobile after | 99 | 1731 | 0.00066 | 93 | 553078 |
+| Desktop before | 99 | 824 | 0.00075 | 0 | 985263 |
+| Desktop after | 100 | 705 | 0.00075 | 0 | 573301 |
+
+At widths of 390 and 1440 px all six project pages matched the baseline screenshots pixel for pixel under reduced motion. Homepage text and page dimensions matched. The thumbnail and logo assets changed. All previously supported characters in the rendered text retained their font metrics.
+
+Three-second Chromium samples at 390 and 1440 px measured renderer main-thread task time. Mobile visible/offscreen/hidden changed from 707/649/3 ms to 629/2/2 ms. Desktop changed from 711/743/4 ms to 636/2/60 ms. The desktop hidden sample increased despite all 20 banner animations pausing and the role remaining constant. These individual samples do not establish background CPU or battery savings. Actual tab switching was verified with Chromium outside Playwright focus emulation.
+
+From `apps/portfolio-v2/`, `npm run format:check`, `npm run lint`, `npm run check`, `npm test` (9 tests) and `PLAYWRIGHT_BROWSERS_PATH=0 npm run test:e2e` (82 tests) passed. Astro retained the existing clipboard deprecation hint. Local ports and browser execution required permission outside the sandbox. No field data was collected.
