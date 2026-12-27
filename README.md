@@ -1,6 +1,16 @@
-For Portfolio V2 on `v2/field-notes`, start with the [Field Notes workspace guide](docs/README.md). The root application documented below is Portfolio V1.
+# Portfolio V2 · Field Notes
 
-# mukthanand
+The Astro portfolio on `v2/field-notes` lives in [apps/portfolio-v2](apps/portfolio-v2/README.md). Run the commands below from the repository root with Node 24.20.0 and npm 11.19.0.
+
+```bash
+cd apps/portfolio-v2
+npm ci
+npm run dev
+```
+
+The homepage pairs six projects in Selected Work with five [open source contributions](portfolio-contributions.json) linked to their merged changes. On phones, each section starts with three entries and expands independently. See the [workspace guide](docs/README.md) for design decisions and verification results.
+
+## Portfolio V1
 
 Personal portfolio for Mukthanand Reddy, framed as a production system / status page.
 

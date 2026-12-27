@@ -314,3 +314,15 @@ At widths of 390 and 1440 px all six project pages matched the baseline screensh
 Three-second Chromium samples at 390 and 1440 px measured renderer main-thread task time. Mobile visible/offscreen/hidden changed from 707/649/3 ms to 629/2/2 ms. Desktop changed from 711/743/4 ms to 636/2/60 ms. The desktop hidden sample increased despite all 20 banner animations pausing and the role remaining constant. These individual samples do not establish background CPU or battery savings. Actual tab switching was verified with Chromium outside Playwright focus emulation.
 
 From `apps/portfolio-v2/`, `npm run format:check`, `npm run lint`, `npm run check`, `npm test` (9 tests) and `PLAYWRIGHT_BROWSERS_PATH=0 npm run test:e2e` (82 tests) passed. Astro retained the existing clipboard deprecation hint. Local ports and browser execution required permission outside the sandbox. No field data was collected.
+
+### Open source contributions and mobile project gallery · 2026-12-27
+
+[Selected Work and open source contributions](../apps/portfolio-v2/README.md#selected-work-and-open-source-contributions) share a keyboard-accessible disclosure. The gallery uses its single-column breakpoint of 570 px and Contributions uses 700 px. Each section initially shows three entries on phones. The unfiltered gallery and all contributions remain available without JavaScript.
+
+The [approved JSON](../portfolio-contributions.json) is a build input at the repository root. Five cards link to six authored GitLab MRs and one authored GitHub PR. All seven URLs returned HTTP 200 during verification. The Ask Your Corpus card covers Server !179 only. The analytics card describes one leaderboard endpoint because the caller’s rank is queried separately. The internship statistic remains 17 merged MRs pending reconciliation with the 14 publicly verified authored merges.
+
+Chromium checks at 360, 390, 430, 768, 1280 and 1440 px confirmed matching horizontal margins across Selected Work, Contributions and Technical Skills. The gallery also switched correctly at 570 and 571 px. In mobile touch emulation, expanding either section with its button centered preserved the scroll position. Collapsing moved the button by less than one CSS pixel. Contribution links and disclosure controls measured at least 44 × 44 CSS pixels.
+
+From `apps/portfolio-v2/`, run `npm run build` separately from `PLAYWRIGHT_BROWSERS_PATH=0 npm run test:e2e` because the browser suite rebuilds `dist`. The six focused gallery and contribution browser checks passed.
+
+Before commit, `npm run format:check`, `npm run lint`, `npm run check` and `npm test` (9 tests) passed. Astro retained the existing clipboard deprecation hint. `PLAYWRIGHT_BROWSERS_PATH=0 npm run test:e2e` built the site and passed all 88 browser tests.

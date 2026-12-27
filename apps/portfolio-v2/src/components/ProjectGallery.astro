@@ -1,4 +1,5 @@
 ---
+import MobileDisclosure from "./MobileDisclosure.astro";
 import ProjectPreview from "./ProjectPreview.astro";
 import type { ProjectPreviewId } from "../data/project-previews";
 
@@ -141,6 +142,7 @@ const projects: GalleryProject[] = [
     ],
   },
 ];
+const extraProjects = projects.slice(3);
 ---
 
 <svg class="icon-defs" aria-hidden="true" focusable="false">
@@ -268,6 +270,13 @@ const projects: GalleryProject[] = [
       ),
     )}
   </div>
+  <MobileDisclosure
+    controls={extraProjects.map((project) => project.id).join(" ")}
+    count={extraProjects.length}
+    noun="projects"
+    allFilter="#all"
+    breakpoint={570}
+  />
 </section>
 <style>
   .icon-defs {
@@ -377,7 +386,7 @@ const projects: GalleryProject[] = [
   .gallery:has(#applications:checked) article.ai {
     display: none;
   }
-  article {
+  article:not([hidden]) {
     display: flex;
     flex-direction: column;
     min-width: 0;

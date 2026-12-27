@@ -1,0 +1,115 @@
+[
+  {
+    "title": "Hybrid retrieval for Ask Your Corpus",
+    "description": "Built record-level APIs that rank extracted text with PostgreSQL full-text search and trigram similarity, then return neighboring segments for context.",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "pg_trgm",
+      "Pydantic"
+    ],
+    "links": [
+      {
+        "label": "Corpus Server !179",
+        "url": "https://code.swecha.org/corpus/corpus-server-app/-/merge_requests/179",
+        "status": "merged",
+        "role": "author"
+      }
+    ],
+    "repository": "Corpus Server",
+    "summary": "Combined PostgreSQL full-text search and trigram similarity to rank passages and return the surrounding text for context."
+  },
+  {
+    "title": "Doctor registration for medical camps",
+    "description": "Connected an admin dashboard to a FastAPI workflow for registering and unregistering doctors. Preserved camp visit records, blocked removal while patients were assigned, and added tests for re-registration and error handling.",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "React",
+      "TypeScript"
+    ],
+    "links": [
+      {
+        "label": "eHRS API !104",
+        "url": "https://code.swecha.org/healthcare/medical-camp/ehrs-fastapi/-/merge_requests/104",
+        "status": "merged",
+        "role": "author"
+      },
+      {
+        "label": "eHRS Web !218",
+        "url": "https://code.swecha.org/healthcare/medical-camp/ehrs-frontend-vite/-/merge_requests/218",
+        "status": "merged",
+        "role": "author"
+      }
+    ],
+    "repository": "eHRS",
+    "summary": "Built a workflow that preserves camp visit history and prevents admins from unregistering doctors with active patients."
+  },
+  {
+    "title": "Corpus analytics and leaderboard APIs",
+    "description": "Consolidated edit metrics into the user profile summary and replaced separate leaderboard routes with one endpoint for monthly rankings. The API supports category filters and returns the signed-in user’s rank outside the top ten.",
+    "technologies": [
+      "Python",
+      "FastAPI",
+      "SQLAlchemy",
+      "PostgreSQL"
+    ],
+    "links": [
+      {
+        "label": "Corpus Server !200",
+        "url": "https://code.swecha.org/corpus/corpus-server-app/-/merge_requests/200",
+        "status": "merged",
+        "role": "author"
+      },
+      {
+        "label": "Corpus Server !197",
+        "url": "https://code.swecha.org/corpus/corpus-server-app/-/merge_requests/197",
+        "status": "merged",
+        "role": "author"
+      }
+    ],
+    "repository": "Corpus Server",
+    "summary": "Moved edit metrics into user profiles and unified global and category leaderboards in one API endpoint."
+  },
+  {
+    "title": "Multilingual contribution dashboard",
+    "description": "Added English, Telugu and Hindi language switching to Contribution Analytics. Built a validator that checks locale files for missing keys and blank translations during pre-commit and project validation.",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "i18next",
+      "Node.js"
+    ],
+    "links": [
+      {
+        "label": "Contribution Analytics !38",
+        "url": "https://code.swecha.org/tools/contribution-analytics-platform/contribution-analytics-frontend/-/merge_requests/38",
+        "status": "merged",
+        "role": "author"
+      }
+    ],
+    "repository": "Contribution Analytics",
+    "summary": "Added a language switcher for English, Telugu and Hindi, plus a pre-commit check for missing or blank translations."
+  },
+  {
+    "title": "Independent scrolling in EchoMusic Desktop",
+    "description": "Made Settings categories reachable in short windows without moving the content pane. Added a Go regression test for player clearance, independent scrolling and the return to the first category.",
+    "technologies": [
+      "Go",
+      "MyGo",
+      "Bazel"
+    ],
+    "links": [
+      {
+        "label": "EchoMusic Desktop #117",
+        "url": "https://github.com/EchoMusicApp/Desktop/pull/117",
+        "status": "merged",
+        "role": "author"
+      }
+    ],
+    "repository": "EchoMusic Desktop",
+    "summary": "Made every Settings category reachable in short windows without scrolling the main pane. Added a Go regression test."
+  }
+]

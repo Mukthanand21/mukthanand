@@ -1,0 +1,115 @@
+---
+interface Props {
+  controls: string;
+  noun: string;
+  count: number;
+  breakpoint: number;
+  allFilter?: string;
+}
+const { controls, noun, count, breakpoint, allFilter } = Astro.props;
+---
+
+<button
+  type="button"
+  aria-expanded="false"
+  aria-controls={controls}
+  data-mobile-disclosure={breakpoint}
+  data-all-filter={allFilter}
+  hidden
+>
+  <span>
+    Show {count} more {noun}
+  </span>
+  <span>Show fewer {noun}</span>
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+    <path
+      d="m3 6 5 5 5-5"
+      stroke="currentColor"
+      stroke-width="1.6"
+      fill="none"
+    />
+  </svg>
+</button>
+<script>
+  for (const toggle of document.querySelectorAll<HTMLButtonElement>(
+    "[data-mobile-disclosure]",
+  )) {
+    const compact = matchMedia(
+      `(max-width: ${toggle.dataset.mobileDisclosure}px)`,
+    );
+    const items = toggle
+      .getAttribute("aria-controls")!
+      .split(" ")
+      .map((id) => document.getElementById(id)!);
+    const filter = toggle.dataset.allFilter
+      ? document.querySelector<HTMLInputElement>(toggle.dataset.allFilter)
+      : null;
+
+    function sync() {
+      toggle.hidden = !compact.matches || (filter !== null && !filter.checked);
+      const collapsed =
+        !toggle.hidden && toggle.getAttribute("aria-expanded") === "false";
+      items.forEach((item) => {
+        item.hidden = collapsed;
+      });
+    }
+    filter?.closest("fieldset")?.addEventListener("change", sync);
+    function revealTarget() {
+      if (items.some((item) => item.matches(":target"))) {
+        toggle.setAttribute("aria-expanded", "true");
+        sync();
+      }
+    }
+    window.addEventListener("hashchange", revealTarget);
+    revealTarget();
+    toggle.addEventListener("click", () => {
+      const expanding = toggle.getAttribute("aria-expanded") === "false";
+      const scrollTop = window.scrollY;
+      const top = toggle.getBoundingClientRect().top;
+      toggle.setAttribute("aria-expanded", String(expanding));
+      sync();
+      if (expanding) {
+        const heading = items[0].querySelector<HTMLElement>("a, h3")!;
+        heading.focus({ preventScroll: true });
+        // The browser may anchor to content below the inserted cards.
+        window.scrollTo({ top: scrollTop, behavior: "instant" });
+        heading.scrollIntoView({ block: "nearest", behavior: "instant" });
+      } else {
+        // Keep the button at the reader's position as the extra cards disappear.
+        toggle.focus({ preventScroll: true });
+        window.scrollBy({
+          top: toggle.getBoundingClientRect().top - top,
+          behavior: "instant",
+        });
+      }
+    });
+    compact.addEventListener("change", sync);
+    sync();
+  }
+</script>
+<style>
+  button:not([hidden]) {
+    display: flex;
+    align-items: center;
+  }
+  button {
+    justify-content: center;
+    gap: 0.65rem;
+    font: 550 0.9rem var(--sans);
+    background: none;
+    border: 1px solid var(--rule);
+    color: var(--pine);
+    min-height: 46px;
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    margin: 1rem auto;
+  }
+  button[aria-expanded="false"] span:nth-child(2),
+  button[aria-expanded="true"] span:first-child {
+    display: none;
+  }
+  button[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+</style>

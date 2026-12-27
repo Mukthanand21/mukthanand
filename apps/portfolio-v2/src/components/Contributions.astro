@@ -1,0 +1,249 @@
+---
+import contributions from "../../../../portfolio-contributions.json";
+import MobileDisclosure from "./MobileDisclosure.astro";
+import { profiles } from "../data/social-profiles";
+
+const previewCount = 3;
+const groups = [
+  contributions.slice(0, previewCount),
+  contributions.slice(previewCount),
+];
+---
+
+<section id="contributions" aria-labelledby="contributions-title">
+  <h2 id="contributions-title">
+    Open source <em>contributions.</em>
+  </h2>
+  {groups.map((entries, group) => (
+    <div id={group === 1 ? "more-contributions" : undefined}>
+      {entries.map(
+        ({ title, repository, summary, technologies, links }, index) => {
+          const platform =
+            new URL(links[0].url).hostname === "github.com"
+              ? "GitHub"
+              : "GitLab";
+          const brand = profiles.find(({ name }) => name === platform)!;
+          return (
+            <article class:list={{ featured: group === 0 && index === 0 }}>
+              <div class="meta">
+                <div class="repository">
+                  {brand.icon ? (
+                    <img
+                      src={brand.icon}
+                      alt={platform}
+                      width="18"
+                      height="18"
+                    />
+                  ) : (
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      role="img"
+                      aria-label={platform}
+                    >
+                      <path
+                        d={brand.path}
+                        fill={brand.color}
+                        fill-rule="evenodd"
+                      />
+                    </svg>
+                  )}
+                  {repository}
+                </div>
+                {links.every((link) => link.status === "merged") && (
+                  <span class="status">Merged</span>
+                )}
+              </div>
+              <div>
+                <h3 tabindex={group === 1 && index === 0 ? -1 : undefined}>
+                  {title}
+                </h3>
+                <p>{summary}</p>
+                <ul aria-label="Technologies">
+                  {technologies.map((tool) => (
+                    <li>{tool}</li>
+                  ))}
+                </ul>
+              </div>
+              <div class="references">
+                {links.map((link) => {
+                  const reference = link.label.split(" ").at(-1);
+                  const prefix = link.label.startsWith("eHRS API ")
+                    ? "Backend"
+                    : link.label.startsWith("eHRS Web ")
+                      ? "Frontend"
+                      : platform === "GitHub"
+                        ? "PR"
+                        : "MR";
+                  const label = `${prefix} ${reference}`;
+                  return (
+                    <a
+                      href={link.url}
+                      aria-label={label + ", " + link.label + ", " + link.role}
+                    >
+                      {label} <span aria-hidden="true">↗</span>
+                    </a>
+                  );
+                })}
+              </div>
+            </article>
+          );
+        },
+      )}
+    </div>
+  ))}
+  <MobileDisclosure
+    controls="more-contributions"
+    count={groups[1].length}
+    noun="contributions"
+    breakpoint={700}
+  />
+</section>
+<style>
+  section {
+    padding: clamp(1.8rem, 4vw, 3.5rem) 0 0;
+  }
+  h2 {
+    font-size: clamp(1.85rem, 3.5vw, 3rem);
+    font-weight: 550;
+    line-height: 1.1;
+    letter-spacing: -0.065em;
+    margin: 0 0 1.25rem;
+  }
+  em {
+    font-family: var(--serif);
+    font-weight: 400;
+  }
+  article {
+    display: grid;
+    align-items: start;
+    grid-template-columns: 11rem 1fr 13rem;
+    gap: 1.5rem;
+    background: #fcf9f0;
+    border: 1px solid #dbd8c9;
+    border-radius: 1rem;
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--pine);
+  }
+  .featured {
+    background: #ebefe3;
+    border-color: #bdcbb7;
+  }
+  .meta,
+  .repository,
+  .status,
+  .references,
+  a {
+    display: flex;
+    align-items: center;
+  }
+  .meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .repository {
+    font-size: 0.86rem;
+    font-weight: 600;
+    gap: 0.45rem;
+    letter-spacing: -0.015em;
+  }
+  .repository :is(img, svg) {
+    flex: none;
+  }
+  .status {
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .status::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: #497159;
+  }
+  h3 {
+    font-size: clamp(1.18rem, 1.6vw, 1.35rem);
+    font-weight: 580;
+    letter-spacing: -0.035em;
+    line-height: 1.17;
+    margin: 0 0 0.4rem;
+    text-wrap: balance;
+    color: var(--ink);
+    scroll-margin-block: 4rem;
+  }
+  .featured h3 {
+    font-size: clamp(1.28rem, 1.75vw, 1.5rem);
+    color: var(--pine);
+  }
+  p {
+    font-size: 0.915rem;
+    color: var(--muted);
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    padding: 0;
+    margin: 0.7rem 0 0;
+    list-style: none;
+  }
+  li {
+    background: rgb(40 76 64 / 6%);
+    border-radius: 0.35rem;
+    padding: 0.16rem 0.44rem;
+    font-size: 0.755rem;
+    font-weight: 500;
+  }
+  .references {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.25rem 0.8rem;
+    font-size: 0.85rem;
+  }
+  a {
+    gap: 0.23rem;
+    min-height: 44px;
+    min-width: 44px;
+    white-space: nowrap;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--oxide);
+    text-decoration: underline;
+  }
+  @media (max-width: 1000px) {
+    article {
+      grid-template-columns: minmax(0, 1fr) 13rem;
+      gap: 0.75rem 1.3rem;
+    }
+    .meta {
+      grid-column: 1/-1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+  @media (max-width: 700px) {
+    article {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 1rem 1rem 0.5rem;
+      gap: 0.7rem;
+    }
+    .references {
+      justify-content: flex-start;
+      border-top: 1px solid rgb(40 76 64 / 14%);
+      padding-top: 0.35rem;
+      gap: 0.25rem 1rem;
+    }
+    .repository {
+      font-size: 0.82rem;
+    }
+  }
+</style>

@@ -39,6 +39,9 @@ const { name, home = "" } = Astro.props;
     >
       Work
     </a>
+    <a href={home + "#contributions"} data-nav="contributions">
+      Contributions
+    </a>
     <a href={home + "#capabilities-title"} data-nav="skills">
       Skills
     </a>
@@ -230,6 +233,9 @@ const { name, home = "" } = Astro.props;
   header nav a[aria-current]::after,
   :global(body:has(#main:target)) nav a[data-nav="main"]::after,
   :global(body:has(#selected-work:target)) nav a[data-nav="work"]::after,
+  :global(body:has(#contributions:target))
+    nav
+    a[data-nav="contributions"]::after,
   :global(body:has(#capabilities-title:target)) nav a[data-nav="skills"]::after,
   :global(body:has(#experience-title:target))
     nav

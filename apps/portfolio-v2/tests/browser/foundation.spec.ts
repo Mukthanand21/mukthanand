@@ -3,6 +3,7 @@ import { expect, test } from "@playwright/test";
 const navigationItems = [
   { name: "Home", href: "#main" },
   { name: "Work", href: "#selected-work" },
+  { name: "Contributions", href: "#contributions" },
   { name: "Skills", href: "#capabilities-title" },
   { name: "Experience", href: "#experience-title" },
   { name: "About", href: "#about-me" },
@@ -787,6 +788,7 @@ test("keeps only primary links in the desktop header", async ({ page }) => {
   const navigation = header.getByRole("navigation", { name: "Primary" });
   await expect(navigation.getByRole("link")).toHaveText([
     "Work",
+    "Contributions",
     "Skills",
     "Experience",
   ]);
@@ -1062,7 +1064,7 @@ test("filters projects and updates the volunteer's roster", async ({
   await page.goto("/");
   await page.getByRole("radio", { name: "Applied AI" }).check();
   await expect(
-    page.getByRole("heading", { name: "Ask Your Corpus" }),
+    page.getByRole("heading", { name: "Ask Your Corpus", exact: true }),
   ).toBeVisible();
   await expect(page.getByRole("heading", { name: "Swecha eHRS" })).toBeHidden();
   await page.getByRole("radio", { name: "All projects" }).check();
